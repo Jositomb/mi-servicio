@@ -29,7 +29,11 @@
     { id: "atardecer", nombre: "Atardecer", amb: "metal", firma: "ambar", metal: "champan", oled: false, cols: ["#f1c47d", "#9a651b"] },
     { id: "lavanda", nombre: "Lavanda", amb: "cielo", firma: "lavanda", metal: "plata", oled: false, cols: ["#c2a8f3", "#7752b9"] },
     { id: "rosa", nombre: "Rosa", amb: "cristal", firma: "rosa", metal: "plata", oled: false, cols: ["#efa7c7", "#b64c79"] },
-    { id: "medianoche", nombre: "Medianoche", amb: "metal", firma: "oceano", metal: "titanio", oled: true, cols: ["#5a6a8a", "#0b1020"] }
+    { id: "medianoche", nombre: "Medianoche", amb: "metal", firma: "oceano", metal: "titanio", oled: true, cols: ["#5a6a8a", "#0b1020"] },
+    { id: "esmeralda", nombre: "Esmeralda", amb: "escena", firma: "oceano", hex: "#0f8f6b", metal: "plata", oled: false, cols: ["#7ee0c0", "#0f8f6b"] },
+    { id: "coral", nombre: "Coral", amb: "cristal", firma: "oceano", hex: "#d6584a", metal: "champan", oled: false, cols: ["#ffb3a6", "#d6584a"] },
+    { id: "turquesa", nombre: "Turquesa", amb: "cielo", firma: "oceano", hex: "#0e8fa0", metal: "titanio", oled: false, cols: ["#7fe0ee", "#0e8fa0"] },
+    { id: "grafito", nombre: "Grafito", amb: "metal", firma: "oceano", hex: "#5b6572", metal: "titanio", oled: true, cols: ["#9aa5b4", "#2b313a"] }
   ];
   function hexValido(h) { return /^#[0-9a-f]{6}$/i.test(String(h || "")); }
   function hexARgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
@@ -57,9 +61,9 @@
     const c = $("tipografiaV269"); if (c) c.checked = on;
   }
   function temaActual() {
-    if (personalActivo()) return null;
+    const ph = personalActivo();
     const t = { amb: ls("miServicio.ambienteVisual"), firma: ls("miServicio.firmaColor") || "oceano", metal: ls("miServicio.acabadoMetal") || "plata", oled: ls("miServicio.fondoOledV264") === "si" };
-    return (TEMAS.find(x => x.amb === t.amb && x.firma === t.firma && x.metal === t.metal && x.oled === t.oled) || {}).id || null;
+    return (TEMAS.find(x => x.amb === t.amb && x.metal === t.metal && x.oled === t.oled && (x.hex ? !!ph && ph.toLowerCase() === x.hex : !ph && x.firma === t.firma)) || {}).id || null;
   }
   function marcarTema() {
     const act = temaActual();
@@ -70,6 +74,7 @@
     lsDel(K_PERSONAL);
     try { guardarAmbienteVisualV260(t.amb); guardarFirmaColorV260(t.firma); guardarMetalV260(t.metal); } catch (e) { console.warn("[V269] tema", e); }
     document.querySelector('[data-estilo-v264="cristal"]')?.click();
+    if (t.hex) { lsSet(K_PERSONAL, t.hex); aplicarPersonal(t.hex); }
     const o = $("fondoOledV264"); if (o && o.checked !== t.oled) { o.checked = t.oled; o.dispatchEvent(new Event("change", { bubbles: true })); }
     marcarTema();
   }
@@ -3403,8 +3408,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -3690,11 +3695,18 @@
   }
   function edPintar() {
     let e = $("escenaDatosV27660"); const v = edVista(), p = estado.preferencias && estado.preferencias.personajeProgreso, T = ESG[p] || ED_EXTRA[p], src = T ? esgSrc(p) : "";
-    if (!edActiva() || !v || !T || !src) { if (e) e.hidden = true; document.documentElement.removeAttribute("data-escena-datos-v27660"); document.documentElement.removeAttribute("data-escena-datos-tam"); return; }
+    const foto = ftModo();
+    if (!edActiva() || !v || (!foto && (!T || !src))) { if (e) e.hidden = true; document.documentElement.removeAttribute("data-escena-datos-v27660"); document.documentElement.removeAttribute("data-escena-datos-tam"); document.documentElement.removeAttribute("data-escena-foto-v27665"); return; }
     if (!e) { e = document.createElement("div"); e.id = "escenaDatosV27660"; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); }
     e.dataset.tam = edTam();
-    const firma = p + "|" + src + "|" + v;
-    if (e.dataset.firma !== firma) { e.dataset.firma = firma; e.dataset.vista = v; e.style.setProperty("--ed-s1", T.suelo[0]); e.style.setProperty("--ed-s2", T.suelo[1]); e.innerHTML = edHtml(T, v, src); }
+    const fv = foto ? fotoLeer(FT_K) : "", firma = foto ? "foto|" + fv.length + "|" + fv.slice(-24) + "|" + v : p + "|" + src + "|" + v;
+    if (e.dataset.firma !== firma) {
+      e.dataset.firma = firma; e.dataset.vista = v;
+      if (foto) { e.setAttribute("data-foto", "1"); e.style.backgroundImage = 'url("' + fv + '")'; e.innerHTML = ""; }
+      else { e.removeAttribute("data-foto"); e.style.backgroundImage = ""; e.style.setProperty("--ed-s1", T.suelo[0]); e.style.setProperty("--ed-s2", T.suelo[1]); e.innerHTML = edHtml(T, v, src); }
+    }
+    if (foto) e.style.setProperty("--ed-velo", String(ftVelo() / 100));
+    if (foto) document.documentElement.dataset.escenaFotoV27665 = "1"; else document.documentElement.removeAttribute("data-escena-foto-v27665");
     e.hidden = false; document.documentElement.dataset.escenaDatosV27660 = "1"; document.documentElement.dataset.escenaDatosTam = e.dataset.tam; navMedir();
   }
   function edInstalar() {
@@ -3766,11 +3778,16 @@
     const oscuro = d === h ? false : d < h ? n >= d && n < h : n >= d || n < h;
     return oscuro ? "oscuro" : "claro";
   }
-  let ohOrig = null;
-  function ohAplicar() {
+  let ohOrig = null, ohUltimo = null;
+  function ohAplicar(forzar) {
     if (!ohOrig && typeof window.leerModoColorV276 === "function") { ohOrig = window.leerModoColorV276; window.leerModoColorV276 = function () { return ohLeer().on ? ohModo() : ohOrig(); }; }
     if (!window.aplicarModoColorV276) return;
-    try { window.aplicarModoColorV276(ohLeer().on ? ohModo() : (ohOrig ? ohOrig() : "auto")); } catch (e) {}
+    const on = ohLeer().on;
+    if (!on && ohUltimo === null && !forzar) return;      // nunca se ha usado: no tocar nada (evita bucles con el observador)
+    const deseado = on ? ohModo() : (ohOrig ? ohOrig() : "auto");
+    if (!forzar && deseado === ohUltimo) return;           // sin cambios: no volver a escribir en la página
+    ohUltimo = on ? deseado : null;
+    try { window.aplicarModoColorV276(deseado); } catch (e) {}
   }
   function ohInstalar() {
     ohAplicar();
@@ -3781,9 +3798,9 @@
     fs.appendChild(d);
     const c = $("oscuroHoraV27664"), a = $("ohDesdeV27664"), b = $("ohHastaV27664"), rg = $("oscuroHoraRangoV27664");
     const pintar = () => { const o = ohLeer(); c.checked = o.on; a.value = o.desde; b.value = o.hasta; rg.hidden = !o.on; };
-    const cambiar = () => { const o = ohLeer(); o.on = c.checked; if (/^\d\d:\d\d$/.test(a.value)) o.desde = a.value; if (/^\d\d:\d\d$/.test(b.value)) o.hasta = b.value; ohGuardar(o); ohAplicar(); pintar(); };
+    const cambiar = () => { const o = ohLeer(); o.on = c.checked; if (/^\d\d:\d\d$/.test(a.value)) o.desde = a.value; if (/^\d\d:\d\d$/.test(b.value)) o.hasta = b.value; ohGuardar(o); ohAplicar(true); pintar(); };
     c.addEventListener("change", cambiar); a.addEventListener("change", cambiar); b.addEventListener("change", cambiar);
-    grupo.addEventListener("click", () => { const o = ohLeer(); if (o.on) { o.on = false; ohGuardar(o); pintar(); } }, true);
+    grupo.addEventListener("click", () => { const o = ohLeer(); if (o.on) { o.on = false; ohGuardar(o); ohUltimo = null; pintar(); } }, true);
     pintar();
   }
 
@@ -4018,6 +4035,174 @@
 
   function v64Instalar() { try { sdInstalar(); ohInstalar(); yoInstalar(); sgAyInstalar(); infInstalar(); cvInstalar(); } catch (e) { console.warn("[V27664]", e); } }
   window.MiServicioV27664 = { ohModo, ohLeer, yoDatos, rrResumenSemana, rrRecuerdo, sgDatos, ayDatos, infHTML, cvParsear, cvPreparar, cvAplicar, sdTono };
+
+  /* 51 · V27665 · Foto propia de fondo · foto de perfil · nombre y lema de la app · pantalla de bienvenida
+     Claves nuevas (solo de este dispositivo, NO van en las copias JSON): miServicio.fotoFondoV27665, miServicio.usarFotoFondoV27665, miServicio.avatarV27665,
+     miServicio.nombreAppV27665, miServicio.lemaV27665, miServicio.bienvenidaV27665. Las fotos se reducen y se guardan como JPEG pequeño. */
+  const FV_K = "miServicio.fotoVeloV27665", FT_K = "miServicio.fotoFondoV27665", FU_K = "miServicio.usarFotoFondoV27665", AV_K = "miServicio.avatarV27665", NA_K = "miServicio.nombreAppV27665", LE_K = "miServicio.lemaV27665", BV_K = "miServicio.bienvenidaV27665";
+  const DATAURL_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+  function limpiarTxt(s, max) { return String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max); }
+  function fotoLeer(k) { const v = ls(k); return v && v.length < 1500000 && DATAURL_RE.test(v) ? v : null; }
+  function fotoGuardar(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function fotoProcesar(file, lado, cuadrada) {
+    return new Promise((res, rej) => {
+      if (!file || !/^image\//.test(file.type || "")) return rej(new Error("Ese archivo no es una imagen."));
+      if (file.size > 30 * 1024 * 1024) return rej(new Error("La imagen es demasiado grande."));
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        try {
+          const sw = img.naturalWidth, sh = img.naturalHeight; if (!sw || !sh) throw new Error("Imagen vacía.");
+          let sx = 0, sy = 0, cw = sw, ch = sh, w, h;
+          if (cuadrada) { const m = Math.min(sw, sh); sx = (sw - m) / 2; sy = (sh - m) / 2; cw = ch = m; w = h = Math.min(lado, m); }
+          else { const k = Math.min(1, lado / Math.max(sw, sh)); w = Math.max(1, Math.round(sw * k)); h = Math.max(1, Math.round(sh * k)); }
+          const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.drawImage(img, sx, sy, cw, ch, 0, 0, w, h);
+          let out = ""; for (const q of [.82, .68, .5]) { out = cv.toDataURL("image/jpeg", q); if (out.length < (cuadrada ? 110000 : 420000)) break; }
+          res(out);
+        } catch (e) { rej(e); } finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo leer la imagen.")); };
+      img.src = url;
+    });
+  }
+
+  /* --- Foto de perfil en el círculo de la cabecera --- */
+  let avUlt = "\u0000";
+  function avAplicar() {
+    const b = $("abrirAjustesV260"), v = fotoLeer(AV_K);
+    const marca = (v ? v.length + v.slice(-20) : "") + "|" + (b ? 1 : 0) + "|" + (!!$("previaAvatarV27665")); if (marca === avUlt) return; avUlt = marca;
+    if (b) {
+      b.classList.toggle("avatar-foto-v27665", !!v);
+      if (v) { b.style.setProperty("background-image", 'url("' + v + '")', "important"); b.style.setProperty("background-size", "cover", "important"); b.style.setProperty("background-position", "center", "important"); b.style.setProperty("background-repeat", "no-repeat", "important"); }
+      else ["background-image", "background-size", "background-position", "background-repeat"].forEach(k => b.style.removeProperty(k));
+    }
+    const p = $("previaAvatarV27665"); if (p) { p.style.backgroundImage = v ? 'url("' + v + '")' : ""; p.classList.toggle("tiene", !!v); }
+    const q = $("quitarAvatarV27665"); if (q && q.hidden !== !v) q.hidden = !v;
+  }
+
+  /* --- Nombre y lema --- */
+  function nlAplicar() {
+    const n = limpiarTxt(ls(NA_K), 20), l = limpiarTxt(ls(LE_K), 50);
+    const nom = n || "Mi Servicio";
+    if (document.title !== nom) document.title = nom;
+    const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && m.getAttribute("content") !== nom) m.setAttribute("content", nom);
+    const c = document.querySelector("#cargaV201 strong"); if (c && c.textContent !== nom) c.textContent = nom;
+    const s = $("saludoDinamicoV195"); if (s) { if (l) { if (s.getAttribute("data-lema") !== l) s.setAttribute("data-lema", l); } else if (s.hasAttribute("data-lema")) s.removeAttribute("data-lema"); }
+  }
+
+  /* --- Foto propia como fondo de Historial y Estadísticas --- */
+  function ftVelo() { const n = parseInt(ls(FV_K), 10); return Number.isFinite(n) ? Math.max(0, Math.min(70, n)) : 30; }
+  function ftModo() { return ls(FU_K) === "si" && !!fotoLeer(FT_K); }
+  function ftPintarAjustes() {
+    const v = fotoLeer(FT_K), u = $("usarFotoEscenaV27665"), p = $("previaFotoEscenaV27665"), q = $("quitarFotoEscenaV27665");
+    if (u) { if (u.disabled !== !v) u.disabled = !v; const ch = !!v && ls(FU_K) === "si"; if (u.checked !== ch) u.checked = ch; }
+    if (p) { const bg = v ? 'url("' + v + '")' : ""; if (p.style.backgroundImage !== bg) p.style.backgroundImage = bg; p.classList.toggle("tiene", !!v); }
+    if (q && q.hidden !== !v) q.hidden = !v;
+    const r = $("veloFotoV27665"), t = $("veloValV27665"); if (r) { if (r.value !== String(ftVelo())) r.value = String(ftVelo()); if (r.disabled !== !v) r.disabled = !v; } if (t && t.textContent !== ftVelo() + " %") t.textContent = ftVelo() + " %";
+  }
+
+  /* --- Pantalla de bienvenida --- */
+  function bvActiva() { return ls(BV_K) !== "no"; }
+  function bvCerrar() {
+    const o = $("bienvenidaV27665"); if (!o || o.classList.contains("bv-sale")) return;
+    o.classList.add("bv-sale"); setTimeout(() => { try { o.remove(); } catch (e) {} }, movReducido() ? 60 : 520);
+  }
+  function bvMostrar(forzar) {
+    if ($("bienvenidaV27665")) return;
+    if (!forzar) {
+      if (!bvActiva() || /[?&]accion=/.test(location.search)) return;
+      try { if (sessionStorage.getItem("miServicio.bvVistaV27665")) return; sessionStorage.setItem("miServicio.bvVistaV27665", "1"); } catch (e) {}
+    }
+    const h = new Date().getHours(), n = nombreSaludoV260(), app = limpiarTxt(ls(NA_K), 20) || "Mi Servicio", lema = limpiarTxt(ls(LE_K), 50), av = fotoLeer(AV_K);
+    const pj = estado.preferencias && estado.preferencias.personajeProgreso, src = !av && ESG[pj] ? esgSrc(pj) : "";
+    const o = document.createElement("div"); o.id = "bienvenidaV27665"; o.dataset.franja = vsFranja(h); o.setAttribute("role", "status"); o.setAttribute("aria-label", "Bienvenida");
+    o.innerHTML = '<div class="bv-aro"><i class="bv-luz"></i><div class="bv-foto"></div></div><p class="bv-saludo"></p><h2 class="bv-app"></h2><p class="bv-lema"></p>';
+    o.querySelector(".bv-saludo").textContent = (h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches") + (n ? ", " + n : "");
+    o.querySelector(".bv-app").textContent = app; const L = o.querySelector(".bv-lema"); if (lema) L.textContent = lema; else L.remove();
+    const f = o.querySelector(".bv-foto");
+    if (av) f.style.backgroundImage = 'url("' + av + '")';
+    else { const i = document.createElement("img"); i.alt = ""; i.decoding = "async"; i.draggable = false; i.src = src || "./icon-apple.png"; f.appendChild(i); }
+    document.body.appendChild(o);
+    const fin = () => { window.removeEventListener("pointerdown", fin, true); window.removeEventListener("keydown", fin, true); bvCerrar(); };
+    window.addEventListener("pointerdown", fin, true); window.addEventListener("keydown", fin, true);
+    setTimeout(fin, movReducido() ? 1100 : 2000);
+  }
+
+  /* --- Ajustes: crea los controles --- */
+  function v65Ajustes() {
+    const ref = $("nombreSaludoV260"), g = ref && ref.closest(".grupo-formulario");
+    if (g && !$("personalV27665")) {
+      const d = document.createElement("div"); d.id = "personalV27665"; d.className = "grupo-formulario personal-v27665";
+      d.innerHTML =
+        '<span class="titulo-campo">Tu foto</span><div class="av-fila-v27665"><i id="previaAvatarV27665" class="av-previa-v27665" aria-hidden="true">MS</i><div class="av-botones-v27665"><button type="button" id="elegirAvatarV27665" class="boton-secundario">Elegir foto…</button><button type="button" id="quitarAvatarV27665" class="boton-secundario" hidden>Quitar</button></div></div>' +
+        '<input id="archivoAvatarV27665" type="file" accept="image/*" hidden><p id="estadoAvatarV27665" class="ayuda-fondo-clima-v260" role="status">Sustituye las iniciales «MS» de la cabecera. Se guarda solo en este dispositivo.</p>' +
+        '<label class="titulo-campo" for="nombreAppV27665">Nombre de tu app (opcional)</label><input id="nombreAppV27665" type="text" class="campo" maxlength="20" autocomplete="off" placeholder="Mi Servicio">' +
+        '<label class="titulo-campo" for="lemaV27665">Tu lema (opcional)</label><input id="lemaV27665" type="text" class="campo" maxlength="50" autocomplete="off" placeholder="Una frase tuya">' +
+        '<p class="ayuda-fondo-clima-v260">El nombre sale en la pestaña, en la bienvenida y al cargar; el lema, junto al saludo de Inicio. El nombre del icono en la pantalla de inicio solo cambia si vuelves a añadir la app.</p>' +
+        '<label class="fondo-clima-opcion-v260"><input id="bienvenidaCheckV27665" type="checkbox"><span>Pantalla de bienvenida al abrir la app</span></label>' +
+        '<button type="button" id="verBienvenidaV27665" class="boton-secundario">Ver la bienvenida ahora</button>';
+      g.insertAdjacentElement("afterend", d);
+      const est = $("estadoAvatarV27665"), msg = t => { est.textContent = t; };
+      $("elegirAvatarV27665").addEventListener("click", () => $("archivoAvatarV27665").click());
+      $("archivoAvatarV27665").addEventListener("change", async e => {
+        const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+        try { const v = await fotoProcesar(f, 256, true); if (!fotoGuardar(AV_K, v)) return msg("No se pudo guardar la foto (poco espacio). Prueba con otra."); avAplicar(); msg("Foto de perfil guardada ✓"); }
+        catch (er) { msg((er && er.message) || "No se pudo usar esa imagen."); }
+      });
+      $("quitarAvatarV27665").addEventListener("click", () => { lsDel(AV_K); avAplicar(); msg("Foto quitada."); });
+      const na = $("nombreAppV27665"), le = $("lemaV27665"); na.value = limpiarTxt(ls(NA_K), 20); le.value = limpiarTxt(ls(LE_K), 50);
+      na.addEventListener("input", () => { const v = limpiarTxt(na.value, 20); if (v) lsSet(NA_K, v); else lsDel(NA_K); nlAplicar(); });
+      le.addEventListener("input", () => { const v = limpiarTxt(le.value, 50); if (v) lsSet(LE_K, v); else lsDel(LE_K); nlAplicar(); });
+      const bc = $("bienvenidaCheckV27665"); bc.checked = bvActiva(); bc.addEventListener("change", () => lsSet(BV_K, bc.checked ? "si" : "no"));
+      $("verBienvenidaV27665").addEventListener("click", () => bvMostrar(true));
+      avAplicar();
+    }
+    const z = $("escenaTamanoDatosV27660");
+    if (z && !$("fotoEscenaV27665")) {
+      const d = document.createElement("div"); d.id = "fotoEscenaV27665"; d.className = "foto-escena-v27665";
+      d.innerHTML =
+        '<span class="titulo-campo">Tu foto como fondo</span><div class="av-fila-v27665"><i id="previaFotoEscenaV27665" class="foto-previa-v27665" aria-hidden="true"></i><div class="av-botones-v27665"><button type="button" id="elegirFotoEscenaV27665" class="boton-secundario">Elegir foto…</button><button type="button" id="quitarFotoEscenaV27665" class="boton-secundario" hidden>Quitar</button></div></div>' +
+        '<input id="archivoFotoEscenaV27665" type="file" accept="image/*" hidden>' +
+        '<label class="titulo-campo" for="veloFotoV27665">Suavizar la foto para leer mejor: <span id="veloValV27665">30 %</span></label><input id="veloFotoV27665" type="range" min="0" max="70" step="5" value="30" disabled>' +
+        '<label class="fondo-clima-opcion-v260"><input id="usarFotoEscenaV27665" type="checkbox" disabled><span>Usar mi foto en lugar del personaje</span></label>' +
+        '<p id="estadoFotoEscenaV27665" class="ayuda-fondo-clima-v260" role="status">Se ve con «Escena en Historial y Estadísticas» activada, en grande o en pequeño. Se guarda solo en este dispositivo.</p>';
+      z.insertAdjacentElement("afterend", d);
+      const est = $("estadoFotoEscenaV27665"), msg = t => { est.textContent = t; };
+      $("elegirFotoEscenaV27665").addEventListener("click", () => $("archivoFotoEscenaV27665").click());
+      $("archivoFotoEscenaV27665").addEventListener("change", async e => {
+        const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+        try {
+          const v = await fotoProcesar(f, 1100, false); if (!fotoGuardar(FT_K, v)) return msg("No se pudo guardar la foto (poco espacio). Prueba con otra más pequeña.");
+          lsSet(FU_K, "si"); lsSet(ED_K, "si"); const c = $("activarEscenaDatosV27660"); if (c) c.checked = true;
+          ftPintarAjustes(); edPintar(); msg("Foto guardada ✓ Ya la verás en Historial y Estadísticas.");
+        } catch (er) { msg((er && er.message) || "No se pudo usar esa imagen."); }
+      });
+      $("quitarFotoEscenaV27665").addEventListener("click", () => { lsDel(FT_K); lsDel(FU_K); ftPintarAjustes(); edPintar(); msg("Foto quitada. Vuelve tu personaje."); });
+      $("veloFotoV27665").addEventListener("input", e => { lsSet(FV_K, String(e.target.value)); $("veloValV27665").textContent = e.target.value + " %"; edPintar(); });
+      $("usarFotoEscenaV27665").addEventListener("change", e => { lsSet(FU_K, e.target.checked ? "si" : "no"); edPintar(); });
+      ftPintarAjustes();
+    }
+  }
+  function v65Instalar() {
+    try { v65Ajustes(); avAplicar(); nlAplicar(); rzInstalar(); } catch (e) { console.warn("[V27665]", e); }
+    if (window.__v65) return; window.__v65 = 1;
+    setTimeout(() => { try { bvMostrar(false); } catch (e) { console.warn("[V27665 bienvenida]", e); } }, 60);
+  }
+  /* --- Reposo: pausa las animaciones decorativas tras 45 s sin tocar la pantalla (ahorra batería); se reanudan al tocar --- */
+  const RZ = { t: 0, ms: 45000, ult: 0 };
+  function rzReposo() { document.documentElement.classList.add("reposo-v27665"); }
+  function rzDespertar() {
+    const ahora = Date.now(), h = document.documentElement;
+    if (ahora - RZ.ult < 700 && !h.classList.contains("reposo-v27665")) return; RZ.ult = ahora;
+    if (h.classList.contains("reposo-v27665")) h.classList.remove("reposo-v27665");
+    clearTimeout(RZ.t); RZ.t = setTimeout(rzReposo, RZ.ms);
+  }
+  function rzInstalar() {
+    if (window.__rzV27665) return; window.__rzV27665 = 1;
+    ["pointerdown", "touchstart", "keydown", "scroll", "wheel", "mousemove"].forEach(ev => window.addEventListener(ev, rzDespertar, { passive: true, capture: true }));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) rzDespertar(); });
+    rzDespertar();
+  }
+  window.MiServicioV27665 = { rpReposo: rzReposo, rpDespertar: rzDespertar, rpConfig: ms => { RZ.ms = ms; rzDespertar(); }, fotoProcesar, fotoLeer, ftModo, bvMostrar, bvCerrar, nlAplicar, avAplicar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

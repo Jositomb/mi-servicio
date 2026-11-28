@@ -342,3 +342,11 @@ V27664 · nueve mejoras (bloque 50 de v276.js; no cambian registros, preferencia
  - Informe mensual para imprimir o guardar en PDF (Estadísticas › Compartir y exportar › Informe mensual).
  - Importar desde CSV (Ajustes › Tus datos): acepta el formato de «Exportar todo (CSV)», solo añade registros nuevos, omite duplicados y se puede deshacer.
 V27663 y anteriores: ver arriba.
+
+V27665 · personalización final (bloque 51 de v276.js). Claves nuevas solo de este dispositivo y NO incluidas en las copias JSON: miServicio.fotoFondoV27665, miServicio.usarFotoFondoV27665, miServicio.fotoVeloV27665, miServicio.avatarV27665, miServicio.nombreAppV27665, miServicio.lemaV27665, miServicio.bienvenidaV27665.
+ - Foto propia como fondo de Historial y Estadísticas (Ajustes › Escena), en grande o pequeña, con deslizador «Suavizar la foto para leer mejor». Se reduce a ≤1100 px y JPEG antes de guardarla.
+ - Foto de perfil en el círculo «MS» de la cabecera (Ajustes › Tu foto), recortada a 256×256.
+ - Nombre de la app (pestaña, carga y bienvenida) y lema (junto al saludo de Inicio). El nombre bajo el icono de la pantalla de inicio solo cambia al volver a añadir la app.
+ - Pantalla de bienvenida al abrir (activada por defecto; Ajustes › «Pantalla de bienvenida al abrir la app»). Un toque la cierra; no sale al abrir desde un atajo (?accion=).
+ - 4 temas nuevos: Esmeralda, Coral, Turquesa, Grafito (usan «Tu color» + ambiente + metal).
+ - RENDIMIENTO: corregido un bucle de V27664 (el «oscuro por hora» reescribía la página en cada revisión, ~5 veces por segundo). Además: el «respirar» del botón del cronómetro ya no anima sombra/brillo, y las animaciones decorativas se pausan tras 45 s sin tocar la pantalla (no en Modo Visita).
