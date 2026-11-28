@@ -1,5 +1,5 @@
-const BUILD = "V276-27661";
-const CACHE = "mi-servicio-v27661";
+const BUILD = "V276-27663";
+const CACHE = "mi-servicio-v27663";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./app-v276.js": "0f66c1e67b8e56735025b9f57595495fc2cc3e37e271da7941f57af4f5611b84",
@@ -18,9 +18,9 @@ const CODIGO = {
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v260.js": "d4de97a738d75a20f26487f59f0011fcb51ed63980b00b53618be4a6629e6820",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "5d785d0862df36c1b1bdd306a572714f235951fa31b715d52ce907d51904c76e",
+  "./styles-v276.css": "53ddddff49ae152b1aa530e21cc71a095c2f8219b925854960aa0f4695f52eab",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v276.js": "dc7768c76a75fd417b25e6cad8ea9b5d0118829538767679451dc5c802d68152",
+  "./v276.js": "a225e7c35b409f2b5601db46bd7fea273ff0fcb1b4fb51f2a629a8c1fce8f9a1",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "e18ce297803cdab21585eb721c15ba131da9fe745430b4d11cd5617149af31c3",

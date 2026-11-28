@@ -328,3 +328,6 @@ V27660 · «Escríbelo o díctalo» es opcional: Ajustes → Secciones → Regis
 · V27660 (corrección): la escena pequeña volvía a quedar arriba por un error de posición; ahora queda abajo, sobre la barra. Las manchas de color de fondo y el cristal se aplican en los dos tamaños.
 
 V27661 · Misma funcionalidad que la V27660, pero con número de versión nuevo (27661) para que iPhone/iPad detecten la actualización: las entregas anteriores de la escena de Historial/Estadísticas reutilizaron el número 27660 y los dispositivos que ya lo tenían podían no actualizarse.
+
+V27662: si ocultas «Objetivo del mes» pero dejas marcado «Personaje del objetivo», se muestra solo el caminito (pista, personaje y meta), sin barra ni porcentajes.
+V27663: efecto cristal más marcado en Historial y Estadísticas con imagen de fondo (tarjetas ~24 % opacas en claro y ~30 % en oscuro, desenfoque 12 px, más saturación y borde de luz) para que se vea la imagen detrás.

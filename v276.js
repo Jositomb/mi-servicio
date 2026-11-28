@@ -2208,7 +2208,9 @@
     const o = scLeer(); let st = $("seccionesEstiloV27647");
     if (!st) { st = document.createElement("style"); st.id = "seccionesEstiloV27647"; document.head.appendChild(st); }
     const pre = "html body:not(#bta):not(#btb) ";
-    st.textContent = SC_LISTA.filter(i => o.includes(i.id)).map(i => i.s.split(",").map(x => pre + x.trim()).join(", ") + "{display:none!important}").join("\n");
+    const soloCamino = o.includes("objetivo") && !o.includes("personaje");
+    st.textContent = SC_LISTA.filter(i => o.includes(i.id) && !(soloCamino && i.id === "objetivo")).map(i => i.s.split(",").map(x => pre + x.trim()).join(", ") + "{display:none!important}").join("\n")
+      + (soloCamino ? "\n" + pre + "#seccionObjetivoInicioV260 .titulo-seccion, " + pre + "#seccionObjetivoInicioV260 article > *:not(#progresoPersonaje):not(#estadoAnimal){display:none!important}" : "");
     if (typeof programarEncajeV260 === "function") programarEncajeV260(true);
   }
   function scSalirConcentracion() {
