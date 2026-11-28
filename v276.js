@@ -2185,7 +2185,7 @@
     { g: "Registrar", id: "hoy", t: "Resumen «Hoy llevas»", s: "#hoyLlevasV27629" },
     { g: "Registrar", id: "cronometro", t: "Cronómetro", s: "#cronometroV264" },
     { g: "Registrar", id: "frase", t: "Escríbelo o díctalo", s: "#frasesV27655" },
-    { g: "Registrar", id: "habituales", t: "Registros habituales", s: "#habitualesV27641" },
+    { g: "Registrar", id: "habituales", t: "Registros habituales", s: "#habitualesV27641, #igualAyerV27664" },
     { g: "Historial", id: "calhist", t: "Calendario de actividad", s: "#calHistorialV27628" },
     { g: "Estadísticas", id: "anillos", t: "Anillos del resumen", s: "#seccionAnillosV269" },
     { g: "Estadísticas", id: "semanavis", t: "Esta semana", s: "#semanaVisualV193" },
@@ -3252,12 +3252,13 @@
     let sa = 0, sp = 0; porDia.forEach((v, f) => { if (f >= l0) sa += v; else if (f >= l1) sp += v; });
     if (sa > 0 && sp > 0) out.push(["🗓️", "Esta semana llevas " + formatearTiempo(sa) + "; la semana pasada fueron " + formatearTiempo(sp) + "."]);
     const delMes = [...porDia.entries()].filter(([f]) => f.startsWith(mesAct)); if (delMes.length >= 3) out.push(["⚖️", "Este mes, " + formatearTiempo(Math.round(a / delMes.length)) + " por día activo."]);
+    { const rs = rrResumenSemana(porDia, hoy), rc = rrRecuerdo(hoy); if (rc) out.unshift(["🕰️", rc, 1]); if (rs) out.unshift(["🗓️", rs, 1]); }
     return out;
   }
   const CU = { i: 0, t: 0, lista: [] };
   function cuPintar(avanzar) {
     const c = $("curiosidadV27655"); if (!c) return;
-    if (!CU.lista.length || avanzar === "recalcular") { CU.lista = cuObservaciones(); const dia = Math.floor(Date.now() / 86400000); CU.i = CU.lista.length ? dia % CU.lista.length : 0; }
+    if (!CU.lista.length || avanzar === "recalcular") { CU.lista = cuObservaciones(); const dia = Math.floor(Date.now() / 86400000); { const pr = CU.lista.findIndex(x => x[2]); CU.i = CU.lista.length ? (pr >= 0 ? pr : dia % CU.lista.length) : 0; } }
     else if (avanzar) CU.i = (CU.i + 1) % CU.lista.length;
     const o = CU.lista[CU.i] || ["✨", ""]; const tx = c.querySelector(".cu-texto");
     c.classList.remove("cu-entra"); void c.offsetWidth; c.querySelector(".cu-ico").textContent = o[0]; tx.textContent = o[1]; c.classList.add("cu-entra");
@@ -3402,8 +3403,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -3707,6 +3708,317 @@
   }
   window.MiServicioV27660 = { edPintar, edActiva };
 
+  /* 50 · V27664 · Sonido en hitos · oscuro por hora · mismo mes del año pasado · resumen del domingo y recuerdos · duración sugerida · «igual que ayer» · informe PDF · importar CSV
+     Claves nuevas (solo apariencia/ajustes de este dispositivo): miServicio.sonidoV27664, miServicio.oscuroHoraV27664. No cambian registros, preferencias ni copias JSON. */
+  const SD_K = "miServicio.sonidoV27664", OH_K = "miServicio.oscuroHoraV27664";
+
+  /* --- Sonido suave (y vibración si está activada) al guardar y al llegar a un hito --- */
+  let sdCtx = null, sdPct = null;
+  function sdActivo() { return ls(SD_K) === "si"; }
+  function sdTono(freqs, dur) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      sdCtx = sdCtx || new AC(); if (sdCtx.state === "suspended" && sdCtx.resume) sdCtx.resume();
+      const t0 = sdCtx.currentTime + .02;
+      freqs.forEach((f, i) => {
+        const o = sdCtx.createOscillator(), g = sdCtx.createGain(), t = t0 + i * dur;
+        o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur * 1.7);
+        o.connect(g); g.connect(sdCtx.destination); o.start(t); o.stop(t + dur * 1.8);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  function sdVibrar(p) { try { if (ls("miServicio.hapticaV266") === "si" && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function sdPctAhora() { try { return ivPctObjetivo() || 0; } catch (e) { return 0; } }
+  function sdAlGuardar(ev) {
+    const r = ev && ev.detail && ev.detail.registro; if (!r || r.creadoEn !== r.modificadoEn) return;
+    const antes = sdPct == null ? 0 : sdPct;
+    setTimeout(() => {
+      const p = sdPctAhora(); sdPct = p;
+      if (!sdActivo()) return;
+      const cruza = [25, 50, 75, 100].filter(h => antes < h && p >= h);
+      if (cruza.includes(100)) { sdTono([523, 659, 784, 1047], .16); sdVibrar([40, 60, 40, 60, 90]); }
+      else if (cruza.length) { sdTono([523, 784], .14); sdVibrar([30, 50, 30]); }
+      else sdTono([660], .12);
+    }, 350);
+  }
+  function sdInstalar() {
+    if (sdPct == null) sdPct = sdPctAhora();
+    if (!window.__sdV27664) { window.__sdV27664 = 1; window.addEventListener("miServicio:registroGuardadoV188", sdAlGuardar); }
+    if ($("sonidoV27664")) return;
+    const ref = $("hapticaV266"), fila = ref && ref.closest("label"); if (!fila) return;
+    const l = document.createElement("label"); l.className = fila.className; l.innerHTML = '<input type="checkbox" id="sonidoV27664"> Sonido suave al guardar y al llegar a un hito';
+    fila.insertAdjacentElement("afterend", l);
+    const c = l.querySelector("input"); c.checked = sdActivo();
+    c.addEventListener("change", () => { lsSet(SD_K, c.checked ? "si" : "no"); if (c.checked) sdTono([660, 880], .12); });
+  }
+
+  /* --- Oscuro automático por hora --- */
+  function ohLeer() {
+    let o = {}; try { o = JSON.parse(ls(OH_K) || "{}") || {}; } catch (e) { o = {}; }
+    const h = x => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(x)) ? String(x) : null);
+    return { on: o.on === true, desde: h(o.desde) || "21:00", hasta: h(o.hasta) || "07:00" };
+  }
+  function ohGuardar(c) { lsSet(OH_K, JSON.stringify({ on: !!c.on, desde: c.desde, hasta: c.hasta })); }
+  function ohModo(ahora) {
+    const c = ohLeer(), a = ahora || new Date(), m = x => { const p = x.split(":").map(Number); return p[0] * 60 + p[1]; };
+    const n = a.getHours() * 60 + a.getMinutes(), d = m(c.desde), h = m(c.hasta);
+    const oscuro = d === h ? false : d < h ? n >= d && n < h : n >= d || n < h;
+    return oscuro ? "oscuro" : "claro";
+  }
+  let ohOrig = null;
+  function ohAplicar() {
+    if (!ohOrig && typeof window.leerModoColorV276 === "function") { ohOrig = window.leerModoColorV276; window.leerModoColorV276 = function () { return ohLeer().on ? ohModo() : ohOrig(); }; }
+    if (!window.aplicarModoColorV276) return;
+    try { window.aplicarModoColorV276(ohLeer().on ? ohModo() : (ohOrig ? ohOrig() : "auto")); } catch (e) {}
+  }
+  function ohInstalar() {
+    ohAplicar();
+    if (!window.__ohV27664) { window.__ohV27664 = 1; setInterval(() => { if (ohLeer().on) ohAplicar(); }, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden && ohLeer().on) ohAplicar(); }); }
+    const grupo = $("modoColorV27627"), fs = grupo && grupo.closest("fieldset"); if (!fs || $("oscuroHoraV27664")) return;
+    const d = document.createElement("div"); d.className = "oh-v27664";
+    d.innerHTML = '<label class="fila-haptica-v266"><input type="checkbox" id="oscuroHoraV27664"> Oscuro automático por hora</label><div id="oscuroHoraRangoV27664" class="oh-rango-v27664" hidden><label>Desde <input type="time" id="ohDesdeV27664" class="campo"></label><label>Hasta <input type="time" id="ohHastaV27664" class="campo"></label></div>';
+    fs.appendChild(d);
+    const c = $("oscuroHoraV27664"), a = $("ohDesdeV27664"), b = $("ohHastaV27664"), rg = $("oscuroHoraRangoV27664");
+    const pintar = () => { const o = ohLeer(); c.checked = o.on; a.value = o.desde; b.value = o.hasta; rg.hidden = !o.on; };
+    const cambiar = () => { const o = ohLeer(); o.on = c.checked; if (/^\d\d:\d\d$/.test(a.value)) o.desde = a.value; if (/^\d\d:\d\d$/.test(b.value)) o.hasta = b.value; ohGuardar(o); ohAplicar(); pintar(); };
+    c.addEventListener("change", cambiar); a.addEventListener("change", cambiar); b.addEventListener("change", cambiar);
+    grupo.addEventListener("click", () => { const o = ohLeer(); if (o.on) { o.on = false; ohGuardar(o); pintar(); } }, true);
+    pintar();
+  }
+
+  /* --- Este mes frente al mismo mes del año pasado (dentro de «Comparar dos meses») --- */
+  function yoDatos(ahora) {
+    const hoy = ahora || new Date(), y = hoy.getFullYear(), m = hoy.getMonth(), dd = hoy.getDate();
+    const clave = yy => yy + "-" + String(m + 1).padStart(2, "0");
+    const a = clave(y), b = clave(y - 1); let ta = 0, tb = 0, tbMes = 0, da = new Set(), db = new Set();
+    registros().forEach(r => {
+      const f = String(r.fecha).slice(0, 10), mi = Math.max(0, Number(r.minutos) || 0);
+      if (f.startsWith(a)) { ta += mi; da.add(f); } else if (f.startsWith(b)) { tbMes += mi; if (+f.slice(8, 10) <= dd) { tb += mi; db.add(f); } }
+    });
+    return { y, m, dd, ta, tb, tbMes, da: da.size, db: db.size };
+  }
+  function yoPintar() {
+    const cuerpo = document.querySelector("#compararMesesV202 .stats-accordion-cuerpo-v183"); if (!cuerpo) return;
+    let s = $("interanualV27664");
+    if (!s) { s = document.createElement("div"); s.id = "interanualV27664"; s.className = "interanual-v27664"; cuerpo.appendChild(s); }
+    const d = yoDatos(), mes = MESES_L[d.m], mx = Math.max(d.ta, d.tb, 1);
+    let msg;
+    if (!d.tb && !d.tbMes) msg = "Aún no hay registros de " + mes + " de " + (d.y - 1) + " para comparar.";
+    else if (d.ta === d.tb) msg = "Justo lo mismo que a estas alturas de " + mes + " de " + (d.y - 1) + ".";
+    else msg = (d.ta > d.tb ? "+" : "−") + v8Hm(Math.abs(d.ta - d.tb)) + (d.ta > d.tb ? " más" : " menos") + " que a estas alturas de " + mes + " de " + (d.y - 1) + ".";
+    const firma = [d.ta, d.tb, d.tbMes, d.y, d.m, d.dd].join("|"); if (s.dataset.firma === firma) return; s.dataset.firma = firma;
+    s.innerHTML = '<h4>Mismo mes, un año antes</h4>' +
+      '<div class="yo-fila"><span>' + rvEsc(mes + " " + d.y) + '</span><i class="yo-barra"><b class="yo-a" style="width:' + Math.round(d.ta / mx * 100) + '%"></b></i><em>' + rvEsc(v8Hm(d.ta)) + '</em></div>' +
+      '<div class="yo-fila"><span>' + rvEsc(mes + " " + (d.y - 1)) + '</span><i class="yo-barra"><b class="yo-b" style="width:' + Math.round(d.tb / mx * 100) + '%"></b></i><em>' + rvEsc(v8Hm(d.tb)) + '</em></div>' +
+      '<p class="yo-msg">' + rvEsc(msg) + (d.tbMes > d.tb ? " El mes completo de " + (d.y - 1) + " fue de " + rvEsc(v8Hm(d.tbMes)) + "." : "") + '</p>';
+  }
+  function yoInstalar() {
+    yoPintar();
+    if (window.__yoV27664) return; window.__yoV27664 = 1;
+    window.addEventListener("miServicio:registroGuardadoV188", () => setTimeout(yoPintar, 400));
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".nav-item,#compararMesesV202 summary")) setTimeout(yoPintar, 250); });
+  }
+
+  /* --- Resumen del domingo y recuerdos «hace un año» (se muestran como primera curiosidad de Inicio) --- */
+  function rrResumenSemana(porDia, hoy) {
+    if (hoy.getDay() !== 0) return null;
+    const lun = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 6, 12), ant = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() - 7, 12);
+    let t = 0, p = 0, dias = 0, mj = null;
+    for (let i = 0; i < 7; i++) {
+      const f = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + i, 12), g = new Date(ant.getFullYear(), ant.getMonth(), ant.getDate() + i, 12);
+      const v = porDia.get(fechaISO(f)) || 0, w = porDia.get(fechaISO(g)) || 0; t += v; p += w; if (v > 0) { dias++; if (!mj || v > mj[1]) mj = [f.getDay(), v]; }
+    }
+    if (t <= 0) return null;
+    let tx = "Tu semana: " + formatearTiempo(t) + " en " + dias + (dias === 1 ? " día" : " días") + (mj ? "; el mejor, el " + DIAS_L[mj[0]] + " (" + formatearTiempo(mj[1]) + ")" : "");
+    if (p > 0) tx += t >= p ? ", " + formatearTiempo(t - p) + " más que la anterior." : ", " + formatearTiempo(p - t) + " menos que la anterior."; else tx += ".";
+    return tx;
+  }
+  function rrRecuerdo(hoy) {
+    const f = fechaISO(new Date(hoy.getFullYear() - 1, hoy.getMonth(), hoy.getDate(), 12));
+    const l = registros().filter(r => String(r.fecha).slice(0, 10) === f && Number(r.minutos) > 0).sort((a, b) => Number(b.minutos) - Number(a.minutos));
+    if (!l.length) return null;
+    const r = l[0], tot = l.reduce((s, x) => s + Number(x.minutos), 0), n = (r.companero || "").trim();
+    return "Hace un año, un " + DIAS_L[deISO(f).getDay()] + " como hoy: " + nombreTipo(r.tipo) + " · " + formatearTiempo(tot) + (n ? " con " + n : "") + ".";
+  }
+
+  /* --- Duración sugerida al registrar --- */
+  function sgDatos() {
+    const tipo = ($("tipoRegistro") || {}).value; if (!V8_NOMBRE[tipo]) return null;
+    const fe = ($("fechaRegistro") || {}).value, wd = fe && /^\d{4}-\d{2}-\d{2}/.test(fe) ? deISO(fe).getDay() : new Date().getDay();
+    const l = registros().filter(r => r.tipo === tipo && Number(r.minutos) > 0 && Number(r.minutos) <= 1440).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    if (l.length < 3) return null;
+    const med = a => { const s = a.map(r => Number(r.minutos)).sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const mismo = l.filter(r => deISO(r.fecha).getDay() === wd).slice(0, 8), base = mismo.length >= 3 ? mismo : l.slice(0, 12);
+    return { tipo, min: Math.max(15, Math.round(med(base) / 15) * 15), dia: mismo.length >= 3 ? DIAS_L[wd] : null };
+  }
+  function sgPintar() {
+    const g = document.querySelector("#vista-registrar .grupo-tiempo"), at = g && g.querySelector(".atajos-tiempo"); if (!g || !at) return;
+    let b = $("sugeridaV27664");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "sugeridaV27664"; b.className = "sugerida-v27664"; at.parentNode.insertBefore(b, at);
+      b.addEventListener("click", () => {
+        const d = sgDatos(); if (!d) return; const h = $("horasRegistro"), m = $("minutosRegistro"); if (!h || !m) return;
+        h.value = String(Math.floor(d.min / 60)); m.value = String(d.min % 60);
+        [h, m].forEach(x => { x.dispatchEvent(new Event("input", { bubbles: true })); x.dispatchEvent(new Event("change", { bubbles: true })); });
+        b.hidden = true;
+      }); }
+    const d = sgDatos(), act = (parseInt(($("horasRegistro") || {}).value, 10) || 0) * 60 + (parseInt(($("minutosRegistro") || {}).value, 10) || 0);
+    if (!d || act === d.min) { b.hidden = true; return; }
+    const tx = "💡 Sueles dedicar " + v8Hm(d.min) + (d.dia ? " los " + d.dia + "s" : "") + " a " + V8_NOMBRE[d.tipo] + " · Usar";
+    if (b.textContent !== tx) b.textContent = tx; b.hidden = false;
+  }
+
+  /* --- «Igual que ayer»: repite el registro principal de ayer con un toque --- */
+  function ayDatos() {
+    const a = new Date(); a.setDate(a.getDate() - 1); const f = fechaISO(a);
+    const l = registros().filter(r => String(r.fecha).slice(0, 10) === f && V8_NOMBRE[r.tipo] && Number(r.minutos) > 0 && Number(r.minutos) <= 1440).sort((x, y) => Number(y.minutos) - Number(x.minutos));
+    if (!l.length) return null; const r = l[0];
+    return { tipo: r.tipo, min: Math.round(Number(r.minutos)), comp: String(r.companero || "").trim().slice(0, 60) };
+  }
+  function ayPintar() {
+    const vista = $("vista-registrar"); if (!vista) return;
+    let s = $("igualAyerV27664");
+    if (!s) {
+      const ref = $("avisoBorradorV260") || $("planRegistroV203"); if (!ref) return;
+      s = document.createElement("section"); s.id = "igualAyerV27664"; s.className = "igual-ayer-v27664"; s.setAttribute("aria-label", "Igual que ayer");
+      ref.parentNode.insertBefore(s, ref);
+      s.addEventListener("click", e => { const b = e.target.closest("button"); const d = b && ayDatos(); if (d) qrGuardar(d.tipo, d.min, d.comp); });
+    }
+    const d = ayDatos(); s.hidden = !d; if (!d) { s.textContent = ""; return; }
+    const html = '<button type="button" class="ay-boton" data-tipo="' + rvEsc(d.tipo) + '"><span aria-hidden="true">↺</span><b>Igual que ayer</b><small>' + rvEsc(V8_NOMBRE[d.tipo] + " · " + v8Hm(d.min) + (d.comp ? " · " + d.comp : "")) + '</small></button>';
+    if (s.__html !== html) { s.innerHTML = html; s.__html = html; }
+  }
+  function sgAyInstalar() {
+    sgPintar(); ayPintar();
+    if (window.__sgV27664) return; window.__sgV27664 = 1;
+    setInterval(() => { const v = $("vista-registrar"); if (v && v.classList.contains("activa") && !document.hidden) { sgPintar(); ayPintar(); } }, 800);
+    window.addEventListener("miServicio:registroGuardadoV188", () => setTimeout(() => { sgPintar(); ayPintar(); }, 400));
+  }
+
+  /* --- Informe mensual para imprimir o guardar en PDF --- */
+  function infFecha(f) { const p = String(f).slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function infMesActual() { const i = $("mesResumenV143"); return i && /^\d{4}-\d{2}$/.test(i.value) ? i.value : fechaISO(new Date()).slice(0, 7); }
+  function infHTML(mes) {
+    const regs = registros().filter(r => String(r.fecha).startsWith(mes) && Number(r.minutos) > 0).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.creadoEn || "").localeCompare(String(b.creadoEn || "")));
+    const p = mes.split("-").map(Number), nombreMes = MESES_L[p[1] - 1].charAt(0).toUpperCase() + MESES_L[p[1] - 1].slice(1) + " de " + p[0];
+    const porTipo = {}, dias = new Set(); let total = 0, cursos = 0;
+    regs.forEach(r => { const m = Number(r.minutos) || 0; porTipo[r.tipo] = (porTipo[r.tipo] || 0) + m; total += m; dias.add(String(r.fecha).slice(0, 10)); cursos += Number(r.cursosBiblicos) || 0; });
+    let obj = 0; try { obj = omObjetivoDe(mes) || 0; } catch (e) { obj = objetivo(); }
+    const nombre = (ls("miServicio.nombreSaludo") || "").trim().slice(0, 60);
+    const filas = regs.map(r => '<tr><td>' + infFecha(r.fecha) + '</td><td>' + rvEsc(nombreTipo(r.tipo)) + '</td><td class="inf-num">' + rvEsc(fmt(Number(r.minutos))) + '</td><td>' + rvEsc(r.companero || "") + '</td><td class="inf-num">' + (Number(r.cursosBiblicos) || "") + '</td><td>' + rvEsc(String(r.notas || "").slice(0, 160)) + '</td></tr>').join("");
+    const resumen = Object.keys(porTipo).map(t => '<li><span>' + rvEsc(nombreTipo(t)) + '</span><b>' + rvEsc(fmt(porTipo[t])) + '</b></li>').join("");
+    return '<h1>Informe de servicio</h1><p class="inf-sub">' + rvEsc(nombreMes) + (nombre ? " · " + rvEsc(nombre) : "") + '</p>' +
+      '<div class="inf-cifras"><div><small>Total</small><b>' + rvEsc(fmt(total)) + '</b></div><div><small>Días con actividad</small><b>' + dias.size + '</b></div>' +
+      (obj > 0 ? '<div><small>Objetivo</small><b>' + rvEsc(fmt(obj)) + ' · ' + Math.round(total / obj * 100) + '%</b></div>' : '') + (cursos ? '<div><small>Cursos bíblicos</small><b>' + cursos + '</b></div>' : '') + '</div>' +
+      (resumen ? '<ul class="inf-resumen">' + resumen + '</ul>' : '') +
+      (regs.length ? '<div class="inf-tabla-wrap"><table class="inf-tabla"><thead><tr><th>Fecha</th><th>Actividad</th><th class="inf-num">Tiempo</th><th>Acompañante</th><th class="inf-num">Cursos</th><th>Notas</th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<p class="inf-vacio">No hay registros en este mes.</p>') +
+      '<p class="inf-pie">Generado con Mi Servicio el ' + infFecha(fechaISO(new Date())) + '</p>';
+  }
+  function infCerrar() { const o = $("informeV27664"); if (o) o.remove(); }
+  function infAbrir() {
+    if ($("informeV27664")) return;
+    const o = document.createElement("div"); o.id = "informeV27664"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Informe mensual");
+    const mes = infMesActual();
+    o.innerHTML = '<div class="inf-barra no-imprimir"><button type="button" class="inf-cerrar boton-secundario">Cerrar</button><input type="month" class="inf-mes campo" aria-label="Mes del informe" value="' + mes + '"><button type="button" class="inf-imprimir boton-guardar">Imprimir / PDF</button></div><div class="inf-hoja">' + infHTML(mes) + '</div>';
+    document.body.appendChild(o);
+    o.querySelector(".inf-cerrar").addEventListener("click", infCerrar);
+    o.querySelector(".inf-mes").addEventListener("change", e => { if (/^\d{4}-\d{2}$/.test(e.target.value)) o.querySelector(".inf-hoja").innerHTML = infHTML(e.target.value); });
+    o.querySelector(".inf-imprimir").addEventListener("click", () => { try { window.print(); } catch (e) { avisoV202("No se pudo abrir la impresión en este navegador."); } });
+    const h = o.querySelector(".inf-cerrar"); try { h.focus({ preventScroll: true }); } catch (e) {}
+    document.addEventListener("keydown", function esc(e) { if (!$("informeV27664")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { infCerrar(); document.removeEventListener("keydown", esc); } });
+  }
+  function infInstalar() {
+    const cont = document.querySelector(".compartir-mes-v260"); if (!cont || $("informePdfV27664")) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "informePdfV27664"; b.className = "boton-secundario"; b.textContent = "Informe mensual (PDF)";
+    b.addEventListener("click", infAbrir); cont.appendChild(b);
+  }
+
+  /* --- Importar desde CSV (el mismo formato que «Exportar todo (CSV)») --- */
+  function cvParsear(texto) {
+    texto = String(texto || "").replace(/^\uFEFF/, "");
+    const pri = texto.split(/\r?\n/, 1)[0] || "", cnt = c => pri.split(c).length - 1;
+    const d = cnt(";") >= cnt(",") && cnt(";") >= cnt("\t") ? ";" : cnt("\t") > cnt(",") ? "\t" : ",";
+    const filas = []; let f = [], c = "", q = false;
+    for (let i = 0; i < texto.length; i++) {
+      const ch = texto[i];
+      if (q) { if (ch === '"') { if (texto[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === d) { f.push(c); c = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && texto[i + 1] === "\n") i++; f.push(c); c = ""; if (f.some(x => x.trim() !== "")) filas.push(f); f = []; }
+      else c += ch;
+    }
+    f.push(c); if (f.some(x => x.trim() !== "")) filas.push(f);
+    return filas;
+  }
+  function cvFecha(s) {
+    s = String(s || "").trim(); let y, m, d, x;
+    if ((x = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) { y = +x[1]; m = +x[2]; d = +x[3]; }
+    else if ((x = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(s))) { d = +x[1]; m = +x[2]; y = +x[3]; if (y < 100) y += 2000; }
+    else return null;
+    const t = new Date(y, m - 1, d, 12); if (y < 2000 || y > 2100 || t.getFullYear() !== y || t.getMonth() !== m - 1 || t.getDate() !== d) return null;
+    return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+  function cvPreparar(texto) {
+    if (String(texto || "").length > 5000000) return { error: "El archivo es demasiado grande." };
+    const filas = cvParsear(texto); if (filas.length < 2) return { error: "El archivo no tiene filas de datos." };
+    const cab = filas[0].map(x => frSin(x).trim()), ix = fn => cab.findIndex(fn);
+    const iF = ix(x => x.startsWith("fecha")), iA = ix(x => x.startsWith("actividad") || x === "tipo"), iH = ix(x => x === "horas"), iM = ix(x => x === "minutos"), iT = ix(x => x.startsWith("tiempo total")),
+      iC = ix(x => x.startsWith("acompan") || x.startsWith("companero")), iCu = ix(x => x.startsWith("curso")), iN = ix(x => x.startsWith("nota"));
+    if (iF < 0 || iA < 0 || (iM < 0 && iT < 0)) return { error: "No reconozco las columnas. Necesito al menos: Fecha, Actividad y Minutos (o Tiempo total en horas)." };
+    const tipos = frTipos(), tipoDe = n => { n = frSin(n).trim(); return Object.keys(tipos).find(t => tipos[t].includes(n)) || null; };
+    const existentes = new Set(registros().map(r => [String(r.fecha).slice(0, 10), r.tipo, Math.round(Number(r.minutos) || 0), String(r.companero || "").trim()].join("|")));
+    const nuevos = []; let dup = 0, inval = 0; const ahora = new Date().toISOString();
+    filas.slice(1).forEach(f => {
+      const fecha = cvFecha(f[iF]), tipo = tipoDe(f[iA] || "");
+      let min = 0;
+      if (iM >= 0) min = (iH >= 0 ? (parseInt(f[iH], 10) || 0) * 60 : 0) + (parseInt(f[iM], 10) || 0);
+      if (!min && iT >= 0) min = Math.round((parseFloat(String(f[iT] || "").replace(",", ".")) || 0) * 60);
+      if (!fecha || !tipo || !(min > 0) || min > 1440) { inval++; return; }
+      const comp = String(iC >= 0 ? f[iC] || "" : "").trim().slice(0, 80), k = [fecha, tipo, min, comp].join("|");
+      if (existentes.has(k)) { dup++; return; } existentes.add(k);
+      nuevos.push({ id: crearID(), fecha, tipo, minutos: min, notas: String(iN >= 0 ? f[iN] || "" : "").slice(0, 2000), companero: comp, cursosBiblicos: Math.max(0, Math.min(99, iCu >= 0 ? parseInt(f[iCu], 10) || 0 : 0)), creadoEn: ahora, modificadoEn: ahora, sincronizacion: { estado: "pendiente", ultimaSincronizacion: null } });
+    });
+    return { nuevos, dup, inval, total: filas.length - 1 };
+  }
+  function cvAplicar(p) {
+    const antes = estado.registros, ids = new Set(p.nuevos.map(r => r.id));
+    estado.registros = [...antes, ...p.nuevos];
+    let ok = false; try { ok = guardarRegistros(); } catch (e) {}
+    if (!ok) { estado.registros = antes; return false; }
+    try { actualizarTodaLaInterfaz(); } catch (e) {}
+    avisoV202("✓ " + p.nuevos.length + (p.nuevos.length === 1 ? " registro importado" : " registros importados"), () => {
+      const a2 = estado.registros; estado.registros = a2.filter(r => !ids.has(r.id));
+      let g = false; try { g = guardarRegistros(); } catch (e) {}
+      if (!g) { estado.registros = a2; avisoV202("No se pudo deshacer."); return; }
+      try { actualizarTodaLaInterfaz(); } catch (e) {} avisoV202("Importación deshecha");
+    });
+    return true;
+  }
+  async function cvArchivo(file) {
+    const est = $("estadoCsvV27664"), dec = m => { if (est) est.textContent = m; };
+    try {
+      const p = cvPreparar(await file.text());
+      if (p.error) { dec(p.error); return; }
+      if (!p.nuevos.length) { dec("No hay nada nuevo: " + p.dup + " ya estaban y " + p.inval + " filas no válidas."); return; }
+      const msg = "Se van a añadir " + p.nuevos.length + " registros nuevos" + (p.dup ? " (" + p.dup + " ya existían y se omiten)" : "") + (p.inval ? " (" + p.inval + " filas no válidas se omiten)" : "") + ". No se borra ni se cambia nada de lo que ya tienes y podrás deshacerlo. ¿Importar?";
+      if (!window.confirm(msg)) { dec("Importación cancelada. No se ha cambiado nada."); return; }
+      dec(cvAplicar(p) ? p.nuevos.length + " registros importados ✓" : "No se pudo guardar. No se ha cambiado nada.");
+    } catch (e) { dec("No se pudo leer el archivo."); }
+  }
+  function cvInstalar() {
+    if ($("importarCsvV27664")) return;
+    const ref = $("csvTodoV264"); if (!ref) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "importarCsvV27664"; b.className = "boton-secundario"; b.textContent = "Importar desde CSV";
+    const i = document.createElement("input"); i.type = "file"; i.id = "archivoCsvV27664"; i.accept = ".csv,text/csv,text/plain"; i.hidden = true;
+    const p = document.createElement("p"); p.id = "estadoCsvV27664"; p.className = "ayuda-v203"; p.setAttribute("role", "status");
+    ref.insertAdjacentElement("afterend", b); b.insertAdjacentElement("afterend", i); i.insertAdjacentElement("afterend", p);
+    b.addEventListener("click", () => i.click());
+    i.addEventListener("change", () => { const f = i.files && i.files[0]; if (f) cvArchivo(f); i.value = ""; });
+  }
+
+  function v64Instalar() { try { sdInstalar(); ohInstalar(); yoInstalar(); sgAyInstalar(); infInstalar(); cvInstalar(); } catch (e) { console.warn("[V27664]", e); } }
+  window.MiServicioV27664 = { ohModo, ohLeer, yoDatos, rrResumenSemana, rrRecuerdo, sgDatos, ayDatos, infHTML, cvParsear, cvPreparar, cvAplicar, sdTono };
+
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
   function omClave(d) { return fechaISO(d || new Date()).slice(0, 7); }
@@ -3759,7 +4071,7 @@
     if (f && sp.dataset.fechaV27635 !== f) sp.dataset.fechaV27635 = f;
     if (!f && sp.dataset.fechaV27635) delete sp.dataset.fechaV27635;
   }
-  const CM_FILAS = [["wrappedBotonV267", "Resumen del mes", ""], ["wrappedSemanaBotonV269", "Resumen de la semana", ""], ["compartirMesV260", "Compartir resumen", "Texto con tus cifras"], ["tarjetaMesV27629", "Tarjeta del mes", "Imagen para compartir"], ["csvMesV264", "Exportar mes (CSV)", "Hoja de cálculo"]];
+  const CM_FILAS = [["wrappedBotonV267", "Resumen del mes", ""], ["wrappedSemanaBotonV269", "Resumen de la semana", ""], ["compartirMesV260", "Compartir resumen", "Texto con tus cifras"], ["tarjetaMesV27629", "Tarjeta del mes", "Imagen para compartir"], ["csvMesV264", "Exportar mes (CSV)", "Hoja de cálculo"], ["informePdfV27664", "Informe mensual", "Imprimir o guardar en PDF"]];
   function cmCerrar() { const o = $("cmV27635"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
   function cmAbrir() {
     if ($("cmV27635")) return;

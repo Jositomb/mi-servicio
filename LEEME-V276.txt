@@ -331,3 +331,14 @@ V27661 · Misma funcionalidad que la V27660, pero con número de versión nuevo 
 
 V27662: si ocultas «Objetivo del mes» pero dejas marcado «Personaje del objetivo», se muestra solo el caminito (pista, personaje y meta), sin barra ni porcentajes.
 V27663: efecto cristal más marcado en Historial y Estadísticas con imagen de fondo (tarjetas ~24 % opacas en claro y ~30 % en oscuro, desenfoque 12 px, más saturación y borde de luz) para que se vea la imagen detrás.
+
+V27664 · nueve mejoras (bloque 50 de v276.js; no cambian registros, preferencias ni copias JSON):
+ - Sonido suave al guardar y al llegar a un hito del objetivo (25/50/75/100 %). Ajustes › casilla bajo «Vibración suave». Clave nueva solo de este dispositivo: miServicio.sonidoV27664.
+ - Oscuro automático por hora (Ajustes › Personalizar › Apariencia). Clave nueva: miServicio.oscuroHoraV27664 {on, desde, hasta}. Pulsar Automático/Claro/Oscuro a mano lo apaga.
+ - «Mismo mes, un año antes»: barras dentro de Estadísticas › Más › Comparar dos meses.
+ - Resumen de la semana (domingos) y recuerdo «hace un año»: salen como primera curiosidad de Inicio (hay que tener marcada «Curiosidad del día» en Secciones).
+ - Duración sugerida al registrar (mediana de tus últimos registros de esa actividad, a 15 min; mismo día de la semana si hay 3 o más).
+ - «Igual que ayer» en Registrar (se oculta junto con «Registros habituales» en Secciones).
+ - Informe mensual para imprimir o guardar en PDF (Estadísticas › Compartir y exportar › Informe mensual).
+ - Importar desde CSV (Ajustes › Tus datos): acepta el formato de «Exportar todo (CSV)», solo añade registros nuevos, omite duplicados y se puede deshacer.
+V27663 y anteriores: ver arriba.
