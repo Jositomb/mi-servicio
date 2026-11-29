@@ -3408,8 +3408,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4203,6 +4203,32 @@
     rzDespertar();
   }
   window.MiServicioV27665 = { rpReposo: rzReposo, rpDespertar: rzDespertar, rpConfig: ms => { RZ.ms = ms; rzDespertar(); }, fotoProcesar, fotoLeer, ftModo, bvMostrar, bvCerrar, nlAplicar, avAplicar };
+
+  /* 52 · V27666 · Ajustes: «Personalizar» ordenado en subgrupos con título (solo mueve y rotula; no toca ids, claves ni datos) */
+  const SG_GRUPOS = [
+    ["aspecto", "Aspecto", [".modo-color-v27627", ".estilo-superficies-v264", "#temasV269", ".selector-ambiente-v260", ".aj-sub-v27648:not([class*=modo-color]):not([class*=estilo-superficies]):not(#temasV269):not([class*=selector-ambiente]):not([class*=estacion-viva]):not([class*=recordatorio]):not([class*=aviso-cal]):not([class*=gestos]):not([class*=inicio-]):not([class*=secciones]):not([class*=texto-]):not([class*=concentracion]):not([class*=lado-fab]):not([class*=descanso])", ".texto-v27645", ".estacion-viva-v27628"]],
+    ["inicio", "Inicio y Registrar", [".inicio-v27636", ".secciones-v27647", ".concentracion-v27645", ".lado-fab-v27653", ".descanso-v27651"]],
+    ["avisos", "Avisos, sonido y gestos", [".recordatorio-v27631", ".aviso-cal-v27643", ".gestos-v27633"]],
+    ["personal", "Gráficos y personal", ["details.personalizar-grupo-v260", ".aj-restablecer-v27649"]]
+  ];
+  function sgOrdenarAjustes() {
+    const cuerpo = document.querySelector("#aparienciaV201 .apariencia-cuerpo-v201"); if (!cuerpo) return;
+    const deseado = [], usados = new Set();
+    SG_GRUPOS.forEach(g => {
+      const cabId = "ajSub" + g[0] + "V27666";
+      let cab = $(cabId);
+      if (!cab) { cab = document.createElement("p"); cab.id = cabId; cab.className = "aj-subgrupo-v27666"; cab.textContent = g[1]; }
+      const items = [];
+      g[2].forEach(sel => cuerpo.querySelectorAll(":scope > " + sel).forEach(e => { if (!usados.has(e)) { usados.add(e); items.push(e); } }));
+      if (items.length) deseado.push(cab, ...items);
+    });
+    [...cuerpo.children].forEach(e => { if (!usados.has(e) && !e.classList.contains("aj-subgrupo-v27666")) deseado.push(e); });
+    const actual = [...cuerpo.children];
+    if (actual.length === deseado.length && deseado.every((e, i) => actual[i] === e)) return;
+    deseado.forEach(e => cuerpo.appendChild(e));
+  }
+  function v66Instalar() { try { sgOrdenarAjustes(); } catch (e) {} }
+  window.MiServicioV27666 = { sgOrdenarAjustes };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

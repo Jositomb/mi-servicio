@@ -15176,3 +15176,8 @@ body #abrirAjustesV260.avatar.avatar-foto-v27665{color:transparent!important;tex
 
 /* ===== V27665 · reposo: animaciones decorativas en pausa tras 45 s sin tocar (no afecta al Modo Visita ni a la bienvenida) ===== */
 html.reposo-v27665:not(:has(#visitaV27659)):not(:has(#bienvenidaV27665)) *,html.reposo-v27665:not(:has(#visitaV27659)):not(:has(#bienvenidaV27665)) *::before,html.reposo-v27665:not(:has(#visitaV27659)):not(:has(#bienvenidaV27665)) *::after{animation-play-state:paused!important}
+
+/* V27666 · subgrupos dentro de Personalizar */
+.aj-subgrupo-v27666{margin:8px 4px 0;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.55}
+.aj-subgrupo-v27666:first-child{margin-top:6px}
+html body:not(#bta):not(#btb) #vista-ajustes.aj-buscando-v27649 .aj-subgrupo-v27666{display:none!important}

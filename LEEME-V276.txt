@@ -350,3 +350,5 @@ V27665 · personalización final (bloque 51 de v276.js). Claves nuevas solo de e
  - Pantalla de bienvenida al abrir (activada por defecto; Ajustes › «Pantalla de bienvenida al abrir la app»). Un toque la cierra; no sale al abrir desde un atajo (?accion=).
  - 4 temas nuevos: Esmeralda, Coral, Turquesa, Grafito (usan «Tu color» + ambiente + metal).
  - RENDIMIENTO: corregido un bucle de V27664 (el «oscuro por hora» reescribía la página en cada revisión, ~5 veces por segundo). Además: el «respirar» del botón del cronómetro ya no anima sombra/brillo, y las animaciones decorativas se pausan tras 45 s sin tocar la pantalla (no en Modo Visita).
+
+V27666 · Ajustes: «Personalizar» ordenado en subgrupos con título (Aspecto · Inicio y Registrar · Avisos, sonido y gestos · Gráficos y personal). Solo se mueven y rotulan los apartados existentes: no cambia ningún ajuste, clave ni dato. El buscador de Ajustes (V27649) sigue funcionando y oculta los títulos al buscar.
