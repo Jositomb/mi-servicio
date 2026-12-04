@@ -3408,8 +3408,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4483,6 +4483,173 @@
   }
   function v68Instalar() { try { paPintar(); pqPintar(); } catch (e) { console.warn("[V27668]", e); } }
   window.MiServicioV27668 = { paCalcular, paAbrir, pqResponder };
+
+  /* 55 · V27669 · Isla de actividad (píldora flotante: cronómetro en vivo y confirmación al guardar) y Mi cielo (tus días como estrellas). Solo lee datos; no guarda nada salvo el interruptor de la isla. */
+  const IS_K = "miServicio.islaV27669", IS = { toast: null, t: 0, abierto: false };
+  function isActiva() { return ls(IS_K) !== "0"; }
+  function isCron() { try { const o = JSON.parse(ls("miServicio.cronometroV264") || "null"); return o && o.inicio > 0 ? o : null; } catch (e) { return null; } }
+  function isFmt(ms) { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
+  function isPon(el, prop, val) { if (el && el[prop] !== val) el[prop] = val; }
+  function isIr(vista) { const b = document.querySelector('.nav-item[data-vista="' + vista + '"]'); if (b) b.click(); }
+  function isCrear() {
+    let e = $("islaV27669"); if (e) return e;
+    e = document.createElement("div"); e.id = "islaV27669"; e.hidden = true;
+    e.innerHTML = '<div class="is-caja"><button type="button" class="is-pildora" aria-expanded="false" aria-label="Actividad en curso"><span class="is-punto" aria-hidden="true"></span><span class="is-texto"></span><span class="is-tiempo"></span></button><div class="is-panel" hidden><p class="is-nombre"></p><div class="is-acciones"><button type="button" data-is="pausa" class="is-btn">⏸ Pausar</button><button type="button" data-is="terminar" class="is-btn is-fin">■ Terminar</button><button type="button" data-is="abrir" class="is-btn">Abrir</button></div></div></div><span class="is-anuncio" role="status" aria-live="polite"></span>';
+    document.body.appendChild(e);
+    e.querySelector(".is-pildora").addEventListener("click", () => { if (e.dataset.modo === "toast") { IS.toast = null; isPintar(); return; } IS.abierto = !IS.abierto; isPintar(); });
+    e.querySelector(".is-acciones").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-is]"); if (!b) return; const a = b.dataset.is;
+      if (a === "pausa") { const x = $("cronPausaV264"); if (x) x.click(); }
+      else if (a === "terminar") { const x = $("cronTerminarV264"); if (x) x.click(); IS.abierto = false; isIr("registrar"); }
+      else if (a === "abrir") { IS.abierto = false; isIr("registrar"); }
+      setTimeout(isPintar, 120);
+    });
+    return e;
+  }
+  function isPintar() {
+    const e = isCrear(), cr = isCron(), ahora = Date.now();
+    if (IS.toast && IS.toast.hasta < ahora) IS.toast = null;
+    const vr = $("vista-registrar"), enReg = !!vr && vr.classList.contains("activa");
+    const tapado = !!document.querySelector("#cronInmersivoV27655,#capsulaV27667,#bienvenidaV27665,#cieloV27669,#wrappedV267") || document.body.classList.contains("ci-abierto-v27655");
+    const modo = !isActiva() || tapado ? "" : IS.toast ? "toast" : (cr && !enReg) ? (cr.pausado ? "pausa" : "cron") : "";
+    if (!modo) { if (!e.hidden) { e.hidden = true; e.dataset.modo = ""; } IS.abierto = false; return; }
+    const nuevo = e.hidden; if (nuevo) { e.hidden = false; e.classList.remove("is-entra"); void e.offsetWidth; e.classList.add("is-entra"); }
+    if (e.dataset.modo !== modo) e.dataset.modo = modo;
+    const pil = e.querySelector(".is-pildora"), pan = e.querySelector(".is-panel");
+    if (modo === "toast") { isPon(e.querySelector(".is-texto"), "textContent", IS.toast.txt); isPon(e.querySelector(".is-tiempo"), "textContent", IS.toast.sub || ""); IS.abierto = false; }
+    else {
+      let nom = "Cronómetro"; try { nom = frNombreTipo(cr.tipo); } catch (x) {}
+      isPon(e.querySelector(".is-texto"), "textContent", nom); isPon(e.querySelector(".is-tiempo"), "textContent", isFmt((cr.pausado || ahora) - cr.inicio - (Number(cr.pausas) || 0)));
+      isPon(e.querySelector(".is-nombre"), "textContent", (cr.pausado ? "En pausa · " : "En curso · ") + nom);
+      isPon(e.querySelector('[data-is="pausa"]'), "textContent", cr.pausado ? "▶ Reanudar" : "⏸ Pausar");
+    }
+    const ab = IS.abierto && modo !== "toast"; if (pan.hidden === ab) pan.hidden = !ab;
+    const ex = String(ab); if (pil.getAttribute("aria-expanded") !== ex) pil.setAttribute("aria-expanded", ex);
+  }
+  function isAvisar(txt, sub) {
+    if (!isActiva()) return; IS.toast = { txt, sub, hasta: Date.now() + 3800 }; isPintar();
+    const an = document.querySelector("#islaV27669 .is-anuncio"); if (an) an.textContent = txt + (sub ? ". " + sub : "");
+    clearTimeout(IS.t); IS.t = setTimeout(isPintar, 3900);
+  }
+  function isAlGuardar(ev) {
+    const r = ev && ev.detail && ev.detail.registro; if (!r || r.creadoEn !== r.modificadoEn) return;
+    setTimeout(() => { let sub = ""; try { const p = Math.round(ivPctObjetivo() || 0); if (objetivo() > 0) sub = "Objetivo " + Math.min(p, 999) + "%"; } catch (e) {} isAvisar("✓ " + v8Hm(r.minutos) + " guardados", sub); }, 450);
+  }
+  function isAjuste() {
+    if ($("islaActivaV27669")) return; const ref = $("sonidoV27664"), fila = ref && ref.closest("label"); if (!fila) return;
+    const l = document.createElement("label"); l.className = fila.className; l.innerHTML = '<input type="checkbox" id="islaActivaV27669"> Isla de actividad: cronómetro y avisos flotantes arriba';
+    fila.insertAdjacentElement("afterend", l); const c = l.querySelector("input"); c.checked = isActiva();
+    c.addEventListener("change", () => { lsSet(IS_K, c.checked ? "1" : "0"); isPintar(); });
+  }
+  function isInstalar() {
+    isAjuste(); isPintar();
+    if (window.__isV27669) return; window.__isV27669 = 1;
+    window.addEventListener("miServicio:registroGuardadoV188", isAlGuardar);
+    setInterval(() => { if (!document.hidden) isPintar(); }, 1000);
+  }
+
+  /* --- Mi cielo --- */
+  const CZ = { raf: 0, cv: null, w: 0, h: 0, dpr: 1, rango: "ano", datos: null, glow: {}, sel: null, t0: 0 };
+  const CZ_COL = { ministerio: [138, 184, 255], ldc: [255, 143, 184], asambleas: [255, 211, 122], otras: [196, 163, 255] };
+  function czRng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function czDatos(rango, hoy, regs) {
+    hoy = hoy || new Date(); const y = hoy.getFullYear(), m = hoy.getMonth(), hasta0 = fechaISO(hoy);
+    const todos = (regs || registros()).filter(r => Number(r.minutos) > 0 && /^\d{4}-\d{2}-\d{2}/.test(String(r.fecha)));
+    let desde, hasta, et;
+    if (rango === "mes") { desde = fechaISO(new Date(y, m, 1, 12)); hasta = fechaISO(new Date(y, m + 1, 0, 12)); et = MESES_L[m] + " de " + y; }
+    else if (rango === "todo") { const f = todos.map(r => String(r.fecha).slice(0, 10)).sort()[0]; desde = f && f < hasta0 ? f : hasta0; hasta = hasta0; et = "todo tu historial"; }
+    else { desde = y + "-01-01"; hasta = y + "-12-31"; et = String(y); }
+    const mp = new Map();
+    todos.forEach(r => { const f = String(r.fecha).slice(0, 10); if (f < desde || f > hasta) return; let d = mp.get(f); if (!d) { d = { f, min: 0, n: 0, tp: {} }; mp.set(f, d); } const mi = Number(r.minutos); d.min += mi; d.n++; d.tp[r.tipo] = (d.tp[r.tipo] || 0) + mi; });
+    const dias = [...mp.values()].sort((a, b) => a.f < b.f ? -1 : 1); let tot = 0, maxMin = 0;
+    dias.forEach(d => { d.tipo = Object.keys(d.tp).sort((a, b) => d.tp[b] - d.tp[a])[0]; tot += d.min; if (d.min > maxMin) maxMin = d.min; });
+    let racha = 0, cur = 0;
+    dias.forEach((d, i) => { cur = i && Math.round((deISO(d.f) - deISO(dias[i - 1].f)) / 86400000) === 1 ? cur + 1 : 1; if (cur > racha) racha = cur; });
+    let x0 = desde, x1 = hasta; if (rango !== "mes" && dias.length >= 2) { x0 = dias[0].f; x1 = dias[dias.length - 1].f; }
+    return { rango, desde, hasta, x0, x1, et, dias, tot, maxMin, racha };
+  }
+  function czAurora() { try { const o = objetivo(); return o > 0 && mesTotalCompu().comp >= o; } catch (e) { return false; } }
+  function czSprite(col) { const k = col.join(","); if (CZ.glow[k]) return CZ.glow[k]; const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.16, "rgba(" + col.join(",") + ",.95)"); r.addColorStop(.45, "rgba(" + col.join(",") + ",.28)"); r.addColorStop(1, "rgba(" + col.join(",") + ",0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return CZ.glow[k] = c; }
+  function czPos(D) {
+    const W = CZ.w, H = CZ.h, top = 130, bot = 96, a = deISO(D.x0).getTime(), b = deISO(D.x1).getTime(), span = Math.max(1, b - a);
+    return D.dias.map(d => { const rg = czRng(parseInt(d.f.replace(/-/g, ""), 10)), t = (deISO(d.f).getTime() - a) / span; const x = W * (0.07 + 0.86 * t) + (rg() - .5) * 8, y = top + 18 + (H - top - bot - 36) * rg(); d.x = x; d.y = y; d.r = 1.7 + 3.8 * Math.sqrt(d.min / Math.max(1, D.maxMin)); d.ph = rg() * 6.28; return d; });
+  }
+  function czDibujar(t) {
+    const c = CZ.cv; if (!c || !CZ.datos) return; const g = c.getContext("2d"), W = CZ.w, H = CZ.h, D = CZ.datos, red = movReducido();
+    g.setTransform(CZ.dpr, 0, 0, CZ.dpr, 0, 0);
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#040817"); bg.addColorStop(.55, "#0a1140"); bg.addColorStop(1, "#1b1650"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(W * .5, H * .52); g.rotate(-.55); const lg = g.createLinearGradient(0, -H * .16, 0, H * .16); lg.addColorStop(0, "rgba(120,130,255,0)"); lg.addColorStop(.5, "rgba(160,150,255,.14)"); lg.addColorStop(1, "rgba(120,130,255,0)"); g.fillStyle = lg; g.fillRect(-W * 1.2, -H * .16, W * 2.4, H * .32); g.restore();
+    const rb = czRng(7); for (let i = 0; i < 130; i++) { const x = rb() * W, y = rb() * H, r = .4 + rb() * 1.0, ph = rb() * 6.28; g.globalAlpha = (.25 + .3 * rb()) * (red ? 1 : .8 + .2 * Math.sin(t / 900 + ph)); g.fillStyle = "#cfd8ff"; g.fillRect(x, y, r, r); }
+    g.globalAlpha = 1;
+    if (czAurora()) {
+      g.save(); g.globalCompositeOperation = "lighter"; const tt = red ? 3000 : t;
+      for (let x = 0; x < W; x += 5) {
+        const u = x / W, y0 = H * .16 + 20 * Math.sin(x / 85 + tt / 2200) + 10 * Math.sin(x / 31 + tt / 1300), hh = 90 + 70 * (Math.sin(x / 57 + tt / 1700) * .6 + Math.sin(x / 23 + tt / 900) * .4 + 1) / 2 * 1.4;
+        const cr = Math.round(60 + 130 * Math.max(0, u - .55) * 2), cg = Math.round(255 - 90 * u), cb = Math.round(160 + 90 * u);
+        const gr = g.createLinearGradient(0, y0, 0, y0 + hh); gr.addColorStop(0, "rgba(" + cr + "," + cg + "," + cb + ",0)"); gr.addColorStop(.35, "rgba(" + cr + "," + cg + "," + cb + ",.30)"); gr.addColorStop(1, "rgba(" + cr + "," + cg + "," + cb + ",0)");
+        g.fillStyle = gr; g.fillRect(x, y0, 5, hh);
+      }
+      g.restore();
+    }
+    const P = D.dias;
+    g.lineWidth = 1; for (let i = 1; i < P.length; i++) { if (Math.round((deISO(P[i].f) - deISO(P[i - 1].f)) / 86400000) !== 1) continue; g.strokeStyle = "rgba(190,205,255,.28)"; g.beginPath(); g.moveTo(P[i - 1].x, P[i - 1].y); g.lineTo(P[i].x, P[i].y); g.stroke(); }
+    P.forEach(d => { const col = CZ_COL[d.tipo] || [235, 240, 255], sp = czSprite(col), tw = red ? 1 : .78 + .22 * Math.sin(t / 700 + d.ph), sz = d.r * 7 * (CZ.sel === d ? 1.5 : 1); g.globalAlpha = Math.min(1, tw); g.drawImage(sp, d.x - sz / 2, d.y - sz / 2, sz, sz); });
+    g.globalAlpha = 1;
+    if (!red) { const ciclo = 9000, k = (t % ciclo) / ciclo; if (k < .09) { const rg = czRng(Math.floor(t / ciclo) + 3), x0 = W * (.3 + .6 * rg()), y0 = H * (.12 + .2 * rg()), q = k / .09, L = 90; const x = x0 - q * 220, y = y0 + q * 110; const sg = g.createLinearGradient(x, y, x + L, y - L / 2); sg.addColorStop(0, "rgba(255,255,255," + (1 - q) + ")"); sg.addColorStop(1, "rgba(255,255,255,0)"); g.strokeStyle = sg; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y - L / 2); g.stroke(); } }
+    if (CZ.sel) { const d = CZ.sel; g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 1; g.beginPath(); g.arc(d.x, d.y, d.r * 3.6 + 4, 0, 6.283); g.stroke(); }
+    g.fillStyle = "rgba(255,255,255,.62)"; g.font = "600 13px -apple-system,system-ui,sans-serif"; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillText("Mi cielo · " + D.et + " · " + D.dias.length + (D.dias.length === 1 ? " estrella" : " estrellas") + (czAurora() ? " · aurora: objetivo cumplido" : ""), 16, H - 18);
+  }
+  function czBucle(t) { CZ.raf = 0; if (!$("cieloV27669")) return; if (!document.hidden && t - (CZ.ult || 0) >= 30) { CZ.ult = t; czDibujar(t); } if (!movReducido()) CZ.raf = requestAnimationFrame(czBucle); }
+  function czResumen() {
+    const D = CZ.datos, o = $("cieloV27669"); if (!o) return; const h = o.querySelector(".cz-sub");
+    h.textContent = D.dias.length ? D.dias.length + (D.dias.length === 1 ? " estrella" : " estrellas") + " · " + v8Hm(D.tot) + " · racha más larga " + D.racha + (D.racha === 1 ? " día" : " días") : "Aún no hay estrellas en este periodo. Cada día que registres brillará aquí.";
+    o.querySelector("canvas").setAttribute("aria-label", "Cielo con " + D.dias.length + " estrellas, una por cada día con actividad de " + D.et + ". " + h.textContent);
+  }
+  function czTamano() { const o = $("cieloV27669"); if (!o) return; const c = CZ.cv; CZ.dpr = Math.min(2, window.devicePixelRatio || 1); CZ.w = o.clientWidth; CZ.h = o.clientHeight; c.width = Math.round(CZ.w * CZ.dpr); c.height = Math.round(CZ.h * CZ.dpr); c.style.width = CZ.w + "px"; c.style.height = CZ.h + "px"; if (CZ.datos) czPos(CZ.datos); }
+  function czRango(r) {
+    CZ.rango = r; CZ.sel = null; CZ.datos = czDatos(r); czTamano(); czResumen(); const tip = $("cieloTipV27669"); if (tip) tip.hidden = true;
+    document.querySelectorAll("#cieloV27669 [data-cz]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cz === r)));
+    czDibujar(performance.now());
+  }
+  function czCerrar() { const o = $("cieloV27669"); if (!o) return; cancelAnimationFrame(CZ.raf); CZ.raf = 0; o.classList.add("cz-sale"); setTimeout(() => { if (o.parentNode) o.remove(); document.body.classList.remove("cz-abierto-v27669"); isPintar(); }, movReducido() ? 0 : 320); window.removeEventListener("resize", czTamanoEv); document.removeEventListener("keydown", czTecla); }
+  function czTamanoEv() { czTamano(); czDibujar(performance.now()); }
+  function czTecla(e) { if (e.key === "Escape") czCerrar(); }
+  function czToque(ev) {
+    const r = CZ.cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top; let b = null, bd = 30 * 30;
+    CZ.datos.dias.forEach(d => { const q = (d.x - x) ** 2 + (d.y - y) ** 2; if (q < bd) { bd = q; b = d; } });
+    const tip = $("cieloTipV27669"); CZ.sel = b;
+    if (!b) { tip.hidden = true; if (movReducido()) czDibujar(performance.now()); return; }
+    const dt = deISO(b.f); tip.textContent = DIAS_L[dt.getDay()] + " " + dt.getDate() + " de " + MESES_L[dt.getMonth()] + " · " + v8Hm(b.min) + " · " + nombreTipo(b.tipo);
+    tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(CZ.w - w - 8, b.x - w / 2)) + "px"; tip.style.top = Math.max(60, b.y - 46) + "px"; if (movReducido()) czDibujar(performance.now());
+  }
+  function czCompartir() {
+    const c = CZ.cv; if (!c) return; czDibujar(performance.now());
+    c.toBlob(async bl => {
+      if (!bl) return; const f = new File([bl], "mi-cielo.png", { type: "image/png" });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Mi cielo" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "mi-cielo.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, "image/png");
+  }
+  function czAbrir(rango) {
+    if ($("cieloV27669")) return; const o = document.createElement("div"); o.id = "cieloV27669"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Mi cielo");
+    o.innerHTML = '<canvas></canvas><div class="cz-cab"><div><h2>Mi cielo</h2><p class="cz-sub"></p></div><button type="button" class="cz-x" aria-label="Cerrar">✕</button></div><div class="cz-seg" role="group" aria-label="Periodo"><button type="button" data-cz="mes" aria-pressed="false">Este mes</button><button type="button" data-cz="ano" aria-pressed="false">Este año</button><button type="button" data-cz="todo" aria-pressed="false">Todo</button></div><div id="cieloTipV27669" class="cz-tip" hidden></div><div class="cz-pie"><span class="cz-leyenda"><i style="--c:#8ab8ff"></i>Ministerio<i style="--c:#ff8fb8"></i>LDC<i style="--c:#ffd37a"></i>Asambleas<i style="--c:#c4a3ff"></i>Otras</span><button type="button" class="cz-compartir">Compartir imagen</button></div>';
+    document.body.appendChild(o); document.body.classList.add("cz-abierto-v27669"); CZ.cv = o.querySelector("canvas"); CZ.t0 = performance.now();
+    o.querySelector(".cz-x").addEventListener("click", czCerrar); o.querySelector(".cz-compartir").addEventListener("click", czCompartir);
+    o.querySelector(".cz-seg").addEventListener("click", e => { const b = e.target.closest("[data-cz]"); if (b) czRango(b.dataset.cz); });
+    CZ.cv.addEventListener("click", czToque); window.addEventListener("resize", czTamanoEv); document.addEventListener("keydown", czTecla);
+    czRango(rango || "ano"); if (!movReducido()) CZ.raf = requestAnimationFrame(czBucle); try { o.querySelector(".cz-x").focus({ preventScroll: true }); } catch (e) {}
+    isPintar();
+  }
+  function czAcceso() {
+    if (!$("vista-estadisticas") || $("cieloAccesoV27669")) return;
+    const ref = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "cieloAccesoV27669"; b.className = "cz-acceso";
+    b.innerHTML = '<span class="cz-acceso-ico" aria-hidden="true">✨</span><span class="cz-acceso-tx"><b>Mi cielo</b><small>Tus días de servicio convertidos en estrellas</small></span><span aria-hidden="true">›</span>';
+    b.addEventListener("click", () => czAbrir("ano")); ref.parentNode.insertBefore(b, ref);
+  }
+  function v69Instalar() { try { isInstalar(); czAcceso(); } catch (e) { console.warn("[V27669]", e); } }
+  window.MiServicioV27669 = { czDatos, czAbrir, czCerrar, isAvisar, isCron, isFmt };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

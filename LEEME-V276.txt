@@ -358,3 +358,7 @@ V27667 · Cápsula del tiempo (Ajustes → Cuenta): escribes una nota para tu yo
 V27668 · Dos novedades:
  · Plan para tu objetivo (Inicio, bajo «Cierre previsto» → «Ver plan para llegar»): reparte lo que falta del objetivo del mes en los días que quedan, según tus días fuertes de las últimas 12 semanas y respetando tus días de descanso. Es una sugerencia que se recalcula cada vez que se abre; no guarda nada. Si hay pocos datos reparte parejo; si el objetivo es inalcanzable lo dice.
  · Pregúntale a tu app (Estadísticas): caja de preguntas con tus palabras («¿cuántas horas con Marta este año?», «¿mejor mes?»). Calcula en el dispositivo con tus registros, sin internet, y siempre indica cómo ha entendido la pregunta (periodo, actividad, compañero). No guarda nada ni cambia ninguna clave.
+
+V27669 · Dos novedades visuales:
+ · Isla de actividad: píldora flotante arriba (bajo la isla/muesca del iPhone). Muestra el cronómetro en vivo desde cualquier pantalla (se toca para pausar, terminar o abrir) y confirma «✓ 45 min guardados · Objetivo 62%» al guardar. Se desactiva en Ajustes (junto al sonido), clave miServicio.islaV27669.
+ · Mi cielo (Estadísticas → Resumen, al final): cada día con actividad es una estrella (más brillo cuantas más horas, color por actividad), con líneas entre días seguidos, estrellas fugaces y aurora si cumples el objetivo del mes. Periodos: mes, año o todo. Toca una estrella para ver su día. «Compartir imagen» guarda un PNG. Solo lee tus registros; no guarda nada.

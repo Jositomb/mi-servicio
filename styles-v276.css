@@ -15234,3 +15234,48 @@ html body:not(#bta):not(#btb) .pa-boton-v27668[hidden]:not(#btc){display:none!im
 #preguntaV27668 .pq-extra{display:block;margin-top:6px;font-size:12px;opacity:.7}
 @keyframes pqEntra27668{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#preguntaV27668 .pq-respuesta{animation:none}}
+
+/* V27669 · Isla de actividad y Mi cielo */
+#islaV27669{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:10020;max-width:min(94vw,360px);pointer-events:none}
+#islaV27669[hidden]{display:none}
+#islaV27669.is-entra .is-caja{animation:isEntra27669 .55s cubic-bezier(.2,1.25,.3,1) both}
+#islaV27669 .is-caja{pointer-events:auto;background:rgba(8,10,16,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden;transition:border-radius .3s ease}
+#islaV27669 .is-pildora{display:flex;align-items:center;gap:9px;width:100%;padding:8px 16px;border:0;background:none;color:inherit;font:600 14px -apple-system,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#islaV27669 .is-punto{width:9px;height:9px;border-radius:50%;background:#34d27b;box-shadow:0 0 0 0 rgba(52,210,123,.6);animation:isLate27669 1.8s ease-out infinite;flex:none}
+#islaV27669[data-modo="pausa"] .is-punto{background:#ffb340;animation:none}
+#islaV27669[data-modo="toast"] .is-punto{background:#5aa9ff;animation:none}
+#islaV27669 .is-texto{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#islaV27669 .is-tiempo{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.9;padding-left:8px}
+#islaV27669 .is-panel{padding:2px 14px 12px}
+#islaV27669 .is-panel[hidden]{display:none}
+#islaV27669 .is-nombre{margin:2px 0 8px;font-size:12px;opacity:.7}
+#islaV27669 .is-acciones{display:flex;gap:8px;flex-wrap:wrap}
+#islaV27669 .is-btn{flex:1 1 auto;border:0;border-radius:14px;padding:9px 12px;font:600 13px -apple-system,system-ui,sans-serif;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#islaV27669 .is-btn.is-fin{background:rgba(255,95,95,.28)}
+#islaV27669 .is-anuncio{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes isEntra27669{0%{opacity:0;transform:translateY(-14px) scale(.55)}100%{opacity:1;transform:none}}
+@keyframes isLate27669{0%{box-shadow:0 0 0 0 rgba(52,210,123,.55)}100%{box-shadow:0 0 0 9px rgba(52,210,123,0)}}
+@media (prefers-reduced-motion:reduce){#islaV27669 .is-caja,#islaV27669 .is-punto{animation:none!important}}
+#cieloV27669{position:fixed;inset:0;z-index:10040;background:#050a1f;color:#fff;font-family:-apple-system,system-ui,sans-serif;animation:czEntra27669 .45s ease both;touch-action:manipulation}
+#cieloV27669.cz-sale{animation:czSale27669 .32s ease forwards}
+#cieloV27669 canvas{position:absolute;inset:0;display:block}
+#cieloV27669 .cz-cab{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 8px;pointer-events:none}
+#cieloV27669 .cz-cab h2{margin:0;font-size:24px;letter-spacing:.01em}
+#cieloV27669 .cz-sub{margin:3px 0 0;font-size:13px;opacity:.75;max-width:calc(100vw - 90px)}
+#cieloV27669 .cz-x{pointer-events:auto;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cieloV27669 .cz-seg{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 78px);transform:translateX(-50%);display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#cieloV27669 .cz-seg button{border:0;background:none;color:rgba(255,255,255,.75);padding:7px 14px;border-radius:999px;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#cieloV27669 .cz-seg button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#0a1140}
+#cieloV27669 .cz-tip{position:absolute;padding:8px 12px;border-radius:12px;background:rgba(10,14,40,.92);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.14);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#cieloV27669 .cz-pie{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 40px);pointer-events:none;flex-wrap:wrap}
+#cieloV27669 .cz-leyenda{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.8;flex-wrap:wrap}
+#cieloV27669 .cz-leyenda i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);margin-left:6px}
+#cieloV27669 .cz-compartir{pointer-events:auto;border:0;border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.16);color:#fff;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes czEntra27669{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes czSale27669{to{opacity:0}}
+body.cz-abierto-v27669{overflow:hidden}
+html body:not(#bta) .cz-acceso:not(#btc){display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:14px 16px;border:0;border-radius:20px;text-align:left;color:#fff;cursor:pointer;background:radial-gradient(120% 140% at 85% 0%,rgba(150,120,255,.55),transparent 60%),linear-gradient(135deg,#0b1240,#1b1650);box-shadow:0 10px 26px rgba(20,20,80,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+.cz-acceso .cz-acceso-ico{font-size:26px}
+.cz-acceso .cz-acceso-tx{display:grid;flex:1}
+.cz-acceso b{font-size:16px}
+.cz-acceso small{font-size:12px;opacity:.8}
