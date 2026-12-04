@@ -2335,13 +2335,13 @@
   }
   function ajxBloques() {
     const g = id => $(id), l = a => a.filter(Boolean);
-    return [l([g("perfilCabV27629"), ajxPerfilDet()]), l([g("aparienciaV201")]), l([g("copiaFilaV27633"), g("seguridadDatosV260")]), l([g("etiquetasAjV27654")]), l([g("transferenciaAjV27655")]), l([g("atajosAjV27657")]), l([g("visitaAjV27659")]), l([g("sincronizacionDetalleV260")]), l([g("oneDriveSeccionV260")]), l([g("ayudaBreveV260")]), l([g("acercaV27649")])].filter(b => b.length);
+    return [l([g("perfilCabV27629"), ajxPerfilDet()]), l([g("capsulaAjV27667")]), l([g("aparienciaV201")]), l([g("copiaFilaV27633"), g("seguridadDatosV260")]), l([g("etiquetasAjV27654")]), l([g("transferenciaAjV27655")]), l([g("atajosAjV27657")]), l([g("visitaAjV27659")]), l([g("sincronizacionDetalleV260")]), l([g("oneDriveSeccionV260")]), l([g("ayudaBreveV260")]), l([g("acercaV27649")])].filter(b => b.length);
   }
   function ajxOrdenar() {
     const v = $("vista-ajustes"); if (!v) return; ajxCrear();
     const G = id => $("ajGrupo" + id + "V27649"), B = ajxBloques();
     const por = e => B.find(b => b.includes(e)), pick = (...ids) => ids.map(i => $(i));
-    const esp = [$("volverAjustesV260"), $("buscarAjustesV27649") && $("buscarAjustesV27649").parentNode, G("cuenta"), $("perfilCabV27629"), ajxPerfilDet(), G("aspecto"), $("aparienciaV201"), G("datos"), $("copiaFilaV27633"), $("seguridadDatosV260"), $("etiquetasAjV27654"), $("transferenciaAjV27655"), $("atajosAjV27657"), $("visitaAjV27659"), $("sincronizacionDetalleV260"), $("oneDriveSeccionV260"), G("ayuda"), $("ayudaBreveV260"), $("acercaV27649"), $("ajSinResultadosV27649")].filter(e => e && e.parentNode === v);
+    const esp = [$("volverAjustesV260"), $("buscarAjustesV27649") && $("buscarAjustesV27649").parentNode, G("cuenta"), $("perfilCabV27629"), ajxPerfilDet(), $("capsulaAjV27667"), G("aspecto"), $("aparienciaV201"), G("datos"), $("copiaFilaV27633"), $("seguridadDatosV260"), $("etiquetasAjV27654"), $("transferenciaAjV27655"), $("atajosAjV27657"), $("visitaAjV27659"), $("sincronizacionDetalleV260"), $("oneDriveSeccionV260"), G("ayuda"), $("ayudaBreveV260"), $("acercaV27649"), $("ajSinResultadosV27649")].filter(e => e && e.parentNode === v);
     const actual = [...v.children].filter(e => esp.includes(e));
     if (esp.every((e, i) => actual[i] === e)) return;
     esp.forEach(e => v.appendChild(e));
@@ -3408,8 +3408,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4229,6 +4229,109 @@
   }
   function v66Instalar() { try { sgOrdenarAjustes(); } catch (e) {} }
   window.MiServicioV27666 = { sgOrdenarAjustes };
+
+  /* 53 · V27667 · Cápsula del tiempo: nota sellada para tu yo del futuro (solo en este dispositivo; no entra en las copias JSON) */
+  const TC_K = "miServicio.capsulasV27667", TC_MAX = 20, TC_TXT = 600;
+  function tcLeer() {
+    let a = []; try { a = JSON.parse(ls(TC_K) || "[]"); } catch (e) { a = []; }
+    if (!Array.isArray(a)) return [];
+    return a.filter(c => c && typeof c.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(String(c.creada)) && /^\d{4}-\d{2}-\d{2}$/.test(String(c.abre)) && typeof c.texto === "string")
+      .map(c => ({ id: c.id, creada: c.creada, abre: c.abre, texto: c.texto.slice(0, TC_TXT), abierta: /^\d{4}-\d{2}-\d{2}$/.test(String(c.abierta || "")) ? c.abierta : "" })).slice(0, TC_MAX);
+  }
+  function tcGuardar(a) { return lsSet(TC_K, JSON.stringify(a.slice(0, TC_MAX))); }
+  function tcFechaLarga(iso) { const d = deISO(iso); return d.getDate() + " de " + MESES_L[d.getMonth()] + " de " + d.getFullYear(); }
+  function tcDiasHasta(iso, hoy) { const a = deISO(fechaISO(hoy || new Date())), b = deISO(iso); return Math.round((b - a) / 86400000); }
+  function tcSumar(iso, n, tipo) { const d = deISO(iso); if (tipo === "d") d.setDate(d.getDate() + n); else { const dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); const ult = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(dia, ult)); } return fechaISO(d); }
+  function tcSellar(texto, abre, hoy) {
+    texto = String(texto || "").replace(/\s+/g, " ").trim().slice(0, TC_TXT);
+    const creada = fechaISO(hoy || new Date()), a = tcLeer();
+    if (!texto) return { ok: false, motivo: "texto" };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(abre)) || abre <= creada) return { ok: false, motivo: "fecha" };
+    if (a.length >= TC_MAX) return { ok: false, motivo: "lleno" };
+    a.push({ id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), creada, abre, texto, abierta: "" });
+    return tcGuardar(a) ? { ok: true } : { ok: false, motivo: "guardar" };
+  }
+  function tcCifras(c, hoy) {
+    const fin = fechaISO(hoy || new Date()); let t = 0, n = 0; const dias = new Map();
+    registros().forEach(r => { const f = String(r.fecha).slice(0, 10), m = Math.max(0, Number(r.minutos) || 0); if (f >= c.creada && f <= fin && m > 0) { t += m; n++; dias.set(f, (dias.get(f) || 0) + m); } });
+    let mj = null; dias.forEach((v, f) => { if (!mj || v > mj[1]) mj = [f, v]; });
+    return { total: t, regs: n, dias: dias.size, mejor: mj };
+  }
+  function tcPendientes(hoy) { const h = fechaISO(hoy || new Date()); return tcLeer().filter(c => !c.abierta && c.abre <= h); }
+  function tcCerrar(marcarId) {
+    const o = $("capsulaV27667"); if (!o) return;
+    if (marcarId) { const a = tcLeer(), c = a.find(x => x.id === marcarId); if (c && !c.abierta) { c.abierta = fechaISO(new Date()); tcGuardar(a); } }
+    o.classList.add("tc-sale"); setTimeout(() => { o.remove(); tcPintar(); tcMostrar(); }, movReducido() ? 150 : 450);
+  }
+  function tcAbrir(c, releer) {
+    if ($("capsulaV27667")) return;
+    const cif = tcCifras(c), dias = Math.max(1, Math.round((deISO(fechaISO(new Date())) - deISO(c.creada)) / 86400000));
+    const lapso = dias >= 60 ? "hace " + Math.round(dias / 30.4) + " meses" : "hace " + dias + (dias === 1 ? " día" : " días");
+    const o = document.createElement("div"); o.id = "capsulaV27667"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Cápsula del tiempo");
+    let cifras = "";
+    if (cif.total > 0) {
+      cifras = '<div class="tc-cifras"><div><b>' + rvEsc(v8Hm(cif.total)) + '</b><span>de servicio desde entonces</span></div><div><b>' + cif.dias + '</b><span>' + (cif.dias === 1 ? "día con actividad" : "días con actividad") + '</span></div>' +
+        (cif.mejor ? '<div><b>' + rvEsc(v8Hm(cif.mejor[1])) + '</b><span>tu mejor día · ' + rvEsc(tcFechaLarga(cif.mejor[0]).replace(/ de \d{4}$/, "")) + '</span></div>' : "") + '</div>';
+    } else cifras = '<p class="tc-vacio">Aún no hay registros desde que la sellaste.</p>';
+    o.innerHTML = '<div class="tc-sello" aria-hidden="true"><i class="tc-aro"></i><span>⏳</span></div><p class="tc-pre">Te escribiste esto ' + rvEsc(lapso) + '</p><blockquote class="tc-nota"></blockquote><p class="tc-fecha">Sellada el ' + rvEsc(tcFechaLarga(c.creada)) + '</p>' + cifras + '<button type="button" class="tc-cerrar boton-guardar" id="cerrarCapsulaV27667">' + (releer ? "Cerrar" : "Guardar y cerrar") + '</button>';
+    o.querySelector(".tc-nota").textContent = c.texto;
+    document.body.appendChild(o);
+    const b = $("cerrarCapsulaV27667"); b.addEventListener("click", () => tcCerrar(releer ? null : c.id)); try { b.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function tcMostrar() {
+    if ($("capsulaV27667") || /[?&]accion=/.test(location.search)) return;
+    if ($("bienvenidaV27665")) { setTimeout(tcMostrar, 800); return; }
+    const p = tcPendientes(); if (p.length) tcAbrir(p[0], false);
+  }
+  function tcPintar() {
+    const d = $("capsulaAjV27667"); if (!d) return;
+    const a = tcLeer(), hoy = fechaISO(new Date()), firma = JSON.stringify(a) + hoy;
+    const res = d.querySelector(".aj-resumen-v27629"); const sel = a.filter(c => !c.abierta).length;
+    const rt = !a.length ? "ninguna" : sel + (sel === 1 ? " sellada" : " selladas"); if (res && res.textContent !== rt) res.textContent = rt;
+    const l = $("listaCapsulasV27667"); if (!l || l.dataset.firma === firma) return; l.dataset.firma = firma;
+    l.textContent = "";
+    a.slice().sort((x, y) => x.abre < y.abre ? -1 : 1).forEach(c => {
+      const f = document.createElement("div"); f.className = "tc-fila"; f.dataset.id = c.id;
+      const dd = tcDiasHasta(c.abre), txt = c.abierta ? "Abierta el " + tcFechaLarga(c.abierta) : dd <= 0 ? "Lista para abrir" : "Se abre el " + tcFechaLarga(c.abre) + " (" + (dd === 1 ? "mañana" : "faltan " + dd + " días") + ")";
+      const s = document.createElement("span"); s.className = "tc-estado"; s.textContent = (c.abierta ? "📖 " : dd <= 0 ? "✉️ " : "🔒 ") + txt; f.appendChild(s);
+      const bs = document.createElement("div"); bs.className = "tc-botones";
+      if (c.abierta || dd <= 0) { const r = document.createElement("button"); r.type = "button"; r.className = "boton-secundario"; r.textContent = c.abierta ? "Releer" : "Abrir"; r.addEventListener("click", () => tcAbrir(c, !!c.abierta)); bs.appendChild(r); }
+      const x = document.createElement("button"); x.type = "button"; x.className = "boton-secundario"; x.textContent = "Eliminar";
+      x.addEventListener("click", () => { if (!window.confirm(c.abierta ? "¿Eliminar esta cápsula?" : "¿Eliminar esta cápsula sin abrirla? No se puede recuperar.")) return; tcGuardar(tcLeer().filter(z => z.id !== c.id)); tcPintar(); });
+      bs.appendChild(x); f.appendChild(bs); l.appendChild(f);
+    });
+  }
+  function tcAjustes() {
+    const v = $("vista-ajustes"); if (!v || $("capsulaAjV27667")) return;
+    const d = document.createElement("details"); d.id = "capsulaAjV27667"; d.className = "ajustes-acordeon-v179 tc-aj";
+    d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">⏳</span><span class="ajustes-acordeon-titulo">Cápsula del tiempo</span><small class="aj-resumen-v27629"></small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary>' +
+      '<div class="tc-cuerpo"><p class="ayuda-fondo-clima-v260">Escribe una nota para tu yo del futuro. Queda sellada y no se puede leer hasta el día elegido; entonces se abre con tus cifras de ese tiempo. Se guarda solo en este dispositivo y no entra en las copias de seguridad.</p>' +
+      '<label class="titulo-campo" for="textoCapsulaV27667">Tu nota</label><textarea id="textoCapsulaV27667" class="campo" rows="4" maxlength="' + TC_TXT + '" placeholder="Hoy me siento… Dentro de un tiempo quiero recordar…"></textarea>' +
+      '<small id="contadorCapsulaV27667" class="ayuda-fondo-clima-v260">0 / ' + TC_TXT + '</small>' +
+      '<label class="titulo-campo" for="plazoCapsulaV27667">Se abrirá</label><select id="plazoCapsulaV27667" class="campo"><option value="1m">Dentro de 1 mes</option><option value="3m">Dentro de 3 meses</option><option value="6m" selected>Dentro de 6 meses</option><option value="12m">Dentro de 1 año</option><option value="otra">Elegir una fecha…</option></select>' +
+      '<input type="date" id="fechaCapsulaV27667" class="campo" hidden aria-label="Fecha de apertura">' +
+      '<button type="button" id="sellarCapsulaV27667" class="boton-guardar">Sellar cápsula</button><p id="estadoCapsulaV27667" class="ayuda-fondo-clima-v260" role="status" aria-live="polite"></p>' +
+      '<div id="listaCapsulasV27667" class="tc-lista"></div></div>';
+    const ref = $("etiquetasAjV27654") || $("sincronizacionDetalleV260"); if (ref) v.insertBefore(d, ref); else v.appendChild(d);
+    const ta = $("textoCapsulaV27667"), sl = $("plazoCapsulaV27667"), fe = $("fechaCapsulaV27667"), es = $("estadoCapsulaV27667");
+    ta.addEventListener("input", () => { $("contadorCapsulaV27667").textContent = ta.value.length + " / " + TC_TXT; });
+    sl.addEventListener("change", () => { fe.hidden = sl.value !== "otra"; if (!fe.hidden) fe.min = tcSumar(fechaISO(new Date()), 1, "d"); });
+    $("sellarCapsulaV27667").addEventListener("click", () => {
+      const hoy = fechaISO(new Date()); let abre;
+      if (sl.value === "otra") abre = fe.value; else abre = tcSumar(hoy, parseInt(sl.value, 10), "m");
+      const r = tcSellar(ta.value, abre);
+      if (!r.ok) { es.textContent = r.motivo === "texto" ? "Escribe primero tu nota." : r.motivo === "fecha" ? "Elige una fecha posterior a hoy." : r.motivo === "lleno" ? "Ya tienes " + TC_MAX + " cápsulas; elimina alguna." : "No se pudo guardar en este dispositivo."; return; }
+      es.textContent = "Cápsula sellada. Se abrirá el " + tcFechaLarga(abre) + "."; ta.value = ""; $("contadorCapsulaV27667").textContent = "0 / " + TC_TXT; tcPintar();
+    });
+    tcPintar();
+  }
+  function v67Instalar() {
+    try { tcAjustes(); tcPintar(); } catch (e) {}
+    if (window.__tcV27667) return; window.__tcV27667 = 1;
+    setTimeout(tcMostrar, 1200);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(tcMostrar, 600); });
+  }
+  window.MiServicioV27667 = { tcLeer, tcSellar, tcPendientes, tcCifras, tcAbrir, tcMostrar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

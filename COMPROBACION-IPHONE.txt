@@ -15,3 +15,8 @@ Haz esto después de subir el ZIP y abrir la app dos veces (la primera instala, 
 
 SI ALGO FALLA: haz una captura, apunta la versión de iOS y di si pasa en Safari normal o solo en la app instalada.
 Ajustes → Diagnóstico → Copiar informe y pégamelo.
+
+V27667 · Cápsula del tiempo (probar en iPhone/iPad):
+ 1. Ajustes → Cuenta → Cápsula del tiempo: escribe una nota, elige «Elegir una fecha…» con la fecha de mañana y pulsa «Sellar cápsula». La lista no debe enseñar el texto.
+ 2. Al día siguiente abre la app: debe salir la cápsula con tu nota y tus cifras. «Guardar y cerrar» la marca como abierta y no vuelve a salir.
+ 3. En Ajustes, «Releer» la vuelve a mostrar. Comprueba que se lee bien en modo claro y oscuro.
