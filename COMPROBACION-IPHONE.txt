@@ -20,3 +20,8 @@ V27667 · Cápsula del tiempo (probar en iPhone/iPad):
  1. Ajustes → Cuenta → Cápsula del tiempo: escribe una nota, elige «Elegir una fecha…» con la fecha de mañana y pulsa «Sellar cápsula». La lista no debe enseñar el texto.
  2. Al día siguiente abre la app: debe salir la cápsula con tu nota y tus cifras. «Guardar y cerrar» la marca como abierta y no vuelve a salir.
  3. En Ajustes, «Releer» la vuelve a mostrar. Comprueba que se lee bien en modo claro y oscuro.
+
+V27668 · Plan del objetivo y Pregúntale a tu app (probar en iPhone/iPad):
+ 1. Inicio, con un objetivo mensual fijado y sin cumplir: bajo «Cierre previsto» aparece «Ver plan para llegar ›». Ábrelo: debe listar días con tiempos y poder desplazarse y cerrarse.
+ 2. Estadísticas → Resumen, al final: «Pregúntale a tu app». Prueba «¿Cuántas horas llevo este año?» y «¿Cuál fue mi mejor mes?» y comprueba que las cifras coinciden con lo que ya ves en la app. Debajo siempre aparece «Entendido como…».
+ 3. Escribe una pregunta con el micrófono del teclado y comprueba que se entiende.

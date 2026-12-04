@@ -354,3 +354,7 @@ V27665 · personalización final (bloque 51 de v276.js). Claves nuevas solo de e
 V27666 · Ajustes: «Personalizar» ordenado en subgrupos con título (Aspecto · Inicio y Registrar · Avisos, sonido y gestos · Gráficos y personal). Solo se mueven y rotulan los apartados existentes: no cambia ningún ajuste, clave ni dato. El buscador de Ajustes (V27649) sigue funcionando y oculta los títulos al buscar.
 
 V27667 · Cápsula del tiempo (Ajustes → Cuenta): escribes una nota para tu yo del futuro, eliges cuándo se abre (1, 3, 6, 12 meses o una fecha) y queda sellada. Al llegar el día, la app la abre con una animación y tus cifras desde que la sellaste. Se guarda solo en este dispositivo (clave miServicio.capsulasV27667) y NO entra en las copias JSON. Máximo 20 cápsulas y 600 caracteres.
+
+V27668 · Dos novedades:
+ · Plan para tu objetivo (Inicio, bajo «Cierre previsto» → «Ver plan para llegar»): reparte lo que falta del objetivo del mes en los días que quedan, según tus días fuertes de las últimas 12 semanas y respetando tus días de descanso. Es una sugerencia que se recalcula cada vez que se abre; no guarda nada. Si hay pocos datos reparte parejo; si el objetivo es inalcanzable lo dice.
+ · Pregúntale a tu app (Estadísticas): caja de preguntas con tus palabras («¿cuántas horas con Marta este año?», «¿mejor mes?»). Calcula en el dispositivo con tus registros, sin internet, y siempre indica cómo ha entendido la pregunta (periodo, actividad, compañero). No guarda nada ni cambia ninguna clave.

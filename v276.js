@@ -3408,8 +3408,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4332,6 +4332,157 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(tcMostrar, 600); });
   }
   window.MiServicioV27667 = { tcLeer, tcSellar, tcPendientes, tcCifras, tcAbrir, tcMostrar };
+
+  /* 54 · V27668 · Plan automático del objetivo (hoja desde Inicio) y «Pregúntale a tu app» (Estadísticas). Todo se calcula en el dispositivo con tus registros; no guarda nada. */
+  const PA_TOPE = 360;
+  function paCalcular(hoy, regs) {
+    hoy = hoy || new Date();
+    const ob = Math.round(objetivo()); if (!(ob > 0)) return { estado: "sinObjetivo" };
+    const comp = Math.round(mesTotalCompu().comp), falta = ob - comp;
+    if (falta <= 0) return { estado: "cumplido", ob, comp };
+    const y = hoy.getFullYear(), m = hoy.getMonth(), ult = new Date(y, m + 1, 0).getDate(), desc = rdLeer(), dias = [];
+    for (let d = hoy.getDate(); d <= ult; d++) { const f = new Date(y, m, d, 12); if (!desc.includes(f.getDay())) dias.push({ iso: fechaISO(f), wd: (f.getDay() + 6) % 7, d }); }
+    if (!dias.length) return { estado: "sinDias", ob, comp, falta };
+    const df = dfDatos(regs || registros(), hoy), patron = df.activos >= 6 && df.mx > 0;
+    const intentos = patron ? [0.5, 0.01, 0] : [0];
+    let bruto = null, tope = false;
+    for (let ix = 0; ix < intentos.length; ix++) {
+      const thr = intentos[ix], ultimo = ix === intentos.length - 1;
+      const cand = dias.filter(x => !patron || thr === 0 || df.media[x.wd] >= thr * df.mx).map(x => ({ x, w: patron ? Math.max(df.media[x.wd], thr === 0 ? df.mx * 0.25 : 0) : 1 }));
+      if (!cand.length) continue;
+      let libres = cand.slice(), resto = falta; const fijo = [];
+      for (let it = 0; it < 40 && libres.length && resto > 0.5; it++) {
+        const sw = libres.reduce((a, c) => a + c.w, 0), sobre = libres.filter(c => resto * c.w / sw > PA_TOPE);
+        if (!sobre.length) { libres.forEach(c => fijo.push({ x: c.x, v: resto * c.w / sw })); resto = 0; libres = []; break; }
+        if (!ultimo) break;
+        sobre.forEach(c => { fijo.push({ x: c.x, v: PA_TOPE }); resto -= PA_TOPE; }); libres = libres.filter(c => !sobre.includes(c));
+      }
+      if (resto > 0.5 && !ultimo) continue;
+      if (resto > 0.5) tope = true;
+      bruto = fijo; break;
+    }
+    const obj = Math.max(5, Math.round(Math.min(falta, PA_TOPE * bruto.length) / 5) * 5);
+    const base = bruto.map(a => ({ x: a.x, k: Math.floor(a.v / 5), r: a.v / 5 - Math.floor(a.v / 5) }));
+    let resto = Math.round(obj / 5) - base.reduce((a, b) => a + b.k, 0);
+    base.slice().sort((a, b) => b.r - a.r).forEach(b => { if (resto > 0) { b.k++; resto--; } });
+    const filas = base.filter(b => b.k > 0).map(b => ({ iso: b.x.iso, min: b.k * 5, hoy: b.x.d === hoy.getDate() }));
+    filas.sort((a, b) => a.iso < b.iso ? -1 : 1);
+    if (!filas.length) filas.push({ iso: dias[0].iso, min: 5, hoy: dias[0].d === hoy.getDate() });
+    return { estado: "plan", ob, comp, falta, filas, patron, tope, total: filas.reduce((a, b) => a + b.min, 0) };
+  }
+  function paCerrar() { const o = $("planV27668"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
+  function paAbrir() {
+    if ($("planV27668")) return;
+    const P = paCalcular(), o = document.createElement("div"); o.id = "planV27668"; o.className = "qr-fondo";
+    const h = document.createElement("div"); h.className = "qr-hoja"; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true"); h.setAttribute("aria-label", "Plan para tu objetivo");
+    const ag = document.createElement("span"); ag.className = "qr-agarre"; ag.setAttribute("aria-hidden", "true"); const t = document.createElement("h3"); t.textContent = "Plan para tu objetivo"; h.append(ag, t);
+    const dec = document.createElement("p"); dec.className = "pa-intro";
+    const lista = document.createElement("div"); lista.className = "pa-lista";
+    if (P.estado === "sinObjetivo") dec.textContent = "Aún no has fijado un objetivo mensual. Puedes hacerlo en Ajustes.";
+    else if (P.estado === "cumplido") dec.textContent = "¡Objetivo del mes cumplido! Llevas " + v8Hm(P.comp) + " de " + v8Hm(P.ob) + ".";
+    else if (P.estado === "sinDias") dec.textContent = "Te faltan " + v8Hm(P.falta) + ", pero ya no quedan días este mes fuera de tus días de descanso.";
+    else {
+      dec.textContent = "Te faltan " + v8Hm(P.falta) + " de " + v8Hm(P.ob) + ". Un reparto posible en " + P.filas.length + (P.filas.length === 1 ? " día" : " días") + (P.patron ? ", según los días en que sueles salir:" : " (todavía tengo pocos datos tuyos, así que reparto parejo):");
+      let sem = "";
+      P.filas.forEach(f => {
+        const d = deISO(f.iso), lun = new Date(d); lun.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = fechaISO(lun);
+        if (k !== sem) { sem = k; const c = document.createElement("p"); c.className = "pa-sem"; const hoyLun = new Date(); hoyLun.setDate(hoyLun.getDate() - ((hoyLun.getDay() + 6) % 7)); c.textContent = k === fechaISO(hoyLun) ? "Esta semana" : "Semana del " + lun.getDate() + " de " + MESES_L[lun.getMonth()]; lista.appendChild(c); }
+        const r = document.createElement("div"); r.className = "pa-fila" + (f.hoy ? " pa-hoy" : "");
+        const n = document.createElement("span"); n.textContent = (f.hoy ? "Hoy · " : "") + DIAS_L[d.getDay()] + " " + d.getDate(); const v = document.createElement("b"); v.textContent = v8Hm(f.min); r.append(n, v); lista.appendChild(r);
+      });
+      if (P.tope) { const a = document.createElement("p"); a.className = "pa-aviso"; a.textContent = "Ojo: con los días que quedan harían falta jornadas muy largas, así que el plan no llega a cubrirlo todo (" + v8Hm(P.total) + " de " + v8Hm(P.falta) + "). Quizá convenga ajustar el objetivo de este mes."; lista.appendChild(a); }
+    }
+    const nota = document.createElement("p"); nota.className = "pa-nota"; nota.textContent = "Es una sugerencia, no una obligación. Se recalcula cada vez que lo abres con lo que ya has registrado y respeta tus días de descanso.";
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "qr-cancelar"; cb.textContent = "Cerrar";
+    h.append(dec, lista, nota, cb); o.appendChild(h); document.body.appendChild(o); const t0 = Date.now();
+    o.addEventListener("click", e => { if (e.target === o) { if (Date.now() - t0 > 400) paCerrar(); } else if (e.target.closest(".qr-cancelar")) paCerrar(); });
+    document.addEventListener("keydown", function esc(e) { if (!$("planV27668")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { paCerrar(); document.removeEventListener("keydown", esc); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("qr-entra"))); h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function paPintar() {
+    const cab = document.querySelector("#seccionObjetivoInicioV260 .objetivo-cabecera > div"); if (!cab) return;
+    let b = $("planObjetivoV27668");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "planObjetivoV27668"; b.className = "pa-boton-v27668"; b.hidden = true; b.textContent = "Ver plan para llegar ›"; b.addEventListener("click", paAbrir); cab.appendChild(b); }
+    const ver = (() => { try { const P = paCalcular(); return P.estado === "plan" || P.estado === "sinDias"; } catch (e) { return false; } })();
+    if (b.hidden === ver) b.hidden = !ver;
+  }
+
+  /* --- Pregúntale a tu app --- */
+  const PQ_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const PQ_DIAS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+  const pqN = x => String(x == null ? "" : x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[¿?¡!.,;:]/g, " ").replace(/\s+/g, " ").trim();
+  const pqE = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function pqFmtFecha(iso) { const d = deISO(iso); return DIAS_L[d.getDay()] + " " + d.getDate() + " de " + MESES_L[d.getMonth()] + " de " + d.getFullYear(); }
+  function pqPeriodo(q, hoy) {
+    const y = hoy.getFullYear(), m = hoy.getMonth(), iso = (a, b, c) => fechaISO(new Date(a, b, c, 12)), mes = (a, b) => ({ desde: iso(a, b, 1), hasta: iso(a, b + 1, 0), et: MESES_L[new Date(a, b, 1).getMonth()] + " de " + new Date(a, b, 1).getFullYear() });
+    let r;
+    if (/\bhoy\b/.test(q)) return { desde: fechaISO(hoy), hasta: fechaISO(hoy), et: "hoy" };
+    if (/\bayer\b/.test(q)) { const a = iso(y, m, hoy.getDate() - 1); return { desde: a, hasta: a, et: "ayer" }; }
+    if (/semana pasada|semana anterior/.test(q)) { const l = new Date(y, m, hoy.getDate() - ((hoy.getDay() + 6) % 7) - 7, 12); return { desde: fechaISO(l), hasta: iso(l.getFullYear(), l.getMonth(), l.getDate() + 6), et: "la semana pasada" }; }
+    if (/\besta semana\b/.test(q)) { const l = new Date(y, m, hoy.getDate() - ((hoy.getDay() + 6) % 7), 12); return { desde: fechaISO(l), hasta: fechaISO(hoy), et: "esta semana" }; }
+    if (/mes pasado|mes anterior/.test(q)) return mes(y, m - 1);
+    if (/(este|en el) mes|\bel mes\b/.test(q) && !/mejor mes/.test(q)) return { desde: iso(y, m, 1), hasta: fechaISO(hoy), et: "este mes" };
+    if (/ano de servicio/.test(q)) { const a = /pasado|anterior/.test(q) ? (m >= 8 ? y - 1 : y - 2) : (m >= 8 ? y : y - 1); return { desde: iso(a, 8, 1), hasta: /pasado|anterior/.test(q) ? iso(a + 1, 7, 31) : fechaISO(hoy), et: "el año de servicio " + (a + 1) }; }
+    if (/ano pasado|ano anterior/.test(q)) return { desde: iso(y - 1, 0, 1), hasta: iso(y - 1, 11, 31), et: "el año " + (y - 1) };
+    if (/(este|en el) ano|\bel ano\b/.test(q) && !/mejor ano/.test(q)) return { desde: iso(y, 0, 1), hasta: fechaISO(hoy), et: "este año" };
+    if ((r = q.match(/ultim[oa]s? (\d{1,3}) (dias|semanas|meses)/))) { const n = +r[1], d = new Date(y, m, hoy.getDate(), 12); if (r[2] === "dias") d.setDate(d.getDate() - n + 1); else if (r[2] === "semanas") d.setDate(d.getDate() - n * 7 + 1); else d.setMonth(d.getMonth() - n); return { desde: fechaISO(d), hasta: fechaISO(hoy), et: "los últimos " + n + " " + r[2] }; }
+    const rm = q.match(new RegExp("\\b(" + PQ_MESES.concat(["setiembre"]).join("|") + ")(?: (?:de|del) (\\d{4}))?\\b"));
+    if (rm) { const mi = rm[1] === "setiembre" ? 8 : PQ_MESES.indexOf(rm[1]); let a = rm[2] ? +rm[2] : (mi > m ? y - 1 : y); return mes(a, mi); }
+    if ((r = q.match(/\b(20\d\d)\b/))) return { desde: r[1] + "-01-01", hasta: r[1] + "-12-31", et: "el año " + r[1] };
+    return null;
+  }
+  function pqResponder(texto, hoy) {
+    hoy = hoy || new Date();
+    const q = pqN(texto); if (!q) return { ok: false, msg: "Escribe tu pregunta, por ejemplo: «¿cuántas horas llevo este año?»" };
+    const todos = registros().filter(r => Number(r.minutos) > 0), per = pqPeriodo(q, hoy), et = [];
+    let L = todos;
+    if (per) { L = L.filter(r => { const f = String(r.fecha).slice(0, 10); return f >= per.desde && f <= per.hasta; }); et.push("Periodo: " + per.et); } else et.push("Periodo: todo el historial");
+    const tipos = [...new Set(todos.map(r => r.tipo))];
+    const ta = tipos.filter(t => { const n = pqN(nombreTipo(t)); return n && new RegExp("(^| )" + pqE(n) + "( |$)").test(q); });
+    if (ta.length) { L = L.filter(r => ta.includes(r.tipo)); et.push("Actividad: " + ta.map(nombreTipo).join(", ")); }
+    const comps = [...new Set(todos.map(r => String(r.companero || "").trim()).filter(Boolean))].sort((a, b) => b.length - a.length);
+    const cm = comps.filter(c => new RegExp("(^| )" + pqE(pqN(c)) + "( |$)").test(q))[0];
+    if (cm) { L = L.filter(r => pqN(r.companero) === pqN(cm)); et.push("Con: " + cm); }
+    const mejorD = /mejor dia de la semana|que dia de la semana|dia de la semana/.test(q);
+    const rd = !mejorD && q.match(/\b(lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)\b/);
+    if (rd) { const w = PQ_DIAS.indexOf(rd[1].replace(/s$/, "")); if (w >= 0) { L = L.filter(r => deISO(r.fecha).getDay() === w); et.push("Solo " + rd[1].replace(/s?$/, "s")); } }
+    const entendido = "Entendido como: " + et.join(" · ") + ".";
+    const tot = L.reduce((a, r) => a + Number(r.minutos), 0), dias = new Set(L.map(r => String(r.fecha).slice(0, 10)));
+    const vacio = () => ({ ok: true, msg: "No encuentro registros con esas condiciones.", extra: entendido });
+    const grp = f => { const m = new Map(); L.forEach(r => { const k = f(r); m.set(k, (m.get(k) || 0) + Number(r.minutos)); }); let b = null; m.forEach((v, k) => { if (!b || v > b[1]) b = [k, v]; }); return b; };
+    let mt;
+    if (/con quien (mas|salgo|he salido|suelo)|companero mas|mas con quien/.test(q)) {
+      const lc = L.filter(r => String(r.companero || "").trim()); if (!lc.length) return { ok: true, msg: "No hay registros con compañero en ese periodo.", extra: entendido };
+      const m = new Map(); lc.forEach(r => { const k = String(r.companero).trim(); m.set(k, (m.get(k) || 0) + Number(r.minutos)); }); let b = null; m.forEach((v, k) => { if (!b || v > b[1]) b = [k, v]; });
+      return { ok: true, msg: "Con quien más: " + b[0] + " (" + v8Hm(b[1]) + ").", extra: entendido };
+    }
+    if (/mejor mes/.test(q)) { if (!L.length) return vacio(); const b = grp(r => String(r.fecha).slice(0, 7)); const [a, mo] = b[0].split("-"); return { ok: true, msg: "Tu mejor mes fue " + MESES_L[+mo - 1] + " de " + a + " con " + v8Hm(b[1]) + ".", extra: entendido }; }
+    if (mejorD) { if (!L.length) return vacio(); const b = grp(r => deISO(r.fecha).getDay()); const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]; return { ok: true, msg: "El día de la semana en que más registras es el " + nombres[b[0]] + " (" + v8Hm(b[1]) + " en total).", extra: entendido }; }
+    if (/mejor dia/.test(q)) { if (!L.length) return vacio(); const b = grp(r => String(r.fecha).slice(0, 10)); return { ok: true, msg: "Tu mejor día fue el " + pqFmtFecha(b[0]) + " con " + v8Hm(b[1]) + ".", extra: entendido }; }
+    if (/mejor semana/.test(q)) { if (!L.length) return vacio(); const b = grp(r => { const d = deISO(r.fecha); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fechaISO(d); }); return { ok: true, msg: "Tu mejor semana empezó el " + pqFmtFecha(b[0]) + " con " + v8Hm(b[1]) + ".", extra: entendido }; }
+    if (/primer(o|a)? (registro|vez)|cuando empece/.test(q)) { if (!L.length) return vacio(); const f = L.map(r => String(r.fecha).slice(0, 10)).sort()[0]; return { ok: true, msg: "El primer registro es del " + pqFmtFecha(f) + ".", extra: entendido }; }
+    if (/ultim(o|a) (registro|vez)/.test(q)) { if (!L.length) return vacio(); const f = L.map(r => String(r.fecha).slice(0, 10)).sort().pop(); return { ok: true, msg: "El último registro es del " + pqFmtFecha(f) + ".", extra: entendido }; }
+    if (/cuantos dias|cuantas dias|dias (salgo|sali|he salido|con actividad|registr)|numero de dias/.test(q)) return { ok: true, msg: L.length ? dias.size + (dias.size === 1 ? " día con actividad." : " días con actividad.") : "0 días con actividad.", extra: entendido };
+    if (/cuantos registros|cuantas veces|cuantas salidas|cuantas sesiones|cuantos servicios|cuantas actividades/.test(q)) return { ok: true, msg: L.length + (L.length === 1 ? " registro." : " registros."), extra: entendido };
+    if (/media|promedio|por dia/.test(q)) { if (!L.length) return vacio(); return { ok: true, msg: "Media de " + v8Hm(Math.round(tot / dias.size)) + " por día con actividad (" + dias.size + (dias.size === 1 ? " día" : " días") + ").", extra: entendido }; }
+    if (/cuantas horas|cuanto tiempo|cuantos minutos|horas|tiempo|minutos|total|llevo|he hecho|hice|acumul/.test(q)) return { ok: true, msg: L.length ? v8Hm(tot) + " en " + dias.size + (dias.size === 1 ? " día." : " días.") : "0 min: no hay registros con esas condiciones.", extra: entendido };
+    return { ok: false, msg: "No he entendido esa pregunta. Puedo contestar sobre horas, días con actividad, número de registros, medias, mejor mes/día/semana, con quién sales más y primer o último registro, con periodos como «este mes», «el año pasado» u «octubre», y filtros por actividad, compañero o día de la semana." };
+  }
+  function pqPintar() {
+    const vista = $("vista-estadisticas"); if (!vista) return;
+    let d = $("preguntaV27668"); if (d) return;
+    const ref = $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
+    d = document.createElement("details"); d.id = "preguntaV27668"; d.className = "stats-accordion-v183";
+    d.innerHTML = '<summary><span class="stats-accordion-icono-v183">💬</span><span>Pregúntale a tu app</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><p class="pq-ayuda">Pregunta con tus palabras. Contesto con tus registros, en este dispositivo y sin internet.</p><form class="pq-form" id="formPreguntaV27668"><input type="search" id="textoPreguntaV27668" class="campo" placeholder="¿Cuántas horas llevo este año?" aria-label="Tu pregunta" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><button type="submit" class="boton-guardar">Preguntar</button></form><div class="pq-chips" id="chipsPreguntaV27668"></div><div id="respuestaPreguntaV27668" class="pq-respuesta" role="status" aria-live="polite" hidden><p class="pq-msg"></p><small class="pq-extra"></small></div></div>';
+    ref.parentNode.insertBefore(d, ref.nextSibling);
+    const inp = $("textoPreguntaV27668"), resp = $("respuestaPreguntaV27668");
+    const preguntar = t => { const r = pqResponder(t); resp.hidden = false; resp.dataset.ok = r.ok ? "1" : "0"; resp.querySelector(".pq-msg").textContent = r.msg; const ex = resp.querySelector(".pq-extra"); ex.textContent = r.extra || ""; ex.hidden = !r.extra; };
+    $("formPreguntaV27668").addEventListener("submit", e => { e.preventDefault(); preguntar(inp.value); });
+    const chips = ["¿Cuántas horas llevo este mes?", "¿Cuál fue mi mejor mes?", "¿Cuántos días salí este año?", "¿Con quién salgo más?", "¿Cuál fue mi mejor día?"], cont = $("chipsPreguntaV27668");
+    chips.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "pq-chip"; b.textContent = c; b.addEventListener("click", () => { inp.value = c; preguntar(c); }); cont.appendChild(b); });
+  }
+  function v68Instalar() { try { paPintar(); pqPintar(); } catch (e) { console.warn("[V27668]", e); } }
+  window.MiServicioV27668 = { paCalcular, paAbrir, pqResponder };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
