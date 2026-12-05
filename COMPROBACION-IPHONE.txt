@@ -32,3 +32,9 @@ V27669 · Isla de actividad y Mi cielo (probar en iPhone/iPad):
  3. Ajustes → Avisos, sonido y gestos: interruptor «Isla de actividad».
  4. Estadísticas → Resumen, al final: «Mi cielo». Cambia entre Este mes / Este año / Todo, toca una estrella, y prueba «Compartir imagen» (en iPhone debe abrir la hoja de compartir con un PNG).
  5. Fíjate en la fluidez de la animación en tu iPhone/iPad; si va a tirones, dímelo.
+
+V27670 (probar en iPhone/iPad):
+ 1. Copia: Ajustes → Exportar copia de seguridad; en otro dispositivo (o tras borrar datos) Importar: deben volver foto de fondo, foto de perfil, nombre y lema, y las cápsulas.
+ 2. Ahorro: Ajustes → Modo ahorro de animaciones. Activa el modo de bajo consumo del iPhone y comprueba que en «Automático» pone «Activo ahora…» tras unos segundos (puede tardar hasta 15 s) y que las animaciones se detienen.
+ 3. VoiceOver: en Mi cielo pulsa «Lista» y recorre los días; en la isla comprueba los botones.
+ 4. Inicio: con una cápsula que se abre en 7 días o menos, o con un plan activo, la tarjeta de curiosidades debe mostrar el recordatorio.

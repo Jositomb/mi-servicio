@@ -4367,10 +4367,37 @@ const AJUSTES_APARIENCIA_V263 = [
     "miServicio.globoInclinaV267",
     "miServicio.firmaPersonalV269",
     "miServicio.tipografiaV269",
-    "miServicio.anillosInicioV269"
+    "miServicio.anillosInicioV269",
+    /* V27670 · personalización y preferencias de V27627–V27670 (antes solo vivían en cada dispositivo) */
+    "miServicio.modoColorV27627",
+    "miServicio.textoV27645",
+    "miServicio.concentracionV27645",
+    "miServicio.ladoFabV27653",
+    "miServicio.descansoV27651",
+    "miServicio.gestosV27633",
+    "miServicio.inicioV27636",
+    "miServicio.seccionesV27647",
+    "miServicio.escenaDatosV27660",
+    "miServicio.escenaTamanoDatosV27660",
+    "miServicio.escenaTamanoV27656",
+    "miServicio.estacionVivaV27628",
+    "miServicio.hapticaV266",
+    "miServicio.sonidoV27664",
+    "miServicio.oscuroHoraV27664",
+    "miServicio.fotoFondoV27665",
+    "miServicio.usarFotoFondoV27665",
+    "miServicio.fotoVeloV27665",
+    "miServicio.avatarV27665",
+    "miServicio.nombreAppV27665",
+    "miServicio.lemaV27665",
+    "miServicio.bienvenidaV27665",
+    "miServicio.islaV27669",
+    "miServicio.ahorroV27670"
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */
-const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276"];
+const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667"];
+/* V27670 · fotos: solo se aceptan imágenes JPEG en data URL (se usan dentro de CSS) */
+const AJUSTES_FOTOS_V27670 = ["miServicio.fotoFondoV27665", "miServicio.avatarV27665"];
 const AJUSTES_LOCALES_V263 = AJUSTES_CALENDARIO_V263.concat(AJUSTES_APARIENCIA_V263, AJUSTES_DATOS_V276);
 const LIMITE_VALOR_AJUSTE_V263 = 2000000;
 
@@ -4395,6 +4422,7 @@ function ajustesLocalesValidosV263(obj) {
         if (AJUSTES_CALENDARIO_V263.includes(clave) || AJUSTES_DATOS_V276.includes(clave)) {
             try { const j = JSON.parse(v); if (AJUSTES_DATOS_V276.includes(clave) && !Array.isArray(j)) return; } catch (e) { return; }
         }
+        if (AJUSTES_FOTOS_V27670.includes(clave) && !/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v)) return;
         limpio[clave] = v;
     });
     return limpio;

@@ -362,3 +362,10 @@ V27668 · Dos novedades:
 V27669 · Dos novedades visuales:
  · Isla de actividad: píldora flotante arriba (bajo la isla/muesca del iPhone). Muestra el cronómetro en vivo desde cualquier pantalla (se toca para pausar, terminar o abrir) y confirma «✓ 45 min guardados · Objetivo 62%» al guardar. Se desactiva en Ajustes (junto al sonido), clave miServicio.islaV27669.
  · Mi cielo (Estadísticas → Resumen, al final): cada día con actividad es una estrella (más brillo cuantas más horas, color por actividad), con líneas entre días seguidos, estrellas fugaces y aurora si cumples el objetivo del mes. Periodos: mes, año o todo. Toca una estrella para ver su día. «Compartir imagen» guarda un PNG. Solo lee tus registros; no guarda nada.
+
+V27670 · Cinco mejoras:
+ 1. Copia de ajustes personales: tu foto de fondo, foto de perfil, nombre y lema de la app, bienvenida, sonido, oscuro por hora, isla, modo ahorro, modo de color, tamaño de texto, día de descanso y demás preferencias recientes, más las cápsulas del tiempo, entran ahora en la copia JSON y en la sincronización (campo opcional «ajustesLocales», ya existente). Las copias antiguas siguen siendo válidas. Las fotos solo se aceptan si son JPEG; con OneDrive, un dispositivo que ya tiene datos conserva su propio aspecto y recibe solo las cápsulas.
+ 2. Modo ahorro de animaciones (Ajustes → Copias, bajo la isla): Automático / Siempre / Nunca. En automático mide la fluidez (también detecta el modo de bajo consumo del iPhone) y, si va justo, detiene las animaciones en bucle y Mi cielo se dibuja estático. Clave miServicio.ahorroV27670.
+ 3. Accesibilidad: Mi cielo tiene botón «Lista» (todos los días como botones, para VoiceOver y teclado), botones de la isla de 44 px, foco visible y el campo del puente del calendario ya tiene nombre.
+ 4. Banco de pruebas reconstruido (se entrega aparte en MiServicio_pruebas.zip; no forma parte de la publicación).
+ 5. Recordatorios suaves en la tarjeta de curiosidades de Inicio: «Tu cápsula se abre en N días» y «Según tu plan, hoy te tocan…» / «Próxima salida de tu plan…».
