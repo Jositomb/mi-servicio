@@ -20,7 +20,7 @@
   function registros() { try { return (estado.registros || []).filter(r => r && /^\d{4}-\d{2}-\d{2}/.test(String(r.fecha))); } catch (e) { return []; } }
   function objetivo() { try { return Number(estado.preferencias && estado.preferencias.objetivoMensualMinutos) || 0; } catch (e) { return 0; } }
   const HB_K = "miServicio.habitualesV27641", INI_K = "miServicio.inicioV27636", RV_K = "miServicio.revisionOkV27636", RV_TIPOS = ["ministerio", "ldc", "asambleas", "otras"], TX_K = "miServicio.textoV27645", CO_K = "miServicio.concentracionV27645"; /* arriba para que existan cuando arranca la app */
-  function movReducido() { try { return window.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } }
+  function movReducido() { try { return window.matchMedia("(prefers-reduced-motion:reduce)").matches || document.documentElement.hasAttribute("data-ahorro-v27670"); } catch (e) { return false; } }
 
   /* ================= 1. TEMAS, COLOR PERSONAL, LETRA ================= */
   const TEMAS = [
@@ -3258,6 +3258,7 @@
     if (sa > 0 && sp > 0) out.push(["🗓️", "Esta semana llevas " + formatearTiempo(sa) + "; la semana pasada fueron " + formatearTiempo(sp) + "."]);
     const delMes = [...porDia.entries()].filter(([f]) => f.startsWith(mesAct)); if (delMes.length >= 3) out.push(["⚖️", "Este mes, " + formatearTiempo(Math.round(a / delMes.length)) + " por día activo."]);
     { const rs = rrResumenSemana(porDia, hoy), rc = rrRecuerdo(hoy); if (rc) out.unshift(["🕰️", rc, 1]); if (rs) out.unshift(["🗓️", rs, 1]); }
+    { const rr0 = rmRecordatorios(hoy); for (let i = rr0.length - 1; i >= 0; i--) out.unshift(rr0[i]); }
     return out;
   }
   const CU = { i: 0, t: 0, lista: [] };
@@ -3408,8 +3409,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4610,6 +4611,7 @@
   function czRango(r) {
     CZ.rango = r; CZ.sel = null; CZ.datos = czDatos(r); czTamano(); czResumen(); const tip = $("cieloTipV27669"); if (tip) tip.hidden = true;
     document.querySelectorAll("#cieloV27669 [data-cz]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cz === r)));
+    { const l = $("cieloListaV27669"); if (l && !l.hidden) czListaPintar(); }
     czDibujar(performance.now());
   }
   function czCerrar() { const o = $("cieloV27669"); if (!o) return; cancelAnimationFrame(CZ.raf); CZ.raf = 0; o.classList.add("cz-sale"); setTimeout(() => { if (o.parentNode) o.remove(); document.body.classList.remove("cz-abierto-v27669"); isPintar(); }, movReducido() ? 0 : 320); window.removeEventListener("resize", czTamanoEv); document.removeEventListener("keydown", czTecla); }
@@ -4623,6 +4625,17 @@
     const dt = deISO(b.f); tip.textContent = DIAS_L[dt.getDay()] + " " + dt.getDate() + " de " + MESES_L[dt.getMonth()] + " · " + v8Hm(b.min) + " · " + nombreTipo(b.tipo);
     tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(CZ.w - w - 8, b.x - w / 2)) + "px"; tip.style.top = Math.max(60, b.y - 46) + "px"; if (movReducido()) czDibujar(performance.now());
   }
+  function czListaPintar() {
+    const l = $("cieloListaV27669"); if (!l || !CZ.datos) return; l.textContent = "";
+    const D = CZ.datos; if (!D.dias.length) { const p = document.createElement("p"); p.textContent = "Aún no hay días con actividad en este periodo."; l.appendChild(p); return; }
+    const ul = document.createElement("ul"); D.dias.slice().reverse().forEach(d => { const li = document.createElement("li"), b = document.createElement("button"), dt = deISO(d.f); b.type = "button"; b.textContent = DIAS_L[dt.getDay()] + " " + dt.getDate() + " de " + MESES_L[dt.getMonth()] + " de " + dt.getFullYear() + " · " + v8Hm(d.min) + " · " + nombreTipo(d.tipo); b.addEventListener("click", () => { CZ.sel = d; czListaAlt(false); const tip = $("cieloTipV27669"); tip.textContent = b.textContent; tip.hidden = false; tip.style.left = Math.max(8, Math.min(CZ.w - tip.offsetWidth - 8, d.x - tip.offsetWidth / 2)) + "px"; tip.style.top = Math.max(60, d.y - 46) + "px"; czDibujar(performance.now()); }); li.appendChild(b); ul.appendChild(li); }); l.appendChild(ul);
+  }
+  function czListaAlt(forzar) {
+    const l = $("cieloListaV27669"), b = document.querySelector("#cieloV27669 .cz-lista-btn"); if (!l || !b) return;
+    const abrir = typeof forzar === "boolean" ? forzar : l.hidden; if (abrir) czListaPintar();
+    l.hidden = !abrir; b.setAttribute("aria-expanded", String(abrir)); b.textContent = abrir ? "Ver cielo" : "Lista";
+    if (abrir) { const f = l.querySelector("button"); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
   function czCompartir() {
     const c = CZ.cv; if (!c) return; czDibujar(performance.now());
     c.toBlob(async bl => {
@@ -4633,9 +4646,9 @@
   }
   function czAbrir(rango) {
     if ($("cieloV27669")) return; const o = document.createElement("div"); o.id = "cieloV27669"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Mi cielo");
-    o.innerHTML = '<canvas></canvas><div class="cz-cab"><div><h2>Mi cielo</h2><p class="cz-sub"></p></div><button type="button" class="cz-x" aria-label="Cerrar">✕</button></div><div class="cz-seg" role="group" aria-label="Periodo"><button type="button" data-cz="mes" aria-pressed="false">Este mes</button><button type="button" data-cz="ano" aria-pressed="false">Este año</button><button type="button" data-cz="todo" aria-pressed="false">Todo</button></div><div id="cieloTipV27669" class="cz-tip" hidden></div><div class="cz-pie"><span class="cz-leyenda"><i style="--c:#8ab8ff"></i>Ministerio<i style="--c:#ff8fb8"></i>LDC<i style="--c:#ffd37a"></i>Asambleas<i style="--c:#c4a3ff"></i>Otras</span><button type="button" class="cz-compartir">Compartir imagen</button></div>';
+    o.innerHTML = '<canvas></canvas><div class="cz-cab"><div><h2>Mi cielo</h2><p class="cz-sub"></p></div><div class="cz-botones"><button type="button" class="cz-lista-btn" aria-expanded="false" aria-controls="cieloListaV27669">Lista</button><button type="button" class="cz-x" aria-label="Cerrar">✕</button></div></div><div id="cieloListaV27669" class="cz-lista" role="region" aria-label="Días con actividad" hidden></div><div class="cz-seg" role="group" aria-label="Periodo"><button type="button" data-cz="mes" aria-pressed="false">Este mes</button><button type="button" data-cz="ano" aria-pressed="false">Este año</button><button type="button" data-cz="todo" aria-pressed="false">Todo</button></div><div id="cieloTipV27669" class="cz-tip" hidden></div><div class="cz-pie"><span class="cz-leyenda"><i style="--c:#8ab8ff"></i>Ministerio<i style="--c:#ff8fb8"></i>LDC<i style="--c:#ffd37a"></i>Asambleas<i style="--c:#c4a3ff"></i>Otras</span><button type="button" class="cz-compartir">Compartir imagen</button></div>';
     document.body.appendChild(o); document.body.classList.add("cz-abierto-v27669"); CZ.cv = o.querySelector("canvas"); CZ.t0 = performance.now();
-    o.querySelector(".cz-x").addEventListener("click", czCerrar); o.querySelector(".cz-compartir").addEventListener("click", czCompartir);
+    o.querySelector(".cz-x").addEventListener("click", czCerrar); o.querySelector(".cz-lista-btn").addEventListener("click", czListaAlt); o.querySelector(".cz-compartir").addEventListener("click", czCompartir);
     o.querySelector(".cz-seg").addEventListener("click", e => { const b = e.target.closest("[data-cz]"); if (b) czRango(b.dataset.cz); });
     CZ.cv.addEventListener("click", czToque); window.addEventListener("resize", czTamanoEv); document.addEventListener("keydown", czTecla);
     czRango(rango || "ano"); if (!movReducido()) CZ.raf = requestAnimationFrame(czBucle); try { o.querySelector(".cz-x").focus({ preventScroll: true }); } catch (e) {}
@@ -4650,6 +4663,55 @@
   }
   function v69Instalar() { try { isInstalar(); czAcceso(); } catch (e) { console.warn("[V27669]", e); } }
   window.MiServicioV27669 = { czDatos, czAbrir, czCerrar, isAvisar, isCron, isFmt };
+
+  /* 56 · V27670 · Modo ahorro automático · recordatorios suaves de cápsula y plan */
+  const AH_K = "miServicio.ahorroV27670", AH = { mal: 0, bien: 0, activo: false, midiendo: false, fps: 0 };
+  function ahModo() { const v = ls(AH_K); return v === "si" || v === "no" ? v : "auto"; }
+  function ahActivo() { const m = ahModo(); return m === "si" || (m === "auto" && AH.activo); }
+  function ahAplicar() {
+    const on = ahActivo(), h = document.documentElement; if (h.hasAttribute("data-ahorro-v27670") !== on) { if (on) h.setAttribute("data-ahorro-v27670", "1"); else h.removeAttribute("data-ahorro-v27670"); }
+    const e = $("ahorroEstadoV27670"); if (e) { const t = ahModo() === "auto" ? (on ? "Activo ahora: el dispositivo va justo." : "Ahora mismo no hace falta.") : ""; if (e.textContent !== t) e.textContent = t; }
+  }
+  function ahDecidir(fps) {
+    AH.fps = Math.round(fps);
+    if (fps <= 34) { AH.mal++; AH.bien = 0; } else if (fps >= 50) { AH.bien++; AH.mal = 0; }
+    if (AH.mal >= 2) AH.activo = true; if (AH.bien >= 3) AH.activo = false; ahAplicar();
+  }
+  function ahMedir() {
+    if (AH.midiendo || document.hidden || ahModo() !== "auto") return; AH.midiendo = true; let n = 0, t0 = 0;
+    const f = t => { if (!t0) t0 = t; n++; if (t - t0 < 1500 && !document.hidden) requestAnimationFrame(f); else { AH.midiendo = false; if (!document.hidden && n > 10) ahDecidir(n / ((t - t0) / 1000)); } };
+    requestAnimationFrame(f);
+  }
+  function ahAjuste() {
+    if ($("ahorroSelV27670")) return; const ref = $("islaActivaV27669") || $("sonidoV27664"), fila = ref && ref.closest("label"); if (!fila) return;
+    const l = document.createElement("label"); l.className = fila.className; l.innerHTML = 'Modo ahorro de animaciones <select id="ahorroSelV27670" class="campo"><option value="auto">Automático</option><option value="si">Siempre</option><option value="no">Nunca</option></select> <small id="ahorroEstadoV27670" class="ayuda-fondo-clima-v260"></small>';
+    fila.insertAdjacentElement("afterend", l); const sel = l.querySelector("select"); sel.value = ahModo();
+    sel.addEventListener("change", () => { lsSet(AH_K, sel.value); AH.mal = AH.bien = 0; if (sel.value !== "auto") AH.activo = false; ahAplicar(); if (sel.value === "auto") ahMedir(); });
+  }
+  function rmRecordatorios(hoy) {
+    const out = [];
+    try {
+      const h = fechaISO(hoy), cs = tcLeer().filter(c => !c.abierta && c.abre > h).sort((a, b) => a.abre < b.abre ? -1 : 1)[0];
+      if (cs) { const dd = tcDiasHasta(cs.abre, hoy); if (dd <= 7) out.push(["⏳", "Tu cápsula del tiempo se abre " + (dd === 1 ? "mañana" : "dentro de " + dd + " días") + ".", 1]); }
+    } catch (e) {}
+    try {
+      const P = paCalcular(hoy);
+      if (P.estado === "plan") {
+        const hs = fechaISO(hoy), hf = P.filas.find(f => f.iso === hs), nx = P.filas.find(f => f.iso > hs);
+        if (hf) out.push(["🗓️", "Según tu plan, hoy te tocan " + v8Hm(hf.min) + " para llegar al objetivo.", 1]);
+        else if (nx) { const d = deISO(nx.iso); out.push(["🗓️", "Próxima salida de tu plan: " + DIAS_L[d.getDay()] + " " + d.getDate() + " (" + v8Hm(nx.min) + ").", 1]); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function v70Instalar() {
+    try { ahAjuste(); ahAplicar(); } catch (e) {}
+    if (window.__ahV27670) return; window.__ahV27670 = 1;
+    setTimeout(ahMedir, 3000); setTimeout(ahMedir, 14000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(ahMedir, 2500); });
+    setInterval(ahMedir, 300000);
+  }
+  window.MiServicioV27670 = { ahDecidir, ahActivo, ahModo, rmRecordatorios };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

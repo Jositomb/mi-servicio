@@ -15261,7 +15261,7 @@ html body:not(#bta):not(#btb) .pa-boton-v27668[hidden]:not(#btc){display:none!im
 #cieloV27669 canvas{position:absolute;inset:0;display:block}
 #cieloV27669 .cz-cab{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 8px;pointer-events:none}
 #cieloV27669 .cz-cab h2{margin:0;font-size:24px;letter-spacing:.01em}
-#cieloV27669 .cz-sub{margin:3px 0 0;font-size:13px;opacity:.75;max-width:calc(100vw - 90px)}
+#cieloV27669 .cz-sub{margin:3px 0 0;font-size:13px;opacity:.75;max-width:calc(100vw - 160px)}
 #cieloV27669 .cz-x{pointer-events:auto;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #cieloV27669 .cz-seg{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 78px);transform:translateX(-50%);display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #cieloV27669 .cz-seg button{border:0;background:none;color:rgba(255,255,255,.75);padding:7px 14px;border-radius:999px;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
@@ -15279,3 +15279,18 @@ html body:not(#bta) .cz-acceso:not(#btc){display:flex;align-items:center;gap:12p
 .cz-acceso .cz-acceso-tx{display:grid;flex:1}
 .cz-acceso b{font-size:16px}
 .cz-acceso small{font-size:12px;opacity:.8}
+
+/* V27670 · ahorro automático y accesibilidad */
+html[data-ahorro-v27670] *,html[data-ahorro-v27670] *::before,html[data-ahorro-v27670] *::after{animation-iteration-count:1!important}
+#cieloV27669 .cz-botones{display:flex;gap:8px;align-items:flex-start;pointer-events:auto}
+#cieloV27669 .cz-lista-btn{min-height:38px;border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.16);color:#fff;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cieloV27669 .cz-lista{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 124px);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px;background:rgba(8,12,38,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#cieloV27669 .cz-lista[hidden]{display:none}
+#cieloV27669 .cz-lista ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#cieloV27669 .cz-lista li button{width:100%;min-height:44px;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.08);color:#fff;font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer}
+#cieloV27669 .cz-lista p{margin:10px;font-size:14px;opacity:.85}
+#cieloV27669 button:focus-visible,#islaV27669 button:focus-visible{outline:3px solid #8ab8ff;outline-offset:2px}
+#islaV27669 .is-pildora{min-height:36px}
+#islaV27669 .is-btn{min-height:44px}
+#cieloV27669 .cz-lista-btn{white-space:nowrap}
+label:has(#ahorroSelV27670){display:grid!important;gap:6px;align-items:start}label:has(#ahorroSelV27670) select{width:100%}
