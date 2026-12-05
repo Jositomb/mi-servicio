@@ -38,3 +38,9 @@ V27670 (probar en iPhone/iPad):
  2. Ahorro: Ajustes → Modo ahorro de animaciones. Activa el modo de bajo consumo del iPhone y comprueba que en «Automático» pone «Activo ahora…» tras unos segundos (puede tardar hasta 15 s) y que las animaciones se detienen.
  3. VoiceOver: en Mi cielo pulsa «Lista» y recorre los días; en la isla comprueba los botones.
  4. Inicio: con una cápsula que se abre en 7 días o menos, o con un plan activo, la tarjeta de curiosidades debe mostrar el recordatorio.
+
+V27671 (probar en iPhone/iPad):
+ 1. Estadísticas → «Reloj de tus horas»: con poca información debe decir que hay pocos datos. Inicia y termina el cronómetro (con un registro guardado ese día) y vuelve a abrirlo: debe aparecer esa hora.
+ 2. Ajustes → Avisos, sonido y gestos → «Agitar para deshacer»: al activarlo iOS pregunta por el movimiento; acepta. Borra un registro y agita: debe volver (o pulsarse «Deshacer» del aviso). Cierra la app del todo, ábrela, toca la pantalla una vez y repite: dime si vuelve a pedir permiso.
+ 3. Agitar andando o con el teléfono en la mano no debe disparar nada si no hay algo reciente que deshacer.
+ 4. El menú de mantener pulsado el icono NO funcionará en iPhone (iOS no lo permite en apps web); sí en PC/Android.

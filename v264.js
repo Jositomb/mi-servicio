@@ -118,6 +118,7 @@
     $("horasRegistro").value = String(Math.floor(minutos / 60));
     $("minutosRegistro").value = String(minutos % 60);
     $("minutosRegistro").dispatchEvent(new Event("input", { bubbles: true }));
+    try { if (window.MiServicioV27671) window.MiServicioV27671.rhAnotar(e.inicio, minutos, e.tipo); } catch (x) {}
     quitar(K_CRON);
     pintarCron();
     aviso(recortado ? "El cronómetro llevaba más de 24 h: se cargó el máximo. Ajusta el tiempo antes de guardar."

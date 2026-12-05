@@ -15294,3 +15294,36 @@ html[data-ahorro-v27670] *,html[data-ahorro-v27670] *::before,html[data-ahorro-v
 #islaV27669 .is-btn{min-height:44px}
 #cieloV27669 .cz-lista-btn{white-space:nowrap}
 label:has(#ahorroSelV27670){display:grid!important;gap:6px;align-items:start}label:has(#ahorroSelV27670) select{width:100%}
+
+/* V27671 · Reloj de tus horas */
+html body:not(#bta) .rh-acceso:not(#btc){display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:14px 16px;border:0;border-radius:20px;text-align:left;color:#fff;cursor:pointer;background:radial-gradient(120% 140% at 85% 0%,rgba(255,190,90,.55),transparent 60%),linear-gradient(135deg,#7a2f5e,#2d1b5e);box-shadow:0 10px 26px rgba(60,20,70,.32),inset 0 0 0 1px rgba(255,255,255,.14)}
+.rh-acceso .rh-acceso-ico{font-size:26px}
+.rh-acceso .rh-acceso-tx{display:grid;flex:1}
+.rh-acceso b{font-size:16px}
+.rh-acceso small{font-size:12px;opacity:.85}
+#relojV27671{position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(18px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));overflow-y:auto;color:#fff;font-family:-apple-system,system-ui,sans-serif;background:radial-gradient(80% 50% at 50% 38%,rgba(255,170,90,.28),transparent 70%),linear-gradient(175deg,#3b2060,#14142e 70%);animation:rhEntra27671 .4s ease both}
+#relojV27671.rh-sale{animation:rhSale27671 .28s ease both}
+@keyframes rhEntra27671{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes rhSale27671{to{opacity:0;transform:scale(.98)}}
+#relojV27671 .rh-cab{display:flex;justify-content:space-between;align-items:flex-start;width:100%;max-width:460px}
+#relojV27671 h2{margin:0;font-size:22px;color:#fff}
+#relojV27671 .rh-sub{margin:2px 0 0;font-size:13px;opacity:.8;color:#fff}
+#relojV27671 .rh-x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
+#relojV27671 .rh-reloj{width:min(86vw,380px,52vh);aspect-ratio:1;margin-top:4px}
+#relojV27671 .rh-reloj svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+#relojV27671 .rh-hora{fill:rgba(255,255,255,.7);font:600 11px -apple-system,system-ui,sans-serif}
+#relojV27671 .rh-c1{fill:rgba(255,255,255,.75);font:500 12px -apple-system,system-ui,sans-serif}
+#relojV27671 .rh-c2{fill:#fff;font:700 22px -apple-system,system-ui,sans-serif}
+#relojV27671 .rh-barra{transform-origin:160px 160px;animation:rhCrece27671 .8s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:calc(var(--i)*28ms)}
+#relojV27671.rh-quieto .rh-barra{animation:none}
+@keyframes rhCrece27671{from{transform:scale(.35);opacity:0}to{transform:none;opacity:1}}
+#relojV27671 .rh-mejor{margin:4px 0 0;max-width:460px;text-align:center;font-size:16px;font-weight:600;color:#fff}
+#relojV27671 .rh-tramos{display:flex;gap:10px;width:100%;max-width:460px}
+#relojV27671 .rh-tramo{flex:1;display:grid;justify-items:center;gap:1px;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#relojV27671 .rh-tramo span{font-size:20px}
+#relojV27671 .rh-tramo b{font-size:18px;color:#fff}
+#relojV27671 .rh-tramo small{font-size:12px;opacity:.8;color:#fff}
+#relojV27671 .rh-base{max-width:460px;margin:2px 0;font-size:12.5px;line-height:1.4;opacity:.78;text-align:center;color:#fff}
+#relojV27671 .rh-lista{width:100%;max-width:460px;font-size:14px;color:#fff}
+#relojV27671 .rh-lista summary{cursor:pointer;padding:8px 0;color:#fff}
+#relojV27671 .rh-lista ul{margin:0;padding:0 0 8px 18px}

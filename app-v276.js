@@ -4395,7 +4395,7 @@ const AJUSTES_APARIENCIA_V263 = [
     "miServicio.ahorroV27670"
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */
-const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667"];
+const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671"];
 /* V27670 · fotos: solo se aceptan imágenes JPEG en data URL (se usan dentro de CSS) */
 const AJUSTES_FOTOS_V27670 = ["miServicio.fotoFondoV27665", "miServicio.avatarV27665"];
 const AJUSTES_LOCALES_V263 = AJUSTES_CALENDARIO_V263.concat(AJUSTES_APARIENCIA_V263, AJUSTES_DATOS_V276);

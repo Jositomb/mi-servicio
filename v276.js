@@ -3409,8 +3409,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4712,6 +4712,156 @@
     setInterval(ahMedir, 300000);
   }
   window.MiServicioV27670 = { ahDecidir, ahActivo, ahModo, rmRecordatorios };
+
+  /* 57 · V27671 · Reloj de tus horas · agitar para deshacer
+     Los registros solo guardan la fecha, así que las horas salen de dos sitios reales:
+     la hora de la agenda (días con registro) y las sesiones del cronómetro (miServicio.horasV27671, local y en la copia de ajustes). */
+  const RH_K = "miServicio.horasV27671", RH_MAX = 400;
+  const RH_HUE = [250, 250, 250, 252, 255, 262, 20, 28, 36, 44, 48, 50, 50, 48, 44, 38, 30, 18, 350, 320, 290, 275, 265, 255];
+  function rhLeer() {
+    try { const v = JSON.parse(ls(RH_K) || "[]"); return Array.isArray(v) ? v.filter(s => s && /^\d{4}-\d{2}-\d{2}$/.test(s.f) && Number.isInteger(s.i) && s.i >= 0 && s.i < 1440 && Number(s.m) > 0 && Number(s.m) <= 1440) : []; } catch (e) { return []; }
+  }
+  function rhAnotar(inicioMs, minutos, tipo) {
+    try {
+      const d = new Date(inicioMs); if (isNaN(d) || !(minutos > 0)) return false;
+      const l = rhLeer(); l.push({ f: fechaISO(d), i: d.getHours() * 60 + d.getMinutes(), m: Math.min(1440, Math.round(minutos)), t: String(tipo || "").slice(0, 30) });
+      return lsSet(RH_K, JSON.stringify(l.slice(-RH_MAX)));
+    } catch (e) { return false; }
+  }
+  function rhSesiones() {
+    const porDia = {}; registros().forEach(r => { const f = String(r.fecha).slice(0, 10); porDia[f] = (porDia[f] || 0) + (Number(r.minutos) || 0); });
+    const out = [], conCron = new Set();
+    rhLeer().forEach(s => { if (porDia[s.f]) { out.push({ f: s.f, i: s.i, m: s.m, o: "cron" }); conCron.add(s.f); } });
+    let ag = {}; try { const v = JSON.parse(ls("miServicio.agendaSalidas") || "{}"); if (v && typeof v === "object" && !Array.isArray(v)) ag = v; } catch (e) {}
+    Object.keys(ag).forEach(f => {
+      const a = ag[f]; if (!a || conCron.has(f) || !porDia[f]) return;
+      const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(a.hora || "")); if (!m) return;
+      out.push({ f: f, i: Number(m[1]) * 60 + Number(m[2]), m: Math.min(720, Math.round(porDia[f])), o: "agenda" });
+    });
+    return out;
+  }
+  function rhCalcular(ses) {
+    const bins = new Array(24).fill(0); let total = 0;
+    ses.forEach(s => { let t = s.i, rest = s.m; while (rest > 0) { const h = Math.floor(t / 60) % 24, paso = Math.min(rest, (Math.floor(t / 60) + 1) * 60 - t); bins[h] += paso; total += paso; t += paso; rest -= paso; } });
+    let mejor = null;
+    if (total > 0) { let bh = 0, bs = -1; for (let h = 0; h < 24; h++) { const s = bins[h] + bins[(h + 1) % 24]; if (s > bs) { bs = s; bh = h; } } mejor = { h: bh, fin: (bh + 2) % 24, pct: Math.round(100 * bs / total) }; }
+    const suma = (a, b) => { let s = 0; for (let h = a; h <= b; h++) s += bins[h]; return s; };
+    const man = suma(5, 11), tar = suma(12, 18), noc = total - man - tar, pc = x => total ? Math.round(100 * x / total) : 0;
+    return { bins: bins, total: total, n: ses.length, dias: new Set(ses.map(s => s.f)).size, cron: ses.filter(s => s.o === "cron").length, agenda: ses.filter(s => s.o === "agenda").length, mejor: mejor, franjas: { man: pc(man), tar: pc(tar), noc: pc(noc) }, max: Math.max.apply(null, bins) };
+  }
+  function rhSector(h, r0, r1) {
+    const a0 = ((h - 12) * 15 - 90 + 1.2) * Math.PI / 180, a1 = ((h - 12) * 15 - 90 + 13.8) * Math.PI / 180, p = (r, a) => (160 + r * Math.cos(a)).toFixed(2) + " " + (160 + r * Math.sin(a)).toFixed(2);
+    return "M" + p(r1, a0) + "A" + r1 + " " + r1 + " 0 0 1 " + p(r1, a1) + "L" + p(r0, a1) + "A" + r0 + " " + r0 + " 0 0 0 " + p(r0, a0) + "Z";
+  }
+  function rhSvg(c, ahoraH) {
+    const R0 = 52, LM = 80; let s = '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="rhFondoV27671" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="160" r="150" fill="url(#rhFondoV27671)"/>';
+    for (let h = 0; h < 24; h++) s += '<path d="' + rhSector(h, R0, R0 + LM) + '" fill="#fff" opacity=".07"/>';
+    s += '<g class="rh-barras">';
+    for (let h = 0; h < 24; h++) {
+      const v = c.bins[h], len = v > 0 ? 7 + (v / (c.max || 1)) * (LM - 7) : 0; if (!len) continue;
+      const col = "hsl(" + RH_HUE[h] + " 88% " + (h >= 6 && h <= 17 ? 60 : 64) + "%)";
+      s += '<path class="rh-barra" style="--i:' + h + '" d="' + rhSector(h, R0, R0 + len) + '" fill="' + col + '" stroke="rgba(255,255,255,.55)" stroke-width=".9" data-h="' + h + '"/>';
+    }
+    s += '</g>';
+    [[12, "12"], [18, "18"], [0, "0"], [6, "6"]].forEach(([h, t]) => { const a = ((h - 12) * 15 + 7.5 - 90) * Math.PI / 180; s += '<text x="' + (160 + 144 * Math.cos(a)).toFixed(1) + '" y="' + (160 + 144 * Math.sin(a) + 4).toFixed(1) + '" text-anchor="middle" class="rh-hora">' + t + '</text>'; });
+    if (typeof ahoraH === "number") { const a = ((ahoraH - 12) * 15 + 7.5 - 90) * Math.PI / 180; s += '<circle cx="' + (160 + (R0 - 9) * Math.cos(a)).toFixed(1) + '" cy="' + (160 + (R0 - 9) * Math.sin(a)).toFixed(1) + '" r="3.6" fill="#fff"/>'; }
+    s += '<text x="160" y="153" text-anchor="middle" class="rh-c1">' + (c.mejor ? "Tu franja" : "Sin datos") + '</text><text x="160" y="176" text-anchor="middle" class="rh-c2">' + (c.mejor ? c.mejor.h + "–" + c.mejor.fin + " h" : "aún") + '</text></svg>';
+    return s;
+  }
+  function rhTextos(c) {
+    const o = {};
+    o.sub = c.n ? c.n + (c.n === 1 ? " salida con hora" : " salidas con hora") + " · " + c.dias + (c.dias === 1 ? " día" : " días") : "Todavía no hay horas guardadas";
+    o.mejor = c.mejor ? "Tu franja más fuerte: de " + c.mejor.h + ":00 a " + c.mejor.fin + ":00 (" + c.mejor.pct + " % de tu tiempo)" + (c.n < 3 ? " · orientativo, hay pocos datos" : "") : "Cuando haya horas, aquí verás a qué hora del día sirves más.";
+    o.base = "Los registros solo guardan el día, no la hora. Este reloj usa la hora de la agenda en los días que registraste (" + c.agenda + ") y las sesiones del cronómetro (" + c.cron + "). Para afinarlo: empieza el cronómetro al salir o pon la hora en la agenda.";
+    return o;
+  }
+  function rhCerrar() { const o = $("relojV27671"); if (!o) return; o.classList.add("rh-sale"); setTimeout(() => { if (o.parentNode) o.remove(); document.body.classList.remove("rh-abierto-v27671"); }, movReducido() ? 0 : 280); document.removeEventListener("keydown", rhTecla); }
+  function rhTecla(e) { if (e.key === "Escape") rhCerrar(); }
+  function rhAbrir() {
+    if ($("relojV27671")) return;
+    const c = rhCalcular(rhSesiones()), tx = rhTextos(c), o = document.createElement("div"); o.id = "relojV27671"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Reloj de tus horas");
+    if (movReducido()) o.classList.add("rh-quieto");
+    o.innerHTML = '<div class="rh-cab"><div><h2>Reloj de tus horas</h2><p class="rh-sub"></p></div><button type="button" class="rh-x" aria-label="Cerrar">✕</button></div><div class="rh-reloj" role="img"></div><p class="rh-mejor"></p><div class="rh-tramos"></div><p class="rh-base"></p><details class="rh-lista"><summary>Ver las horas en lista</summary><ul></ul></details>';
+    o.querySelector(".rh-sub").textContent = tx.sub; o.querySelector(".rh-mejor").textContent = tx.mejor; o.querySelector(".rh-base").textContent = tx.base;
+    const rel = o.querySelector(".rh-reloj"); rel.innerHTML = rhSvg(c, new Date().getHours()); rel.setAttribute("aria-label", tx.mejor);
+    const T = o.querySelector(".rh-tramos");
+    [["☀️", "Mañana", c.franjas.man], ["🌤️", "Tarde", c.franjas.tar], ["🌙", "Noche", c.franjas.noc]].forEach(([i, n, p]) => { const d = document.createElement("div"); d.className = "rh-tramo"; d.innerHTML = '<span aria-hidden="true"></span><b></b><small></small>'; d.children[0].textContent = i; d.children[1].textContent = c.total ? p + " %" : "–"; d.children[2].textContent = n; T.appendChild(d); });
+    const U = o.querySelector(".rh-lista ul"); c.bins.forEach((v, h) => { if (!v) return; const li = document.createElement("li"); li.textContent = h + ":00 – " + (h + 1) + ":00 · " + v8Hm(v); U.appendChild(li); });
+    if (!U.children.length) o.querySelector(".rh-lista").hidden = true;
+    o.querySelector(".rh-x").addEventListener("click", rhCerrar); document.addEventListener("keydown", rhTecla);
+    document.body.appendChild(o); document.body.classList.add("rh-abierto-v27671"); try { o.querySelector(".rh-x").focus({ preventScroll: true }); } catch (e) {}
+  }
+  function rhAcceso() {
+    if (!$("vista-estadisticas") || $("relojAccesoV27671")) return;
+    const ref = $("cieloAccesoV27669"); let donde, pos;
+    if (ref) { donde = ref; pos = "afterend"; } else { const r2 = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!r2) return; donde = r2; pos = "beforebegin"; }
+    const b = document.createElement("button"); b.type = "button"; b.id = "relojAccesoV27671"; b.className = "rh-acceso";
+    b.innerHTML = '<span class="rh-acceso-ico" aria-hidden="true">🕒</span><span class="rh-acceso-tx"><b>Reloj de tus horas</b><small>A qué hora del día sirves más</small></span><span aria-hidden="true">›</span>';
+    b.addEventListener("click", rhAbrir); donde.insertAdjacentElement(pos, b);
+  }
+
+  /* Agitar para deshacer: el aviso con «Deshacer» o, si ya pasó, el último registro borrado hace menos de 5 minutos */
+  const SK_K = "miServicio.agitarV27671", SK_UMBRAL = 15, SK_GOLPES = 4, SK = { on: false, golpes: [], ultGolpe: 0, ultAccion: 0, pedido: false };
+  function skMuestra(t, mag) {
+    if (mag >= SK_UMBRAL && t - SK.ultGolpe >= 90) { SK.ultGolpe = t; SK.golpes.push(t); }
+    SK.golpes = SK.golpes.filter(x => t - x <= 1000);
+    if (SK.golpes.length >= SK_GOLPES && t - SK.ultAccion > 2500) { SK.golpes = []; SK.ultAccion = t; return true; }
+    return false;
+  }
+  function skPapeleraReciente() {
+    const ids = new Set(registros().map(r => r.id));
+    return limpiarPapelera().filter(e => Date.now() - new Date(e.b).getTime() <= 300000 && !ids.has(e.r.id)).sort((a, b) => a.b < b.b ? 1 : -1)[0] || null;
+  }
+  function skAccion() {
+    if (document.hidden) return false;
+    const t = document.querySelector("#avisoV202 button"); if (t) { t.click(); try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} return true; }
+    const e = skPapeleraReciente();
+    if (e) { restaurar(e.r.id); avisoV202("↩︎ Recuperado: " + nombreTipo(e.r.tipo) + " · " + fmt(Number(e.r.minutos) || 0)); try { if (navigator.vibrate) navigator.vibrate(30); } catch (x) {} return true; }
+    return false;
+  }
+  function skEvento(ev) {
+    const a = ev.acceleration, g = ev.accelerationIncludingGravity; let mag;
+    if (a && a.x != null && a.y != null && a.z != null) mag = Math.hypot(a.x, a.y, a.z);
+    else if (g && g.x != null && g.y != null && g.z != null) mag = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81); else return;
+    if (skMuestra(performance.now(), mag)) skAccion();
+  }
+  function skPermiso() {
+    try {
+      if (typeof DeviceMotionEvent === "undefined") return Promise.resolve("nosensor");
+      if (typeof DeviceMotionEvent.requestPermission === "function") return DeviceMotionEvent.requestPermission().catch(() => "denied");
+      return Promise.resolve("granted");
+    } catch (e) { return Promise.resolve("denied"); }
+  }
+  function skActivar() { if (SK.on) return; SK.on = true; window.addEventListener("devicemotion", skEvento); }
+  function skDesactivar() { SK.on = false; SK.golpes = []; window.removeEventListener("devicemotion", skEvento); }
+  function skActiva() { return ls(SK_K) === "1"; }
+  function skAjuste() {
+    if ($("agitarV27671")) return; const ref = $("ahorroSelV27670") || $("islaActivaV27669") || $("sonidoV27664"), fila = ref && ref.closest("label"); if (!fila) return;
+    const l = document.createElement("label"); l.className = fila.className; l.innerHTML = '<input type="checkbox" id="agitarV27671"> Agitar para deshacer: recupera lo último que borraste <small id="agitarEstadoV27671" class="ayuda-fondo-clima-v260" role="status"></small>';
+    fila.insertAdjacentElement("afterend", l); const c = l.querySelector("input"), st = l.querySelector("small"); c.checked = skActiva();
+    const msg = (t) => { if (st.textContent !== t) st.textContent = t; };
+    if (c.checked) msg("Activado. Prueba: borra un registro y agita el teléfono.");
+    c.addEventListener("change", () => {
+      if (!c.checked) { lsSet(SK_K, "0"); skDesactivar(); msg(""); return; }
+      skPermiso().then(r => {
+        if (r === "granted") { lsSet(SK_K, "1"); SK.pedido = true; skActivar(); msg("Activado. Prueba: borra un registro y agita el teléfono."); }
+        else { c.checked = false; lsSet(SK_K, "0"); msg(r === "nosensor" ? "Este dispositivo no tiene sensor de movimiento." : "No hay permiso para el movimiento. En iPhone: Ajustes › Apps › Safari › Movimiento y orientación."); }
+      });
+    });
+  }
+  function v71Instalar() {
+    try { rhAcceso(); skAjuste(); } catch (e) { console.warn("[V27671]", e); }
+    if (window.__v71) return; window.__v71 = 1;
+    if (skActiva()) {
+      skActivar();
+      try {
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          document.addEventListener("pointerup", function pedir() { document.removeEventListener("pointerup", pedir, true); if (SK.pedido) return; SK.pedido = true; DeviceMotionEvent.requestPermission().catch(() => {}); }, true);
+        }
+      } catch (e) {}
+    }
+  }
+  window.MiServicioV27671 = { rhAnotar, rhLeer, rhSesiones, rhCalcular, rhAbrir, rhCerrar, skMuestra, skAccion, skActiva, skReiniciar: () => { SK.golpes = []; SK.ultGolpe = 0; SK.ultAccion = 0; } };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
