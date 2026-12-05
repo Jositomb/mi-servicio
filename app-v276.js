@@ -299,9 +299,11 @@ function cargarDatos() {
             Object.entries(estado.agendaSalidas)
                 .map(([fecha, valor]) => [
                     fecha,
-                    normalizarAgendaDia(valor)
+                    normalizarAgendaDia(valor),
+                    valor
                 ])
-                .filter(([, valor]) => Boolean(valor.companero))
+                .filter(([fecha, valor, original]) => agendaDiaConservableV27672(fecha, valor, original))
+                .map(([fecha, valor]) => [fecha, valor])
         );
 
     estado.preferencias =
@@ -4396,6 +4398,15 @@ const AJUSTES_APARIENCIA_V263 = [
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */
 const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671"];
+
+/* V27672 · Un día de agenda se conserva si tiene alguna información real (compañero, hora, tiempo previsto o actividad),
+   aunque no tenga compañero. Se descartan las claves que no son fechas y los valores vacíos o basura. */
+function agendaDiaConservableV27672(fecha, normalizado, original) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(fecha))) return false;
+    if (!normalizado || typeof normalizado !== "object") return false;
+    if (normalizado.companero || normalizado.hora || Number(normalizado.minutosPrevistos) > 0) return true;
+    return Boolean(original && typeof original === "object" && !Array.isArray(original) && typeof original.tipo === "string" && original.tipo);
+}
 /* V27670 · fotos: solo se aceptan imágenes JPEG en data URL (se usan dentro de CSS) */
 const AJUSTES_FOTOS_V27670 = ["miServicio.fotoFondoV27665", "miServicio.avatarV27665"];
 const AJUSTES_LOCALES_V263 = AJUSTES_CALENDARIO_V263.concat(AJUSTES_APARIENCIA_V263, AJUSTES_DATOS_V276);
@@ -4716,9 +4727,11 @@ async function importarCopiaSeguridad(
                     Object.entries(datos.agendaSalidas)
                         .map(([fecha, valor]) => [
                             String(fecha),
-                            normalizarAgendaDia(valor)
+                            normalizarAgendaDia(valor),
+                            valor
                         ])
-                        .filter(([, valor]) => Boolean(valor.companero))
+                        .filter(([fecha, valor, original]) => agendaDiaConservableV27672(fecha, valor, original))
+                        .map(([fecha, valor]) => [fecha, valor])
                 )
                 : {};
 

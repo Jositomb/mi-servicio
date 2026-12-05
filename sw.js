@@ -1,8 +1,8 @@
-const BUILD = "V276-27671";
-const CACHE = "mi-servicio-v27671";
+const BUILD = "V276-27672";
+const CACHE = "mi-servicio-v27672";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
-  "./app-v276.js": "2eecbe26a7c57d1f84fc75545dd64b38767444f4633efc137266e2e2af304d01",
+  "./app-v276.js": "0f7ce8429ecd5b682dd41124f921b03a2f7254401910d2241a867966ac8fce9f",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",

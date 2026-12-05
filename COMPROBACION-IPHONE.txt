@@ -44,3 +44,7 @@ V27671 (probar en iPhone/iPad):
  2. Ajustes → Avisos, sonido y gestos → «Agitar para deshacer»: al activarlo iOS pregunta por el movimiento; acepta. Borra un registro y agita: debe volver (o pulsarse «Deshacer» del aviso). Cierra la app del todo, ábrela, toca la pantalla una vez y repite: dime si vuelve a pedir permiso.
  3. Agitar andando o con el teléfono en la mano no debe disparar nada si no hay algo reciente que deshacer.
  4. El menú de mantener pulsado el icono NO funcionará en iPhone (iOS no lo permite en apps web); sí en PC/Android.
+
+V27672 (probar en iPhone/iPad):
+ 1. Con tu copia JSON de siempre: Ajustes → Datos → restaurar; el calendario debe mostrar los mismos días planificados que antes (nada desaparece).
+ 2. Un día planificado solo con hora y sin compañero (si tienes alguno importado) debe aparecer como «Salida prevista».
