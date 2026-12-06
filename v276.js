@@ -696,40 +696,73 @@
   /* ================= 10. PERSONAS INTERESADAS (discreto, dentro de "Detalles opcionales" de Registrar) =================
      Clave nueva: miServicio.interesadosV276 = [{id,nombre,nota,fecha}] · va en la copia JSON (ajustesLocales). */
   const K_INT = "miServicio.interesadosV276", MAX_INT = 200;
+  /* V27674 · campos opcionales por persona: prox (próxima visita AAAA-MM-DD) y vis (fechas de visitas, máx. 30). Los datos antiguos no los tienen y siguen valiendo. */
+  const IT_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function itLimpia(p) { const q = Object.assign({}, p); q.prox = typeof p.prox === "string" && IT_RE.test(p.prox) ? p.prox : ""; q.vis = Array.isArray(p.vis) ? p.vis.filter(x => typeof x === "string" && IT_RE.test(x)).sort().slice(-30) : []; return q; }
   function leerInteresados() {
-    try { const a = JSON.parse(ls(K_INT) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x.nombre === "string" && x.nombre).slice(0, MAX_INT) : []; } catch (e) { return []; }
+    try { const a = JSON.parse(ls(K_INT) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x.nombre === "string" && x.nombre).slice(0, MAX_INT).map(itLimpia) : []; } catch (e) { return []; }
   }
   function guardarInteresados(a) { return lsSet(K_INT, JSON.stringify(a.slice(0, MAX_INT))); }
+  const itDias = (a, b) => Math.round((deISO(b) - deISO(a)) / 864e5);
+  const itBase = p => (p.vis.length ? p.vis[p.vis.length - 1] : (IT_RE.test(String(p.fecha)) ? p.fecha : ""));
+  function itOrdenar(a, hoy) {
+    const g = p => p.prox && p.prox <= hoy ? 0 : p.prox ? 1 : 2;
+    return a.slice().sort((x, y) => g(x) - g(y) || (g(x) === 2 ? (itBase(x) < itBase(y) ? -1 : itBase(x) > itBase(y) ? 1 : 0) : (x.prox < y.prox ? -1 : x.prox > y.prox ? 1 : 0)));
+  }
+  function itPendientes(hoy) { hoy = hoy || fechaISO(new Date()); return leerInteresados().filter(p => p.prox && p.prox <= hoy).length; }
+  function itEstado(p, hoy) {
+    if (p.prox && p.prox <= hoy) { const d = itDias(p.prox, hoy); return { k: "toca", t: d === 0 ? "Toca visitar hoy" : "Visita atrasada · " + (d === 1 ? "desde ayer" : "hace " + d + " días") }; }
+    if (p.prox) { const d = itDias(hoy, p.prox), f = deISO(p.prox); return { k: "prox", t: "Próxima visita: " + SY_DIAS3(f) + " " + f.getDate() + (d === 1 ? " (mañana)" : " (en " + d + " días)") }; }
+    const b = itBase(p); if (!b) return { k: "", t: "" }; const d = Math.max(0, itDias(b, hoy));
+    return { k: "", t: (p.vis.length ? "Última visita: " : "Apuntado ") + (d === 0 ? "hoy" : d === 1 ? "ayer" : "hace " + d + " días") };
+  }
+  function itVisitar(id) {
+    const a = leerInteresados(), p = a.find(x => x.id === id); if (!p) return false; const h = fechaISO(new Date());
+    if (!p.vis.includes(h)) p.vis = p.vis.concat(h).slice(-30); if (p.prox && p.prox <= h) p.prox = "";
+    return guardarInteresados(a);
+  }
+  function itProgramar(id, iso) {
+    const a = leerInteresados(), p = a.find(x => x.id === id); if (!p) return false; p.prox = IT_RE.test(String(iso)) ? iso : "";
+    return guardarInteresados(a);
+  }
   function pintarInteresados() {
     const r = $("interesadosV276"); if (!r) return;
-    const lista = r.querySelector(".int-lista-v276"), cont = r.querySelector(".int-cuenta-v276");
-    const a = leerInteresados(); lista.textContent = "";
+    const lista = r.querySelector(".int-lista-v276"), cont = r.querySelector(".int-cuenta-v276"), msg = r.querySelector(".int-msg-v276");
+    const hoy = fechaISO(new Date()), todos = leerInteresados(), a = itOrdenar(todos, hoy); lista.textContent = "";
     a.forEach(p => {
       const li = document.createElement("li");
       const t = document.createElement("span"); t.className = "int-texto-v276";
       const n = document.createElement("b"); n.textContent = p.nombre; t.appendChild(n);
       if (p.nota) { const s = document.createElement("small"); s.textContent = p.nota; t.appendChild(s); }
+      const e = itEstado(p, hoy); if (e.t) { const s = document.createElement("small"); s.className = "int-est-v27674" + (e.k ? " " + e.k : ""); s.textContent = e.t; t.appendChild(s); }
+      const acc = document.createElement("span"); acc.className = "int-acc-v27674";
+      const v = document.createElement("button"); v.type = "button"; v.className = "int-visita-v27674"; v.textContent = "✓ Visitado"; v.setAttribute("aria-label", "Anotar visita de hoy a " + p.nombre);
+      v.addEventListener("click", () => { if (itVisitar(p.id)) { pintarInteresados(); const m = r.querySelector(".int-msg-v276"); if (m) m.textContent = "Visita anotada"; } });
+      const f = document.createElement("input"); f.type = "date"; f.className = "int-fecha-v27674"; f.value = p.prox; f.setAttribute("aria-label", "Próxima visita a " + p.nombre);
+      f.addEventListener("change", () => { itProgramar(p.id, f.value); pintarInteresados(); });
+      acc.append(v, f);
       const b = document.createElement("button"); b.type = "button"; b.className = "int-borrar-v276"; b.textContent = "✕"; b.setAttribute("aria-label", "Borrar a " + p.nombre);
       let armado = 0;
       b.addEventListener("click", () => {
         if (!armado) { armado = 1; b.textContent = "¿Borrar?"; b.classList.add("armado"); setTimeout(() => { armado = 0; b.textContent = "✕"; b.classList.remove("armado"); }, 3000); return; }
         guardarInteresados(leerInteresados().filter(x => x.id !== p.id)); pintarInteresados();
       });
-      li.append(t, b); lista.appendChild(li);
+      li.append(t, acc, b); lista.appendChild(li);
     });
     cont.textContent = a.length ? String(a.length) : "";
     const lc = document.querySelector("#libretaV276 .libreta-cuenta-v276"); if (lc) lc.textContent = a.length ? String(a.length) : "";
+    const lb = $("libretaV276"); if (lb) lb.classList.toggle("pend", itPendientes(hoy) > 0);
   }
   function apuntarInteresado() {
     const r = $("interesadosV276"); if (!r) return;
-    const n = r.querySelector(".int-nombre-v276"), no = r.querySelector(".int-nota-v276"), m = r.querySelector(".int-msg-v276");
+    const n = r.querySelector(".int-nombre-v276"), no = r.querySelector(".int-nota-v276"), px = r.querySelector(".int-prox-v27674"), m = r.querySelector(".int-msg-v276");
     const nombre = n.value.replace(/\s+/g, " ").trim().slice(0, 60);
     if (!nombre) { m.textContent = "Escribe un nombre"; n.focus(); return; }
     const a = leerInteresados();
     if (a.length >= MAX_INT) { m.textContent = "Lista llena (200)"; return; }
-    a.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre, nota: no.value.replace(/\s+/g, " ").trim().slice(0, 200), fecha: fechaISO(new Date()) });
+    a.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre, nota: no.value.replace(/\s+/g, " ").trim().slice(0, 200), fecha: fechaISO(new Date()), prox: px && IT_RE.test(px.value) ? px.value : "", vis: [] });
     if (!guardarInteresados(a)) { m.textContent = "No se pudo guardar"; return; }
-    n.value = ""; no.value = ""; m.textContent = "Apuntado"; setTimeout(() => { if (m.textContent === "Apuntado") m.textContent = ""; }, 1800);
+    n.value = ""; no.value = ""; if (px) px.value = ""; m.textContent = "Apuntado"; setTimeout(() => { if (m.textContent === "Apuntado") m.textContent = ""; }, 1800);
     pintarInteresados(); n.focus();
   }
   function instalarInteresados() {
@@ -743,6 +776,7 @@
       '<div class="int-cuerpo-v276"><div class="int-fila-v276"><input class="int-nombre-v276" type="text" maxlength="60" placeholder="Nombre" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Nombre de la persona interesada">' +
       '<button type="button" class="int-ok-v276">Apuntar</button></div>' +
       '<input class="int-nota-v276" type="text" maxlength="200" placeholder="Nota (opcional)" autocomplete="off" aria-label="Nota sobre la persona">' +
+      '<label class="int-proxlab-v27674">Próxima visita (opcional) <input class="int-prox-v27674" type="date" aria-label="Fecha de la próxima visita"></label>' +
       '<p class="int-msg-v276" role="status" aria-live="polite"></p><ul class="int-lista-v276"></ul></div></div>';
     document.body.append(btn, d);
     const abrir = () => { d.hidden = false; btn.setAttribute("aria-expanded", "true"); requestAnimationFrame(() => d.classList.add("abierto")); setTimeout(() => { try { d.querySelector(".int-nombre-v276").focus({ preventScroll: true }); } catch (e) {} }, 120); };
@@ -3409,8 +3443,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); };
     let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -4395,7 +4429,8 @@
     }
     const nota = document.createElement("p"); nota.className = "pa-nota"; nota.textContent = "Es una sugerencia, no una obligación. Se recalcula cada vez que lo abres con lo que ya has registrado y respeta tus días de descanso.";
     const cb = document.createElement("button"); cb.type = "button"; cb.className = "qr-cancelar"; cb.textContent = "Cerrar";
-    h.append(dec, lista, nota, cb); o.appendChild(h); document.body.appendChild(o); const t0 = Date.now();
+    const sb = document.createElement("button"); sb.type = "button"; sb.className = "pa-boton-v27668 pa-sim-v27674"; sb.textContent = "¿Y si…? Probar escenarios ›"; sb.addEventListener("click", () => { paCerrar(); setTimeout(syAbrir, movReducido() ? 0 : 220); });
+    h.append(dec, lista, nota, sb, cb); o.appendChild(h); document.body.appendChild(o); const t0 = Date.now();
     o.addEventListener("click", e => { if (e.target === o) { if (Date.now() - t0 > 400) paCerrar(); } else if (e.target.closest(".qr-cancelar")) paCerrar(); });
     document.addEventListener("keydown", function esc(e) { if (!$("planV27668")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { paCerrar(); document.removeEventListener("keydown", esc); } });
     requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("qr-entra"))); h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
@@ -4702,6 +4737,7 @@
         else if (nx) { const d = deISO(nx.iso); out.push(["🗓️", "Próxima salida de tu plan: " + DIAS_L[d.getDay()] + " " + d.getDate() + " (" + v8Hm(nx.min) + ").", 1]); }
       }
     } catch (e) {}
+    try { const n = itPendientes(fechaISO(hoy)); if (n > 0) out.push(["📒", n === 1 ? "Tienes 1 visita pendiente en tu libreta de interesados." : "Tienes " + n + " visitas pendientes en tu libreta de interesados.", 1]); } catch (e) {}
     return out;
   }
   function v70Instalar() {
@@ -4872,6 +4908,11 @@
       });
     });
   }
+  function v72Instalar() {
+    try { syPintar(); } catch (e) { console.warn("[V27674]", e); }
+    if (window.__v72) return; window.__v72 = 1;
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { try { const d = $("interesadosV276"); if (d && d.hidden) pintarInteresados(); } catch (e) {} } });
+  }
   function v71Instalar() {
     try { rhAcceso(); skAjuste(); } catch (e) { console.warn("[V27671]", e); }
     if (window.__v71) return; window.__v71 = 1;
@@ -4884,7 +4925,100 @@
       } catch (e) {}
     }
   }
+  window.MiServicioV27674 = { syCalcular, syContexto, syRitmo, syTextos, syAbrir, syCerrar, leerInteresados, itVisitar, itProgramar, itPendientes, itEstado, itOrdenar };
   window.MiServicioV27671 = { rhAnotar, rhLeer, rhSesiones, rhEstimar, rhCalcular, rhAbrir, rhCerrar, skMuestra, skAccion, skActiva, skReiniciar: () => { SK.golpes = []; SK.ultGolpe = 0; SK.ultAccion = 0; } };
+
+  /* 58 · V27674 · Simulador «¿Y si…?» del objetivo mensual (solo lectura: no guarda nada) */
+  const SY_DIAS3 = d => DIAS_L[d.getDay()].slice(0, 3);
+  function syRitmo(regs, hoy) {
+    const d0 = new Date(hoy); d0.setDate(d0.getDate() - 55); const a = fechaISO(d0), b = fechaISO(hoy), dia = {};
+    regs.forEach(r => { const f = String(r.fecha).slice(0, 10), m = Number(r.minutos) || 0; if (f >= a && f <= b && m > 0) dia[f] = (dia[f] || 0) + m; });
+    const k = Object.keys(dia), n = k.length, maxDias = Math.max(1, 7 - rdLeer().length);
+    if (n < 3) return { min: 60, dias: Math.min(3, maxDias), datos: false, maxDias };
+    const tot = k.reduce((s, f) => s + dia[f], 0);
+    return { min: Math.min(PA_TOPE, Math.max(5, Math.round(tot / n / 5) * 5)), dias: Math.min(maxDias, Math.max(1, Math.round(n / 8))), datos: true, maxDias };
+  }
+  function syContexto(hoy, regs) {
+    hoy = hoy || new Date(); regs = regs || registros();
+    const lun = new Date(hoy); lun.setDate(lun.getDate() - ((hoy.getDay() + 6) % 7)); const l = fechaISO(lun), h = fechaISO(hoy), dias = new Set(); let hoyHecho = false;
+    regs.forEach(r => { const f = String(r.fecha).slice(0, 10); if (f >= l && f <= h && Number(r.minutos) > 0) { dias.add(f); if (f === h) hoyHecho = true; } });
+    const df = dfDatos(regs, hoy);
+    return { hoy: hoy, ob: Math.round(objetivo()), comp: Math.round(mesTotalCompu().comp), desc: rdLeer(), media: df.media || [0, 0, 0, 0, 0, 0, 0], hechosSemana: dias.size, hoyHecho: hoyHecho };
+  }
+  function syCalcular(c, min, dias) {
+    const hoy = c.hoy, y = hoy.getFullYear(), m = hoy.getMonth(), ult = new Date(y, m + 1, 0).getDate(), semHoy = (() => { const l = new Date(hoy); l.setDate(l.getDate() - ((hoy.getDay() + 6) % 7)); return fechaISO(l); })();
+    const grupos = {}, todos = [];
+    for (let d = hoy.getDate(); d <= ult; d++) {
+      const f = new Date(y, m, d, 12), wd = (f.getDay() + 6) % 7, l = new Date(f); l.setDate(l.getDate() - wd); const k = fechaISO(l), it = { iso: fechaISO(f), wd: wd, d: d, libre: !c.desc.includes(f.getDay()) && !(d === hoy.getDate() && c.hoyHecho) };
+      todos.push(it); if (it.libre) (grupos[k] = grupos[k] || []).push(it);
+    }
+    const elegidos = new Set();
+    Object.keys(grupos).forEach(k => {
+      const slots = k === semHoy ? Math.max(0, dias - c.hechosSemana) : dias;
+      grupos[k].slice().sort((a, b) => (c.media[b.wd] || 0) - (c.media[a.wd] || 0) || (a.iso < b.iso ? -1 : 1)).slice(0, slots).forEach(x => elegidos.add(x.iso));
+    });
+    let acum = c.comp, llega = c.ob > 0 && c.comp >= c.ob ? "ya" : "", salidas = 0; const serie = [];
+    todos.forEach(x => { if (elegidos.has(x.iso)) { acum += min; salidas++; if (!llega && c.ob > 0 && acum >= c.ob) llega = x.iso; } serie.push({ iso: x.iso, d: x.d, acum: acum }); });
+    const falta = Math.max(0, c.ob - acum);
+    return { fin: acum, pct: c.ob > 0 ? Math.round(100 * acum / c.ob) : 0, llega: llega, salidas: salidas, falta: falta, necesario: c.ob > c.comp && salidas > 0 ? Math.ceil((c.ob - c.comp) / salidas / 5) * 5 : 0, serie: serie };
+  }
+  function syTextos(c, r, min, dias) {
+    if (!(c.ob > 0)) return { t: "Fija un objetivo mensual en Ajustes para probar escenarios.", s: "" };
+    let t, s = "";
+    if (!r.salidas) t = "Sin más salidas este mes cerrarías con " + v8Hm(r.fin) + " (" + r.pct + " % del objetivo).";
+    else if (r.llega === "ya") t = "Ya has cumplido el objetivo del mes. Con este ritmo lo cerrarías con " + v8Hm(r.fin) + " (" + r.pct + " %).";
+    else if (r.llega) { const d = deISO(r.llega); t = "Llegarías al objetivo el " + DIAS_L[d.getDay()] + " " + d.getDate() + " y cerrarías el mes con " + v8Hm(r.fin) + " (" + r.pct + " %)."; }
+    else t = "Con este ritmo no llegarías: cerrarías con " + v8Hm(r.fin) + " (" + r.pct + " %) y te faltarían " + v8Hm(r.falta) + ".";
+    if (r.necesario > 0 && dias > 0) s = r.necesario > PA_TOPE ? "Con " + dias + (dias === 1 ? " día" : " días") + " a la semana no se llega ni con jornadas de 6 h: prueba con un día más." : "Para llegar justo con " + dias + (dias === 1 ? " día" : " días") + " a la semana haría falta salir " + v8Hm(r.necesario) + " cada vez.";
+    return { t: t, s: s };
+  }
+  function sySvg(c, r) {
+    const W = 320, H = 130, L = 8, B = 16, T = 8, n = r.serie.length, top = Math.max(c.ob, r.fin, 1) * 1.08, X = i => L + (n > 1 ? i * (W - L - 8) / (n - 1) : 0), Y = v => T + (H - T - B) * (1 - v / top);
+    let p = "M" + X(0).toFixed(1) + " " + Y(r.serie[0].acum).toFixed(1); for (let i = 1; i < n; i++) p += "L" + X(i).toFixed(1) + " " + Y(r.serie[i].acum).toFixed(1);
+    const area = p + "L" + X(n - 1).toFixed(1) + " " + (H - B) + "L" + X(0).toFixed(1) + " " + (H - B) + "Z", ok = c.ob > 0 && r.fin >= c.ob, col = ok ? "#30d158" : "#ff9f0a";
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false"><defs><linearGradient id="syGV27674" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".55"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>';
+    if (c.ob > 0) s += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + Y(c.ob).toFixed(1) + '" y2="' + Y(c.ob).toFixed(1) + '" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 4"/><text x="' + L + '" y="' + (Y(c.ob) - 4).toFixed(1) + '" class="sy-et">objetivo</text>';
+    s += '<path d="' + area + '" fill="url(#syGV27674)"/><path d="' + p + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(r.fin).toFixed(1) + '" r="4.5" fill="' + col + '" stroke="#fff" stroke-width="1.5"/>';
+    s += '<text x="' + L + '" y="' + (H - 3) + '" class="sy-et">hoy</text><text x="' + (W - 8) + '" y="' + (H - 3) + '" text-anchor="end" class="sy-et">fin de mes</text></svg>';
+    return s;
+  }
+  function syCerrar() { const o = $("simuladorV27674"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
+  function syAbrir() {
+    if ($("simuladorV27674")) return;
+    const c = syContexto(), rit = syRitmo(registros(), c.hoy), maxD = rit.maxDias; let min = rit.min, dias = Math.min(rit.dias, maxD);
+    const o = document.createElement("div"); o.id = "simuladorV27674"; o.className = "qr-fondo";
+    const h = document.createElement("div"); h.className = "qr-hoja sy-hoja"; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true"); h.setAttribute("aria-label", "¿Y si…? Simulador del objetivo");
+    h.innerHTML = '<span class="qr-agarre" aria-hidden="true"></span><h3>¿Y si…?</h3><p class="sy-t" role="status" aria-live="polite"></p><p class="sy-s"></p><div class="sy-graf"></div>' +
+      '<label class="sy-ctl"><span>Cada vez que salgo: <b class="sy-vm"></b></span><input type="range" class="sy-min" min="0" max="' + PA_TOPE + '" step="5" aria-label="Minutos por salida"></label>' +
+      '<label class="sy-ctl"><span>Días a la semana que salgo: <b class="sy-vd"></b></span><input type="range" class="sy-dias" min="1" max="' + maxD + '" step="1" aria-label="Días de salida por semana"></label>' +
+      '<div class="sy-chips"><button type="button" data-sy="ritmo">Mi ritmo</button><button type="button" data-sy="justo">Lo justo para llegar</button><button type="button" data-sy="menos">Un día menos</button></div>' +
+      '<p class="pa-nota"></p><button type="button" class="qr-cancelar">Cerrar</button>';
+    const q = s => h.querySelector(s), sm = q(".sy-min"), sd = q(".sy-dias"), put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+    q(".pa-nota").textContent = rit.datos ? "Simulación con tu ritmo de las últimas 8 semanas, tus días de descanso y los días en que sueles salir. No guarda nada." : "Todavía tengo pocos datos tuyos: parto de 1 h tres días a la semana. No guarda nada.";
+    const pintar = () => {
+      const r = syCalcular(c, min, dias), tx = syTextos(c, r, min, dias);
+      put(q(".sy-t"), tx.t); put(q(".sy-s"), tx.s); q(".sy-s").hidden = !tx.s; put(q(".sy-vm"), min ? v8Hm(min) : "no salgo"); put(q(".sy-vd"), String(dias));
+      sm.value = String(min); sd.value = String(dias); q(".sy-graf").innerHTML = sySvg(c, r);
+    };
+    sm.addEventListener("input", () => { min = Number(sm.value) || 0; pintar(); }); sd.addEventListener("input", () => { dias = Math.max(1, Number(sd.value) || 1); pintar(); });
+    h.querySelectorAll(".sy-chips button").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.sy;
+      if (k === "ritmo") { min = rit.min; dias = Math.min(rit.dias, maxD); }
+      else if (k === "menos") dias = Math.max(1, dias - 1);
+      else { const r = syCalcular(c, min, dias); if (r.necesario > 0) min = Math.min(PA_TOPE, Math.max(5, r.necesario)); }
+      pintar();
+    }));
+    o.appendChild(h); document.body.appendChild(o); pintar(); const t0 = Date.now();
+    o.addEventListener("click", e => { if (e.target === o) { if (Date.now() - t0 > 400) syCerrar(); } else if (e.target.closest(".qr-cancelar")) syCerrar(); });
+    document.addEventListener("keydown", function esc(e) { if (!$("simuladorV27674")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { syCerrar(); document.removeEventListener("keydown", esc); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("qr-entra"))); h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function syPintar() {
+    const cab = document.querySelector("#seccionObjetivoInicioV260 .objetivo-cabecera > div"); if (!cab) return;
+    let b = $("simuladorBtnV27674");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "simuladorBtnV27674"; b.className = "pa-boton-v27668"; b.hidden = true; b.textContent = "¿Y si…? Probar escenarios ›"; b.addEventListener("click", syAbrir); cab.appendChild(b); }
+    const ver = objetivo() > 0; if (b.hidden === ver) b.hidden = !ver;
+  }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

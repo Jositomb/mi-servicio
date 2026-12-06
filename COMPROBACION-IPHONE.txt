@@ -52,3 +52,8 @@ V27672 (probar en iPhone/iPad):
 V27673 (probar en iPhone/iPad):
  1. Estadísticas → Reloj de tus horas: debe salir ya con tus registros pasados (texto «estimada (N)»). Quita y pon «Incluir horas estimadas» y comprueba que el anillo cambia.
  2. Fíjate en si la franja tiene sentido con tu costumbre real. Si sueles anotar horas después de salir, la estimación saldrá más tarde de lo real: en ese caso quita las estimadas.
+
+V27674 (probar en iPhone/iPad):
+ 1. Inicio → «¿Y si…? Probar escenarios»: mueve los deslizadores con el dedo; el texto y la curva deben cambiar al momento. Prueba «Lo justo para llegar».
+ 2. Registrar → icono de la libreta: apunta a alguien con próxima visita (el selector de fecha de iOS), pulsa «✓ Visitado» y cambia la fecha desde la fila. Comprueba que el teclado no tapa la lista y que el punto rojo del icono aparece cuando hay visitas atrasadas.
+ 3. Restaura tu copia JSON de siempre: las personas que ya tenías deben aparecer igual (sin próxima visita).
