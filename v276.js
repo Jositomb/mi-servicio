@@ -4728,7 +4728,22 @@
       return lsSet(RH_K, JSON.stringify(l.slice(-RH_MAX)));
     } catch (e) { return false; }
   }
-  function rhSesiones() {
+  const RH_EST_K = "miServicio.horasEstimadasV27673";
+  function rhEstimadas() { return ls(RH_EST_K) !== "0"; }
+  /* Hora estimada de un registro: si se creó el mismo día de la actividad se supone que terminaste entonces (inicio = creación − duración).
+     Se descartan las marcas en bloque (4 o más registros creados en el mismo minuto: migraciones o importaciones) y los días que ya tienen hora exacta o de agenda. */
+  function rhEstimar(regs, ocupados) {
+    const grupos = {}; regs.forEach(r => { const c = String(r.creadoEn || "").slice(0, 16); if (c) grupos[c] = (grupos[c] || 0) + 1; });
+    const out = [];
+    regs.forEach(r => {
+      const f = String(r.fecha).slice(0, 10), m = Math.round(Number(r.minutos) || 0), c = String(r.creadoEn || "");
+      if (ocupados.has(f) || m <= 0 || m > 720 || !c || grupos[c.slice(0, 16)] >= 4) return;
+      const d = new Date(c); if (isNaN(d) || fechaISO(d) !== f) return;
+      out.push({ f: f, i: (((d.getHours() * 60 + d.getMinutes() - m) % 1440) + 1440) % 1440, m: m, o: "estim" });
+    });
+    return out;
+  }
+  function rhSesiones(opt) {
     const porDia = {}; registros().forEach(r => { const f = String(r.fecha).slice(0, 10); porDia[f] = (porDia[f] || 0) + (Number(r.minutos) || 0); });
     const out = [], conCron = new Set();
     rhLeer().forEach(s => { if (porDia[s.f]) { out.push({ f: s.f, i: s.i, m: s.m, o: "cron" }); conCron.add(s.f); } });
@@ -4738,6 +4753,7 @@
       const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(a.hora || "")); if (!m) return;
       out.push({ f: f, i: Number(m[1]) * 60 + Number(m[2]), m: Math.min(720, Math.round(porDia[f])), o: "agenda" });
     });
+    if (opt && opt.estimadas !== undefined ? opt.estimadas : rhEstimadas()) { const oc = new Set(out.map(x => x.f)); rhEstimar(registros(), oc).forEach(x => out.push(x)); }
     return out;
   }
   function rhCalcular(ses) {
@@ -4747,7 +4763,7 @@
     if (total > 0) { let bh = 0, bs = -1; for (let h = 0; h < 24; h++) { const s = bins[h] + bins[(h + 1) % 24]; if (s > bs) { bs = s; bh = h; } } mejor = { h: bh, fin: (bh + 2) % 24, pct: Math.round(100 * bs / total) }; }
     const suma = (a, b) => { let s = 0; for (let h = a; h <= b; h++) s += bins[h]; return s; };
     const man = suma(5, 11), tar = suma(12, 18), noc = total - man - tar, pc = x => total ? Math.round(100 * x / total) : 0;
-    return { bins: bins, total: total, n: ses.length, dias: new Set(ses.map(s => s.f)).size, cron: ses.filter(s => s.o === "cron").length, agenda: ses.filter(s => s.o === "agenda").length, mejor: mejor, franjas: { man: pc(man), tar: pc(tar), noc: pc(noc) }, max: Math.max.apply(null, bins) };
+    return { bins: bins, total: total, n: ses.length, dias: new Set(ses.map(s => s.f)).size, cron: ses.filter(s => s.o === "cron").length, agenda: ses.filter(s => s.o === "agenda").length, estim: ses.filter(s => s.o === "estim").length, mejor: mejor, franjas: { man: pc(man), tar: pc(tar), noc: pc(noc) }, max: Math.max.apply(null, bins) };
   }
   function rhSector(h, r0, r1) {
     const a0 = ((h - 12) * 15 - 90 + 1.2) * Math.PI / 180, a1 = ((h - 12) * 15 - 90 + 13.8) * Math.PI / 180, p = (r, a) => (160 + r * Math.cos(a)).toFixed(2) + " " + (160 + r * Math.sin(a)).toFixed(2);
@@ -4772,23 +4788,30 @@
     const o = {};
     o.sub = c.n ? c.n + (c.n === 1 ? " salida con hora" : " salidas con hora") + " · " + c.dias + (c.dias === 1 ? " día" : " días") : "Todavía no hay horas guardadas";
     o.mejor = c.mejor ? "Tu franja más fuerte: de " + c.mejor.h + ":00 a " + c.mejor.fin + ":00 (" + c.mejor.pct + " % de tu tiempo)" + (c.n < 3 ? " · orientativo, hay pocos datos" : "") : "Cuando haya horas, aquí verás a qué hora del día sirves más.";
-    o.base = "Los registros solo guardan el día, no la hora. Este reloj usa la hora de la agenda en los días que registraste (" + c.agenda + ") y las sesiones del cronómetro (" + c.cron + "). Para afinarlo: empieza el cronómetro al salir o pon la hora en la agenda.";
+    o.base = "Los registros guardan el día, no la hora de la actividad. De dónde sale cada hora: cronómetro, exacta (" + c.cron + "); agenda, la hora prevista (" + c.agenda + "); registros, estimada (" + c.estim + "), suponiendo que terminaste cuando lo registraste, solo si fue el mismo día. Para afinarlo: usa el cronómetro o pon la hora en la agenda.";
     return o;
   }
   function rhCerrar() { const o = $("relojV27671"); if (!o) return; o.classList.add("rh-sale"); setTimeout(() => { if (o.parentNode) o.remove(); document.body.classList.remove("rh-abierto-v27671"); }, movReducido() ? 0 : 280); document.removeEventListener("keydown", rhTecla); }
   function rhTecla(e) { if (e.key === "Escape") rhCerrar(); }
-  function rhAbrir() {
-    if ($("relojV27671")) return;
-    const c = rhCalcular(rhSesiones()), tx = rhTextos(c), o = document.createElement("div"); o.id = "relojV27671"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Reloj de tus horas");
-    if (movReducido()) o.classList.add("rh-quieto");
-    o.innerHTML = '<div class="rh-cab"><div><h2>Reloj de tus horas</h2><p class="rh-sub"></p></div><button type="button" class="rh-x" aria-label="Cerrar">✕</button></div><div class="rh-reloj" role="img"></div><p class="rh-mejor"></p><div class="rh-tramos"></div><p class="rh-base"></p><details class="rh-lista"><summary>Ver las horas en lista</summary><ul></ul></details>';
+  function rhRellenar(o) {
+    const c = rhCalcular(rhSesiones()), tx = rhTextos(c);
     o.querySelector(".rh-sub").textContent = tx.sub; o.querySelector(".rh-mejor").textContent = tx.mejor; o.querySelector(".rh-base").textContent = tx.base;
     const rel = o.querySelector(".rh-reloj"); rel.innerHTML = rhSvg(c, new Date().getHours()); rel.setAttribute("aria-label", tx.mejor);
-    const T = o.querySelector(".rh-tramos");
+    const T = o.querySelector(".rh-tramos"); T.textContent = "";
     [["☀️", "Mañana", c.franjas.man], ["🌤️", "Tarde", c.franjas.tar], ["🌙", "Noche", c.franjas.noc]].forEach(([i, n, p]) => { const d = document.createElement("div"); d.className = "rh-tramo"; d.innerHTML = '<span aria-hidden="true"></span><b></b><small></small>'; d.children[0].textContent = i; d.children[1].textContent = c.total ? p + " %" : "–"; d.children[2].textContent = n; T.appendChild(d); });
-    const U = o.querySelector(".rh-lista ul"); c.bins.forEach((v, h) => { if (!v) return; const li = document.createElement("li"); li.textContent = h + ":00 – " + (h + 1) + ":00 · " + v8Hm(v); U.appendChild(li); });
-    if (!U.children.length) o.querySelector(".rh-lista").hidden = true;
-    o.querySelector(".rh-x").addEventListener("click", rhCerrar); document.addEventListener("keydown", rhTecla);
+    const U = o.querySelector(".rh-lista ul"); U.textContent = ""; c.bins.forEach((v, h) => { if (!v) return; const li = document.createElement("li"); li.textContent = h + ":00 – " + (h + 1) + ":00 · " + v8Hm(v); U.appendChild(li); });
+    o.querySelector(".rh-lista").hidden = !U.children.length;
+    const ch = o.querySelector(".rh-est"); ch.setAttribute("aria-pressed", rhEstimadas() ? "true" : "false"); ch.textContent = (rhEstimadas() ? "✓ " : "") + "Incluir horas estimadas de los registros";
+  }
+  function rhAbrir() {
+    if ($("relojV27671")) return;
+    const o = document.createElement("div"); o.id = "relojV27671"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Reloj de tus horas");
+    if (movReducido()) o.classList.add("rh-quieto");
+    o.innerHTML = '<div class="rh-cab"><div><h2>Reloj de tus horas</h2><p class="rh-sub"></p></div><button type="button" class="rh-x" aria-label="Cerrar">✕</button></div><div class="rh-reloj" role="img"></div><p class="rh-mejor"></p><div class="rh-tramos"></div><button type="button" class="rh-est" aria-pressed="true"></button><p class="rh-base"></p><details class="rh-lista"><summary>Ver las horas en lista</summary><ul></ul></details>';
+    rhRellenar(o);
+    o.querySelector(".rh-x").addEventListener("click", rhCerrar);
+    o.querySelector(".rh-est").addEventListener("click", () => { lsSet(RH_EST_K, rhEstimadas() ? "0" : "1"); o.classList.add("rh-quieto"); rhRellenar(o); });
+    document.addEventListener("keydown", rhTecla);
     document.body.appendChild(o); document.body.classList.add("rh-abierto-v27671"); try { o.querySelector(".rh-x").focus({ preventScroll: true }); } catch (e) {}
   }
   function rhAcceso() {
@@ -4861,7 +4884,7 @@
       } catch (e) {}
     }
   }
-  window.MiServicioV27671 = { rhAnotar, rhLeer, rhSesiones, rhCalcular, rhAbrir, rhCerrar, skMuestra, skAccion, skActiva, skReiniciar: () => { SK.golpes = []; SK.ultGolpe = 0; SK.ultAccion = 0; } };
+  window.MiServicioV27671 = { rhAnotar, rhLeer, rhSesiones, rhEstimar, rhCalcular, rhAbrir, rhCerrar, skMuestra, skAccion, skActiva, skReiniciar: () => { SK.golpes = []; SK.ultGolpe = 0; SK.ultAccion = 0; } };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

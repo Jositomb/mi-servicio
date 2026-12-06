@@ -4394,6 +4394,7 @@ const AJUSTES_APARIENCIA_V263 = [
     "miServicio.lemaV27665",
     "miServicio.bienvenidaV27665",
     "miServicio.islaV27669",
+    "miServicio.horasEstimadasV27673",
     "miServicio.ahorroV27670"
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */

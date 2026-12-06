@@ -15327,3 +15327,5 @@ html body:not(#bta) .rh-acceso:not(#btc){display:flex;align-items:center;gap:12p
 #relojV27671 .rh-lista{width:100%;max-width:460px;font-size:14px;color:#fff}
 #relojV27671 .rh-lista summary{cursor:pointer;padding:8px 0;color:#fff}
 #relojV27671 .rh-lista ul{margin:0;padding:0 0 8px 18px}
+#relojV27671 .rh-est{border:0;border-radius:999px;padding:9px 16px;min-height:40px;font:600 13.5px -apple-system,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+#relojV27671 .rh-est[aria-pressed="true"]{background:rgba(255,190,90,.34)}

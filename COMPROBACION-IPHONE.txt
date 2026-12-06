@@ -48,3 +48,7 @@ V27671 (probar en iPhone/iPad):
 V27672 (probar en iPhone/iPad):
  1. Con tu copia JSON de siempre: Ajustes → Datos → restaurar; el calendario debe mostrar los mismos días planificados que antes (nada desaparece).
  2. Un día planificado solo con hora y sin compañero (si tienes alguno importado) debe aparecer como «Salida prevista».
+
+V27673 (probar en iPhone/iPad):
+ 1. Estadísticas → Reloj de tus horas: debe salir ya con tus registros pasados (texto «estimada (N)»). Quita y pon «Incluir horas estimadas» y comprueba que el anillo cambia.
+ 2. Fíjate en si la franja tiene sentido con tu costumbre real. Si sueles anotar horas después de salir, la estimación saldrá más tarde de lo real: en ese caso quita las estimadas.
