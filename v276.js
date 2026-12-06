@@ -1583,7 +1583,7 @@
     let s = $("semanaRachaV27631");
     if (!s) {
       s = document.createElement("section"); s.id = "semanaRachaV27631"; s.className = "seccion semana-racha-v27631";
-      s.innerHTML = '<div class="sr-tarjeta"><div class="sr-dias" role="list"></div><div class="sr-llama" role="img"><span class="sr-ico">' + SR_LLAMA + '</span><b></b><small></small></div></div>';
+      s.innerHTML = '<div class="sr-tarjeta"><div class="sr-dias" role="group" aria-label="Esta semana"></div><div class="sr-llama" role="img"><span class="sr-ico">' + SR_LLAMA + '</span><b></b><small></small></div></div>';
       obj.parentNode.insertBefore(s, obj);
     }
     const hoy = new Date(), dow = (hoy.getDay() + 6) % 7, lunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - dow), hoyIso = fechaISO(hoy), racha = srRacha();
@@ -1594,7 +1594,7 @@
     if (s.dataset.firma === firma) return; s.dataset.firma = firma;
     const cont = s.querySelector(".sr-dias"); cont.textContent = "";
     dias.forEach(d => {
-      const e = document.createElement("div"); e.className = "sr-dia"; e.dataset.estado = d.estado; e.setAttribute("role", "listitem");
+      const e = document.createElement("button"); e.type = "button"; e.className = "sr-dia"; e.dataset.estado = d.estado; e.dataset.iso = d.f;
       const col = V8_TIPOS.find(x => x[0] === d.dom) || V8_TIPOS[0]; e.style.setProperty("--c1", col[2]); e.style.setProperty("--c2", col[1]); e.style.setProperty("--i", String(d.i));
       e.setAttribute("aria-label", SR_DIAS[d.i] + (d.hecho ? ": " + v8Hm(d.total) : d.estado === "hoy" ? ": hoy, sin registrar" : d.estado === "futuro" ? ": pendiente" : ": sin actividad"));
       e.innerHTML = '<i class="sr-circ">' + (d.hecho ? SR_CHECK : "") + "</i><small>" + SR_LETRAS[d.i] + "</small>";
@@ -1837,7 +1837,7 @@
     let s = null;
     const bloqueado = el => {
       if (!el || !el.closest) return true;
-      if (el.closest('input,textarea,select,[contenteditable="true"],.registro-card,[role="dialog"],[aria-modal="true"],.qr-fondo,#vista-ajustes,#segmentoStatsV264,.barra-navegacion,details[open] > .ajustes-cuerpo')) return true;
+      if (el.closest('input,textarea,select,[contenteditable="true"],.registro-card,[role="dialog"],[aria-modal="true"],.qr-fondo,#curiosidadV27655,#vista-ajustes,#segmentoStatsV264,.barra-navegacion,details[open] > .ajustes-cuerpo')) return true;
       for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 4) return true; if (cs.position === "fixed") return true; }
       return false;
     };
@@ -1859,7 +1859,7 @@
   /* 28 · V27636 · Personalizar Inicio: mostrar u ocultar tarjetas (solo apariencia, no entra en las copias) */
   function iniLeer() {
     let o = {}; try { o = JSON.parse(localStorage.getItem(INI_K) || "{}") || {}; } catch (e) { o = {}; }
-    return { semana: o.semana !== false, tiempo: o.tiempo !== false, frase: o.frase !== false };
+    return { semana: o.semana !== false, tiempo: o.tiempo !== false, frase: o.frase !== false, rapido: o.rapido !== false };
   }
   function iniAplicar() {
     const c = iniLeer(), r = document.documentElement;
@@ -1867,6 +1867,7 @@
     r.toggleAttribute("data-ini-sin-tiempo-v27636", !c.tiempo);
     r.toggleAttribute("data-ini-sin-frase-v27636", !c.frase);
     r.toggleAttribute("data-ini-sin-pie-v27636", !c.tiempo && !c.frase);
+    r.toggleAttribute("data-ini-sin-rapido-v27675", !c.rapido);
     if (typeof programarEncajeV260 === "function") programarEncajeV260(true);
   }
   function iniInstalar() {
@@ -1958,7 +1959,7 @@
   function rpPintar() {
     try {
       const R = document.documentElement; let cambio = false;
-      const ea = $("estadoAnimal"), fc = document.querySelector(".inicio-pie-v260 .frase-animo-card");
+      const ea = $("estadoAnimal"), fc = document.querySelector(".frase-animo-card");
       if (ea) {
         const generico = /^(¡Meta conseguida|¡Vas lanzado|Paso a paso|¡Buen ritmo)/.test((ea.textContent || "").trim());
         const frase = !!fc && !R.hasAttribute("data-ini-sin-frase-v27636") && !R.hasAttribute("data-ini-sin-pie-v27636");
@@ -1987,7 +1988,7 @@
   function rpProgramar() { if (rpTm) return; rpTm = setTimeout(() => { rpTm = null; rpPintar(); }, 120); }
   function rpInstalar() {
     rpPintar();
-    new MutationObserver(rpProgramar).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(m => { if (m.every(x => { const n = x.target.nodeType === 3 ? x.target.parentNode : x.target; return n && n.closest && n.closest("#rapidoV27675"); })) return; rpProgramar(); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
     ["input", "change", "click"].forEach(n => document.addEventListener(n, rpProgramar, true));
   }
 
@@ -3443,9 +3444,9 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); };
-    let pend = false; new MutationObserver(() => { if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); };
+    let pend = false; new MutationObserver(l => { if (l.every(m => { const n = m.target.nodeType === 3 ? m.target.parentNode : m.target; return n && n.closest && n.closest("#rapidoV27675"); })) return; if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
 
@@ -5020,6 +5021,180 @@
     const ver = objetivo() > 0; if (b.hidden === ver) b.hidden = !ver;
   }
 
+  /* 59 · V27675 · Inicio más vivo: tiempo y frase dentro del desplegable de la fecha, barra de acciones rápidas, celebración al registrar,
+     semana tocable, periodos en el globo central, personaje con consejos y curiosidad deslizable. Solo interfaz; no cambia datos. */
+  const VV_K = "miServicio.rapidoTipoV27675", VV_IC = { ministerio: "📖", ldc: "🛠️", asambleas: "🎤", otras: "✨" };
+  const VV = { per: "mes", pend: null, hab: -1, habT: 0 }, VV_PER = ["mes", "hoy", "semana", "anio"];
+  const vvSet = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
+  const vvAttr = (el, k, v) => { if (el && el.getAttribute(k) !== v) el.setAttribute(k, v); };
+  const vvInicio = () => { const v = $("vista-inicio"); return !!(v && v.classList.contains("activa")); };
+  function vvTipo() {
+    const t = ls(VV_K); if (V8_NOMBRE[t]) return t;
+    try { const u = v8Regs().slice().sort((a, b) => String(b.creadoEn || "") < String(a.creadoEn || "") ? -1 : 1)[0]; if (u && V8_NOMBRE[v9Tipo(u)]) return v9Tipo(u); } catch (e) {}
+    return "ministerio";
+  }
+  /* --- tiempo y frase → desplegable de la fecha --- */
+  function vvResumen() {
+    const cab = document.querySelector("#botonCalendarioInicio .inicio-mini-cabecera"); if (!cab) return;
+    let r = $("vidaResumenV27675");
+    if (!r) { r = document.createElement("span"); r.id = "vidaResumenV27675"; r.className = "vida-resumen-v27675"; r.setAttribute("aria-hidden", "true"); cab.insertBefore(r, $("iconoCalendarioInicio")); }
+    const ic = $("tiempoIcono"), t = $("tiempoTemperatura"), tx = t && /\d/.test(t.textContent) && !/--/.test(t.textContent) ? (ic ? ic.textContent.trim() + " " : "") + t.textContent.trim() : "";
+    vvSet(r, tx);
+  }
+  function vvMover() {
+    const panel = $("panelCalendarioInicio"); if (!panel) return;
+    let host = $("vidaDiaV27675");
+    if (!host) { host = document.createElement("div"); host.id = "vidaDiaV27675"; host.className = "vida-dia-v27675"; panel.insertBefore(host, panel.firstChild); }
+    const clima = $("climaDetalleV260"), frase = document.querySelector(".seccion-frase-animo");
+    if (clima && clima.parentNode !== host) host.appendChild(clima);
+    if (frase && frase.parentNode !== host) host.appendChild(frase);
+    vvResumen();
+  }
+  /* --- barra de acciones rápidas (ocupa el sitio del pie) --- */
+  function vvTiempoCron(e) { const s = Math.floor(Math.max(0, (e.pausado || Date.now()) - e.inicio - (Number(e.pausas) || 0)) / 1000), p = n => String(n).padStart(2, "0"); return Math.floor(s / 3600) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); }
+  function vvPintarBarra() {
+    const b = $("rapidoV27675"); if (!b) return; const t = vvTipo(), e = ciEstado();
+    vvSet(b.querySelector(".rp-tipo .rp-ic"), VV_IC[t]); vvSet(b.querySelector(".rp-tipo b"), V8_NOMBRE[t]);
+    vvAttr(b.querySelector(".rp-tipo"), "aria-label", "Actividad: " + V8_NOMBRE[t] + ". Toca para cambiarla");
+    b.style.setProperty("--rp-c1", (V8_TIPOS.find(x => x[0] === t) || V8_TIPOS[0])[2]); b.style.setProperty("--rp-c2", (V8_TIPOS.find(x => x[0] === t) || V8_TIPOS[0])[1]);
+    const c = b.querySelector(".rp-cron"); vvSet(c.querySelector(".rp-cron-ic"), e ? (e.pausado ? "⏸" : "⏱") : "▶"); vvSet(c.querySelector("b"), e ? vvTiempoCron(e) : "Cronómetro");
+    vvAttr(c, "aria-label", e ? "Cronómetro en marcha. Toca para abrirlo" : "Iniciar cronómetro de " + V8_NOMBRE[t]);
+    c.classList.toggle("rp-marcha", !!e);
+  }
+  function vvCron() {
+    if (ciEstado()) { ciAbrir(); return; }
+    const t = vvTipo(), bt = document.querySelector('.actividad-boton[data-tipo="' + t + '"]'); if (bt) bt.click();
+    const b = $("cronIniciarV264"); if (b) b.click();
+    setTimeout(() => { vvPintarBarra(); if (ciEstado()) ciAbrir(); }, 250);
+  }
+  function vvBarra() {
+    const pie = document.querySelector(".inicio-pie-v260"); if (!pie) return;
+    let b = $("rapidoV27675");
+    if (!b) {
+      b = document.createElement("div"); b.id = "rapidoV27675"; b.className = "rapido-v27675"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Acciones rápidas");
+      b.innerHTML = '<button type="button" class="rp-tipo"><span class="rp-ic" aria-hidden="true"></span><b></b></button><button type="button" class="rp-min" data-min="30" aria-label="Registrar 30 minutos">+30 min</button><button type="button" class="rp-min" data-min="60" aria-label="Registrar 1 hora">+1 h</button><button type="button" class="rp-cron"><span class="rp-cron-ic" aria-hidden="true">▶</span><b>Cronómetro</b></button>';
+      b.addEventListener("click", ev => {
+        const x = ev.target.closest("button"); if (!x) return;
+        if (x.classList.contains("rp-tipo")) { const ks = V8_TIPOS.map(q => q[0]), n = ks[(ks.indexOf(vvTipo()) + 1) % ks.length]; lsSet(VV_K, n); vvPintarBarra(); }
+        else if (x.classList.contains("rp-min")) { const t = vvTipo(), m = Number(x.dataset.min); if (qrGuardar(t, m, "")) vvPintarBarra(); }
+        else if (x.classList.contains("rp-cron")) vvCron();
+      });
+      pie.appendChild(b);
+    }
+    vvPintarBarra();
+  }
+  /* --- celebración al registrar (se reproduce al ver Inicio, una vez) --- */
+  function vvAnimar(el, kf, ms) { try { if (el && el.animate) el.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.9,.3,1.2)" }); } catch (e) {} }
+  function vvCelebrar(p) {
+    if (!vvInicio()) return; const quieto = movReducido(), c = document.querySelector(".orbita-centro");
+    if (c) {
+      const r = c.getBoundingClientRect(), s = document.createElement("div"); s.className = "vv-sube-v27675" + (quieto ? " vv-quieto" : ""); s.setAttribute("aria-hidden", "true");
+      s.textContent = "+" + v8Hm(p.min) + (V8_NOMBRE[p.tipo] ? " · " + V8_NOMBRE[p.tipo] : ""); s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
+      document.body.appendChild(s); setTimeout(() => { if (s.parentNode) s.remove(); }, 2000);
+      if (!quieto) vvAnimar(c, [{ scale: "1" }, { scale: "1.12" }, { scale: "1" }], 900);
+    }
+    if (!quieto) {
+      vvAnimar($("animalProgreso"), [{ translate: "0 0" }, { translate: "0 -18px" }, { translate: "0 0" }], 750);
+      const ll = document.querySelector(".sr-llama .sr-ico"); vvAnimar(ll, [{ scale: "1" }, { scale: "1.35" }, { scale: "1" }], 800);
+    }
+  }
+  function vvSiInicio() {
+    const p = VV.pend; if (!p || document.hidden || !vvInicio()) return; VV.pend = null;
+    if (Date.now() - p.t < 180000) setTimeout(() => vvCelebrar(p), 450);
+  }
+  /* --- semana tocable: hoja del día --- */
+  function vvCerrarDia() { const o = $("diaV27675"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
+  function vvDia(iso) {
+    if ($("diaV27675") || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return;
+    const d = deISO(iso), hoy = fechaISO(new Date()), regs = v8Regs().filter(r => String(r.fecha).slice(0, 10) === iso), total = regs.reduce((a, r) => a + (v9Min(r) || 0), 0);
+    const o = document.createElement("div"); o.id = "diaV27675"; o.className = "qr-fondo";
+    const h = document.createElement("div"); h.className = "qr-hoja vv-dia-hoja"; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true");
+    const t = document.createElement("h3"); t.textContent = DIAS_L[d.getDay()] + " " + d.getDate() + " de " + MESES_L[d.getMonth()]; h.setAttribute("aria-label", t.textContent);
+    const ag = document.createElement("span"); ag.className = "qr-agarre"; ag.setAttribute("aria-hidden", "true");
+    const sub = document.createElement("p"); sub.className = "pa-intro"; sub.textContent = regs.length ? v8Hm(total) + " en total" : (iso > hoy ? "Día pendiente." : "Sin actividad registrada este día.");
+    const L = document.createElement("div"); L.className = "vv-dia-lista";
+    regs.forEach(r => {
+      const k = v9Tipo(r), col = V8_TIPOS.find(x => x[0] === k) || V8_TIPOS[0], f = document.createElement("div"); f.className = "vv-dia-fila"; f.style.setProperty("--c1", col[2]); f.style.setProperty("--c2", col[1]);
+      const i = document.createElement("i"); i.setAttribute("aria-hidden", "true"); const n = document.createElement("span"); n.textContent = V8_NOMBRE[k] || nombreTipo(k); const m = document.createElement("b"); m.textContent = v8Hm(v9Min(r) || 0); f.append(i, n, m);
+      if (r.notas) { const q = document.createElement("small"); q.textContent = String(r.notas).slice(0, 90); f.appendChild(q); } L.appendChild(f);
+    });
+    h.append(ag, t, sub, L);
+    if (iso <= hoy) { const a = document.createElement("button"); a.type = "button"; a.className = "pa-boton-v27668 vv-dia-add"; a.textContent = "+ Añadir a este día"; a.addEventListener("click", () => { vvCerrarDia(); atIr("registrar"); setTimeout(() => { const fr = $("fechaRegistro"); if (fr) { fr.value = iso; fr.dispatchEvent(new Event("input", { bubbles: true })); fr.dispatchEvent(new Event("change", { bubbles: true })); } }, 350); }); h.appendChild(a); }
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "qr-cancelar"; cb.textContent = "Cerrar"; h.appendChild(cb);
+    o.appendChild(h); document.body.appendChild(o); const t0 = Date.now();
+    o.addEventListener("click", e => { if (e.target === o) { if (Date.now() - t0 > 400) vvCerrarDia(); } else if (e.target.closest(".qr-cancelar")) vvCerrarDia(); });
+    document.addEventListener("keydown", function esc(e) { if (!$("diaV27675")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { vvCerrarDia(); document.removeEventListener("keydown", esc); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("qr-entra"))); h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* --- globo central con periodos --- */
+  function vvSuma(a, b) { let t = 0; v8Regs().forEach(r => { const f = String(r.fecha).slice(0, 10); if (f >= a && f <= b) t += v9Min(r) || 0; }); return t; }
+  function vvPeriodo(per, hoy) {
+    const y = hoy.getFullYear(), m = hoy.getMonth(), d = hoy.getDate(), h = fechaISO(hoy);
+    if (per === "hoy") { const ay = fechaISO(new Date(y, m, d - 1)); return { total: vvSuma(h, h), et: "hoy", prev: vvSuma(ay, ay), vs: "ayer" }; }
+    if (per === "semana") { const dow = (hoy.getDay() + 6) % 7, l = fechaISO(new Date(y, m, d - dow)), l2 = fechaISO(new Date(y, m, d - dow - 7)), h2 = fechaISO(new Date(y, m, d - 7)); return { total: vvSuma(l, h), et: "semana", prev: vvSuma(l2, h2), vs: "sem. ant." }; }
+    if (per === "anio") { const ys = m >= 8 ? y : y - 1; return { total: vvSuma(ys + "-09-01", h), et: "año servicio", prev: vvSuma((ys - 1) + "-09-01", fechaISO(new Date(y - 1, m, d))), vs: "año ant." }; }
+    return null;
+  }
+  function vvDelta(x, corto) { const d = x.total - x.prev; if (!x.prev && !x.total) return ""; const t = !d ? "= que " + x.vs : (d > 0 ? "▲ " : "▼ ") + v8Hm(Math.abs(d)) + " vs " + x.vs; return corto && t.length > 17 ? t.split(" vs ")[0] : t; }
+  function vvAplicarPeriodo() {
+    const c = document.querySelector(".orbita-centro"); if (!c) return;
+    let w = c.querySelector(".vv-per-v27675");
+    if (VV.per === "mes") { if (w) { w.remove(); c.removeAttribute("data-vv-per"); if (c.dataset.vvEt) { c.setAttribute("aria-label", c.dataset.vvEt); delete c.dataset.vvEt; } } return; }
+    const x = vvPeriodo(VV.per, new Date()); if (!x) return;
+    if (!c.dataset.vvEt) c.dataset.vvEt = c.getAttribute("aria-label") || "";
+    if (!w) { w = document.createElement("div"); w.className = "vv-per-v27675"; w.innerHTML = "<strong></strong><span></span><em></em>"; c.appendChild(w); }
+    c.setAttribute("data-vv-per", VV.per); vvSet(w.querySelector("strong"), v8Hm(x.total)); vvSet(w.querySelector("span"), x.et); vvSet(w.querySelector("em"), vvDelta(x, true));
+    vvAttr(c, "aria-label", "Total " + x.et + ": " + v8Hm(x.total) + (vvDelta(x) ? ", " + vvDelta(x) : ""));
+  }
+  function vvCiclo() { VV.per = VV_PER[(VV_PER.indexOf(VV.per) + 1) % VV_PER.length]; vvAplicarPeriodo(); }
+  /* --- personaje con consejos --- */
+  function vvHabla() {
+    const pj = $("progresoPersonaje"); if (!pj) return;
+    const L = ["estadoAnimal", "desgloseObjetivo", "mensajeObjetivo"].map(i => { const e = $(i); return e ? e.textContent.trim() : ""; }).filter((x, i, a) => x && a.indexOf(x) === i); if (!L.length) return;
+    VV.hab = (VV.hab + 1) % L.length; let g = pj.querySelector(".vv-habla-v27675");
+    if (!g) { g = document.createElement("div"); g.className = "vv-habla-v27675"; g.setAttribute("role", "status"); pj.appendChild(g); }
+    g.textContent = L[VV.hab]; const a = $("animalProgreso"), pr = pj.getBoundingClientRect(), ar = a ? a.getBoundingClientRect() : pr; g.style.left = "0px";
+    const w = g.offsetWidth, x = Math.min(Math.max(4, ar.left - pr.left + ar.width / 2 - w / 2), Math.max(4, pr.width - w - 4)); g.style.left = x + "px";
+    vvAnimar(a, [{ translate: "0 0" }, { translate: "0 -14px" }, { translate: "0 0" }], 600);
+    clearTimeout(VV.habT); VV.habT = setTimeout(() => { const q = pj.querySelector(".vv-habla-v27675"); if (q) q.remove(); }, 4200);
+  }
+  /* --- curiosidad: deslizar a los lados --- */
+  function vvCuriosidad() {
+    const cu = $("curiosidadV27655"); if (!cu || cu.dataset.vv) return; cu.dataset.vv = "1"; let s = null;
+    cu.addEventListener("touchstart", e => { const t = e.touches[0]; s = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+    cu.addEventListener("touchend", e => {
+      if (!s) return; const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y; s = null;
+      if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+      if (CU.lista.length > 1) { CU.i = (CU.i + (dx < 0 ? 1 : CU.lista.length - 1)) % CU.lista.length; cuPintar(0); clearInterval(CU.t); CU.t = setInterval(() => { if (!document.hidden) cuPintar(true); }, 9000); }
+      e.preventDefault();
+    });
+  }
+  function v73Instalar() {
+    try {
+      vvMover(); vvBarra();
+      const pj = $("progresoPersonaje"); if (pj) { vvAttr(pj, "role", "button"); vvAttr(pj, "tabindex", "0"); vvAttr(pj, "aria-label", "Personaje del objetivo: toca para ver un consejo"); }
+      vvCuriosidad(); vvAplicarPeriodo();
+    } catch (e) { console.warn("[V27675]", e); }
+    if (window.__v73) return; window.__v73 = 1;
+    document.addEventListener("click", e => {
+      const c = e.target.closest && e.target.closest(".orbita-centro"); if (c && c.closest("#graficoInicio")) { vvCiclo(); return; }
+      const d = e.target.closest && e.target.closest(".sr-dia[data-iso]"); if (d) { vvDia(d.dataset.iso); return; }
+      const p = e.target.closest && e.target.closest("#progresoPersonaje"); if (p) vvHabla();
+    });
+    document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "progresoPersonaje") { e.preventDefault(); vvHabla(); } });
+    const cl = $("climaDetalleV260"); if (cl) new MutationObserver(vvResumen).observe(cl, { childList: true, characterData: true, subtree: true });
+    const g = $("graficoInicio"); if (g) new MutationObserver(() => { if (VV.per !== "mes") vvAplicarPeriodo(); }).observe(g, { childList: true });
+    const vi = $("vista-inicio"); if (vi) new MutationObserver(() => { if (!vvInicio() && VV.per !== "mes") { VV.per = "mes"; vvAplicarPeriodo(); } vvSiInicio(); }).observe(vi, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { vvSiInicio(); vvPintarBarra(); } });
+    window.addEventListener("miServicio:registroGuardadoV188", ev => {
+      const reg = ev && ev.detail && ev.detail.registro; if (!reg || !reg.id) return;
+      if (reg.creadoEn !== reg.modificadoEn || Date.now() - (Date.parse(reg.creadoEn) || 0) > 8000) return;
+      VV.pend = { min: Number(reg.minutos) || 0, tipo: v9Tipo(reg), t: Date.now() }; vvSiInicio(); setTimeout(vvPintarBarra, 100);
+    });
+    setInterval(() => { if (!document.hidden && vvInicio()) vvPintarBarra(); }, 1000);
+    window.MiServicioV27675 = { vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
+  }
+
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
   function omClave(d) { return fechaISO(d || new Date()).slice(0, 7); }
@@ -5110,7 +5285,7 @@
 
   function instalarAzulejos() {
     btPasar();
-    new MutationObserver(m => { for (let i = 0; i < m.length; i++) { const t = m[i].target; if (t && t.closest && t.closest(".orbita-grafico,#btDefsV276,.bt-confeti-v276")) continue; btProgramar(); break; } }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(m => { for (let i = 0; i < m.length; i++) { const t = m[i].target; if (t && t.closest && t.closest(".orbita-grafico,#btDefsV276,.bt-confeti-v276,#rapidoV27675")) continue; btProgramar(); break; } }).observe(document.body, { childList: true, subtree: true });
     document.addEventListener("click", btPulsar, true);
     document.addEventListener("click", btGuardar, true);
     document.addEventListener("touchstart", e => { const b = e.target.closest && e.target.closest(".bt-host-v276"); if (b) b.classList.add("bt-toque-v276"); }, { passive: true });

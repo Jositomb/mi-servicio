@@ -9297,7 +9297,7 @@ function programarEncajeV260(reintentar=false){
 }
 function instalarEncajeInicioV260(){
     const inicio=document.getElementById("vista-inicio");if(!inicio)return;
-    new MutationObserver(()=>programarEncajeV260(true)).observe(inicio,{attributes:true,attributeFilter:["class","hidden","open"],childList:true,subtree:true});
+    new MutationObserver(m=>{if(m.every(x=>{const n=x.target.nodeType===3?x.target.parentNode:x.target;return n&&n.closest&&n.closest("#rapidoV27675")}))return;programarEncajeV260(true)}).observe(inicio,{attributes:true,attributeFilter:["class","hidden","open"],childList:true,subtree:true});
     document.getElementById("climaDetalleV260")?.addEventListener("toggle",()=>programarEncajeV260(true));
     if(typeof ResizeObserver!=="undefined"){
         const ro=new ResizeObserver(()=>programarEncajeV260());

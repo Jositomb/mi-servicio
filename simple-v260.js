@@ -16,7 +16,7 @@ function instalarSimpleV260(){
         if(e.target.open){actualizarMeta();sincronizarMetaVisualV152();}
     });
     const inicio=document.getElementById("vista-inicio");
-    if(inicio)new MutationObserver(actualizarInicioSimpleV260).observe(inicio,{childList:true,subtree:true});
+    if(inicio)new MutationObserver(m=>{if(m.every(x=>{const n=x.target.nodeType===3?x.target.parentNode:x.target;return n&&n.closest&&n.closest("#rapidoV27675")}))return;actualizarInicioSimpleV260()}).observe(inicio,{childList:true,subtree:true});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)actualizarInicioSimpleV260();});
     actualizarInicioSimpleV260();
 }

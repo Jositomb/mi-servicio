@@ -384,3 +384,28 @@ V27673 · Reloj de tus horas: ahora también usa tus registros ya hechos.
 V27674 · Dos novedades:
  1. Simulador «¿Y si…?» (Inicio, bajo el objetivo, y dentro de «Ver plan para llegar»): dos deslizadores (minutos por salida y días a la semana) y tres atajos (Mi ritmo, Lo justo para llegar, Un día menos). Muestra al instante el día en que llegarías al objetivo o con cuánto cerrarías el mes, con una curva frente a la línea del objetivo. Parte de tu ritmo de las últimas 8 semanas, respeta tus días de descanso, elige los días en que sueles salir y descuenta lo ya hecho esta semana. Es solo lectura: no guarda nada.
  2. Libreta de interesados mejorada (Registrar → icono de la libreta): cada persona puede tener una «próxima visita» (fecha opcional) y un botón «✓ Visitado» que anota la visita de hoy. La lista se ordena sola: primero las que tocan hoy o están atrasadas (en rojo), luego las próximas y al final las que llevan más tiempo sin visita. Un punto rojo en el icono avisa de las pendientes y los recordatorios suaves de Inicio dicen «Tienes N visitas pendientes» SIN nombres. Misma clave (miServicio.interesadosV276) y mismos campos; se añaden dos opcionales por persona: prox y vis (máx. 30 fechas). Los datos antiguos y las copias anteriores siguen valiendo; las versiones anteriores de la app conservan esos campos nuevos sin tocarlos. Siguen yendo en la copia JSON de ajustes. Recuerda que son datos de personas: no los compartas con el archivo de copia.
+
+==================================================
+V276-27675 · Inicio más vivo e interactivo
+==================================================
+- La frase del día y «El tiempo para salir» ya no ocupan el pie de Inicio: están dentro del
+  desplegable del calendario, junto a la fecha. En la cabecera de la fecha se ve un resumen
+  corto del tiempo (icono y temperatura). Si desactivas «tiempo» o «frase» en Personalizar
+  Inicio, siguen ocultos también ahí.
+- Nueva barra de ACCIONES RÁPIDAS en el pie de Inicio: toca la actividad para cambiarla
+  (se recuerda), «+30 min» y «+1 h» guardan al instante en hoy (con «Deshacer»), y el botón
+  del cronómetro lo inicia o abre el que está en marcha, mostrando el tiempo. Se puede
+  desactivar en Personalizar Inicio → «Acciones rápidas».
+- Al guardar un registro nuevo, al volver a Inicio sube un «+1 h 15 min · LDC» sobre el globo
+  (solo registros nuevos, no ediciones, y solo una vez).
+- Semana tocable: tocar un día abre su hoja con los registros y el total; «Añadir a este día»
+  abre Registrar con esa fecha. Los días futuros dicen «Día pendiente».
+- Globo central tocable: mes → hoy → semana → año de servicio → mes, comparando con el periodo
+  anterior. Al salir de Inicio vuelve al mes.
+- Personaje tocable: cuenta un dato o consejo distinto cada vez (también con teclado).
+- Curiosidad: se desliza a izquierda/derecha para cambiar de dato.
+- Arreglado: los enlaces «Ver plan para llegar ›» y «¿Y si…? Probar escenarios ›» aparecían pegados.
+- Rendimiento: el reloj de la barra se repinta cada segundo, pero los observadores generales
+  (encaje de Inicio, hitos, etc.) lo ignoran, así que no provoca recálculos en cadena.
+- No se tocan datos, claves ni copias de seguridad. Nueva clave local:
+  miServicio.rapidoTipoV27675 (actividad elegida en la barra; no se guarda en la copia).

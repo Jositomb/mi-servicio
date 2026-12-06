@@ -61,7 +61,8 @@ function iniciarVisualV201(){
  }
  refrescar();
  let pendiente=false;
- const observer=new MutationObserver(()=>{
+ const observer=new MutationObserver(m=>{
+  if(m.every(x=>{const n=x.target.nodeType===3?x.target.parentNode:x.target;return n&&n.closest&&n.closest("#rapidoV27675")}))return;
   if(pendiente)return;pendiente=true;
   requestAnimationFrame(()=>{pendiente=false;refrescar()});
  });

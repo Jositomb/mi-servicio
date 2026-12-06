@@ -1,8 +1,8 @@
-const BUILD = "V276-27674";
-const CACHE = "mi-servicio-v27674";
+const BUILD = "V276-27675";
+const CACHE = "mi-servicio-v27675";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
-  "./app-v276.js": "627c6b22f55353ff4d6fc73ffa6b9bd8b4be327149fb2d3e3d46ee684900ecdb",
+  "./app-v276.js": "9dbf0bd365ec9401d56290edd8c44f316734e49bd48f4cd2ed15a77e81322b93",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -16,17 +16,17 @@ const CODIGO = {
   "./registrar-ui-v260.js": "c4b2ee8a2196d8ae063e4a5984a27cefb2c6e58fd77c617422fd2a61e4aa7205",
   "./registrar-v260.js": "d3b7fcc9c7fb5b62681ef154302ac084a8088ed7ccfe144f5eb78ab8d52aa667",
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
-  "./simple-v260.js": "d4de97a738d75a20f26487f59f0011fcb51ed63980b00b53618be4a6629e6820",
+  "./simple-v260.js": "84802105aac0a94f9d3636d20c41de8110bb25517e0e8e2e65ebd6519dbe0c7a",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "8bcc1f2eee5662387576579ed37d357be14e50b6c47a4c7c2e38d6f9def1ac1f",
+  "./styles-v276.css": "1b7d4608b6a9b81c06a2cd67d8f93cf0c4550ddc2e990b06419718d5419e52da",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v276.js": "6e02a38190d53b6bf14dec980afde63ee709fbc41e4f0c028e13d7ca21fe3e20",
+  "./v276.js": "c6b08226b6a9517a17fb0a2099aadf19ad676e587a30ef8756aa33bbfa715b70",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "e18ce297803cdab21585eb721c15ba131da9fe745430b4d11cd5617149af31c3",
   "./v267.js": "7dee0c9d6ff6410d64cbd7d30d6b02ca32e91883f5b312439f0bc19c9490ef19",
   "./v264.js": "89781af29ccf573d6fb50c093a6d070a755d2c009d90014b4ba0c641f173ed47",
-  "./visual-v260.js": "1cd7e298b1f11523d440b19ab6e90264ef956a5d59e3aac1acd427f79fe26801"
+  "./visual-v260.js": "4dd89556d4d1def3de934290ccc6b8e486f77ae65f43b1c3bdfc9cc0ca1f0241"
 };
 const APP_SHELL = [
   "./escena-corazon-v260.png",

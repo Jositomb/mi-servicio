@@ -57,3 +57,13 @@ V27674 (probar en iPhone/iPad):
  1. Inicio → «¿Y si…? Probar escenarios»: mueve los deslizadores con el dedo; el texto y la curva deben cambiar al momento. Prueba «Lo justo para llegar».
  2. Registrar → icono de la libreta: apunta a alguien con próxima visita (el selector de fecha de iOS), pulsa «✓ Visitado» y cambia la fecha desde la fila. Comprueba que el teclado no tapa la lista y que el punto rojo del icono aparece cuando hay visitas atrasadas.
  3. Restaura tu copia JSON de siempre: las personas que ya tenías deben aparecer igual (sin próxima visita).
+
+V276-27675 · Inicio más vivo (probado solo en Chromium; NO probado en iPhone/iPad reales)
+ 1. Abre Inicio: ¿cabe todo sin scroll? ¿se ve la barra de acciones rápidas en el pie?
+ 2. Toca la fecha: dentro del desplegable deben verse «El tiempo para salir» y la frase.
+ 3. Toca la actividad de la barra (cambia), «+30 min» (guarda y sale «Deshacer»), «+1 h».
+ 4. Toca ▶ Cronómetro: abre pantalla completa; ciérrala y mira que la barra muestre el tiempo.
+ 5. Toca un día de la semana: hoja con sus registros; «Añadir a este día».
+ 6. Toca el globo central varias veces (hoy/semana/año/mes) y al personaje.
+ 7. Desliza la curiosidad con el dedo (izquierda/derecha) y comprueba que no cambia de pestaña.
+ 8. Modo oscuro y iPad en horizontal: revisa que la barra no se corta.
