@@ -91,3 +91,5 @@ muestra Etiquetas, Pasar datos, Atajos ni Modo visita. Comprueba que tus registr
 
 V276-27683: en Inicio mira que la fecha lleva debajo tu lema entero, que el 20 % tiene el tamaño de «Progreso mensual»,
 que «Ver plan» y «Probar escenarios» caben en una línea y que el personaje se ve grande. En Plan, la frase arriba de todo.
+
+V276-27684: reescribe tu lema entero en Ajustes y comprueba que sale completo bajo la fecha, y que tocar la fecha no hace nada.

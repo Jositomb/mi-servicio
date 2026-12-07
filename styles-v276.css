@@ -15912,3 +15912,7 @@ html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .objetivo
 html body.inicio-encajado-v260:has(#vista-inicio.activa) #proyeccionV27633:not(#btc){flex:0 0 100%}
 html body.inicio-encajado-v260:has(#vista-inicio.activa) #proyeccionV27633:empty:not(#btc){display:none!important}
 html body.inicio-encajado-v260:has(#vista-inicio.activa) #planObjetivoV27668:not(#btc),html body.inicio-encajado-v260:has(#vista-inicio.activa) #simuladorBtnV27674:not(#btc){font-size:13.5px!important;margin:0!important;white-space:nowrap!important;padding:3px 0!important}
+
+/* V27684 · la tarjeta de la fecha es solo informativa: no hace nada al tocarla */
+html body:not(#bta):not(#btb) #botonCalendarioInicio:not(#btc){pointer-events:none!important;cursor:default!important}
+html body:not(#bta):not(#btb) #iconoCalendarioInicio:not(#btc){display:none!important}

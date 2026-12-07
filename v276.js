@@ -4137,7 +4137,7 @@
 
   /* --- Nombre y lema --- */
   function nlAplicar() {
-    const n = limpiarTxt(ls(NA_K), 20), l = limpiarTxt(ls(LE_K), 50);
+    const n = limpiarTxt(ls(NA_K), 20), l = limpiarTxt(ls(LE_K), 120);
     const nom = n || "Mi Servicio";
     if (document.title !== nom) document.title = nom;
     const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && m.getAttribute("content") !== nom) m.setAttribute("content", nom);
@@ -4168,7 +4168,7 @@
       if (!bvActiva() || /[?&]accion=/.test(location.search)) return;
       try { if (sessionStorage.getItem("miServicio.bvVistaV27665")) return; sessionStorage.setItem("miServicio.bvVistaV27665", "1"); } catch (e) {}
     }
-    const h = new Date().getHours(), n = nombreSaludoV260(), app = limpiarTxt(ls(NA_K), 20) || "Mi Servicio", lema = limpiarTxt(ls(LE_K), 50), av = fotoLeer(AV_K);
+    const h = new Date().getHours(), n = nombreSaludoV260(), app = limpiarTxt(ls(NA_K), 20) || "Mi Servicio", lema = limpiarTxt(ls(LE_K), 120), av = fotoLeer(AV_K);
     const pj = estado.preferencias && estado.preferencias.personajeProgreso, src = !av && ESG[pj] ? esgSrc(pj) : "";
     const o = document.createElement("div"); o.id = "bienvenidaV27665"; o.dataset.franja = vsFranja(h); o.setAttribute("role", "status"); o.setAttribute("aria-label", "Bienvenida");
     o.innerHTML = '<div class="bv-aro"><i class="bv-luz"></i><div class="bv-foto"></div></div><p class="bv-saludo"></p><h2 class="bv-app"></h2><p class="bv-lema"></p>';
@@ -4192,7 +4192,7 @@
         '<span class="titulo-campo">Tu foto</span><div class="av-fila-v27665"><i id="previaAvatarV27665" class="av-previa-v27665" aria-hidden="true">MS</i><div class="av-botones-v27665"><button type="button" id="elegirAvatarV27665" class="boton-secundario">Elegir foto…</button><button type="button" id="quitarAvatarV27665" class="boton-secundario" hidden>Quitar</button></div></div>' +
         '<input id="archivoAvatarV27665" type="file" accept="image/*" hidden><p id="estadoAvatarV27665" class="ayuda-fondo-clima-v260" role="status">Sustituye las iniciales «MS» de la cabecera. Se guarda solo en este dispositivo.</p>' +
         '<label class="titulo-campo" for="nombreAppV27665">Nombre de tu app (opcional)</label><input id="nombreAppV27665" type="text" class="campo" maxlength="20" autocomplete="off" placeholder="Mi Servicio">' +
-        '<label class="titulo-campo" for="lemaV27665">Tu lema (opcional)</label><input id="lemaV27665" type="text" class="campo" maxlength="50" autocomplete="off" placeholder="Una frase tuya">' +
+        '<label class="titulo-campo" for="lemaV27665">Tu lema (opcional)</label><input id="lemaV27665" type="text" class="campo" maxlength="120" autocomplete="off" placeholder="Una frase tuya">' +
         '<p class="ayuda-fondo-clima-v260">El nombre sale en la pestaña, en la bienvenida y al cargar; el lema, junto al saludo de Inicio. El nombre del icono en la pantalla de inicio solo cambia si vuelves a añadir la app.</p>' +
         '<label class="fondo-clima-opcion-v260"><input id="bienvenidaCheckV27665" type="checkbox"><span>Pantalla de bienvenida al abrir la app</span></label>' +
         '<button type="button" id="verBienvenidaV27665" class="boton-secundario">Ver la bienvenida ahora</button>';
@@ -4205,9 +4205,9 @@
         catch (er) { msg((er && er.message) || "No se pudo usar esa imagen."); }
       });
       $("quitarAvatarV27665").addEventListener("click", () => { lsDel(AV_K); avAplicar(); msg("Foto quitada."); });
-      const na = $("nombreAppV27665"), le = $("lemaV27665"); na.value = limpiarTxt(ls(NA_K), 20); le.value = limpiarTxt(ls(LE_K), 50);
+      const na = $("nombreAppV27665"), le = $("lemaV27665"); na.value = limpiarTxt(ls(NA_K), 20); le.value = limpiarTxt(ls(LE_K), 120);
       na.addEventListener("input", () => { const v = limpiarTxt(na.value, 20); if (v) lsSet(NA_K, v); else lsDel(NA_K); nlAplicar(); });
-      le.addEventListener("input", () => { const v = limpiarTxt(le.value, 50); if (v) lsSet(LE_K, v); else lsDel(LE_K); nlAplicar(); });
+      le.addEventListener("input", () => { const v = limpiarTxt(le.value, 120); if (v) lsSet(LE_K, v); else lsDel(LE_K); nlAplicar(); });
       const bc = $("bienvenidaCheckV27665"); bc.checked = bvActiva(); bc.addEventListener("change", () => lsSet(BV_K, bc.checked ? "si" : "no"));
       $("verBienvenidaV27665").addEventListener("click", () => bvMostrar(true));
       avAplicar();
@@ -5071,6 +5071,7 @@
     const pl = $("vista-plan");
     if (frase && pl && pl.firstElementChild !== frase) pl.insertBefore(frase, pl.firstChild);
     const btn = $("botonCalendarioInicio"), sal = $("saludoDinamicoV195"), lema = (sal && sal.getAttribute("data-lema")) || "";
+    if (btn) { if (btn.getAttribute("tabindex") !== "-1") btn.setAttribute("tabindex", "-1"); if (btn.getAttribute("aria-disabled") !== "true") btn.setAttribute("aria-disabled", "true"); }
     const dv = btn && btn.querySelector(".inicio-mini-cabecera > div");
     if (dv) {
       let lp = $("lemaFechaV27683");
