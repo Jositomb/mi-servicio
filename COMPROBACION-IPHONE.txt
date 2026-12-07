@@ -74,3 +74,7 @@ no cambia de pestaña y que cada botón guarda lo que dice (con «Deshacer»).
 V276-27677: en Inicio pulsa «+30 min»: debe salir la hoja de confirmación y NO guardarse nada hasta
 «Registrar». Prueba «Ayer». Toca el globo central (hoy → semana → año → mes) y deja pasar 10 s:
 la cifra debe mantenerse hasta el siguiente toque. Si vuelve sola al total, dímelo y cuándo ocurre.
+
+V276-27678: comprueba que se ven las 6 pestañas en iPhone (vertical y horizontal) y en iPad; que
+«Plan» muestra el calendario completo (mes/agenda, tocar un día, planificar); que «Meta» muestra la
+meta anual; y que deslizar entre pestañas sigue el orden Inicio, Registrar, Plan, Meta, Historial, Datos.

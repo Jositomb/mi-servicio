@@ -301,7 +301,7 @@
   }
   function instalarCalor() {
     if ($("calorAnualV267")) { pintarCalor(); return; }
-    const ancla = $("metaDetalleV260"); if (!ancla) return;
+    const ancla = $("statsPeriodoV183"); if (!ancla) return;
     const s = document.createElement("section"); s.id = "calorAnualV267"; s.className = "tarjeta calor-v267";
     s.innerHTML = '<div class="calor-cab-v267"><button type="button" class="boton-periodo" data-a="-1" aria-label="Año de servicio anterior">‹</button><div><h2 class="calor-titulo-v267"></h2><p class="calor-sub-v267"></p></div><button type="button" class="boton-periodo" data-a="1" aria-label="Año de servicio siguiente">›</button></div>' +
       '<p class="calor-resumen-v267"></p><div class="calor-mini-v270" aria-hidden="true"></div><button type="button" class="calor-toggle-v270" aria-expanded="false"><span>Ver calendario</span><b aria-hidden="true">▾</b></button><div class="calor-cuerpo-v270" hidden><div class="calor-meses-v267"></div>' +

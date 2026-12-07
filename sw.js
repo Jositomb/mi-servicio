@@ -1,8 +1,8 @@
-const BUILD = "V276-27677";
-const CACHE = "mi-servicio-v27677";
+const BUILD = "V276-27678";
+const CACHE = "mi-servicio-v27678";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
-  "./app-v276.js": "9dbf0bd365ec9401d56290edd8c44f316734e49bd48f4cd2ed15a77e81322b93",
+  "./app-v276.js": "4931cc042beed682a75675027840385afb03f8c7ea46954811e625d2642d47cb",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -18,13 +18,13 @@ const CODIGO = {
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v260.js": "84802105aac0a94f9d3636d20c41de8110bb25517e0e8e2e65ebd6519dbe0c7a",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "deec1c8b39e3b88231bddfddf4009817284d2c40b6e5b13f9311477c476726ab",
+  "./styles-v276.css": "68796c33540b0be6b0416c1aaa65242c520036bd4363ec91659ad51e075db4d9",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v276.js": "5250427df400eec9cdf6500d4780d3a9580c38545d62d5dbc382b6305bd85c8d",
+  "./v276.js": "cb842fe554d48e233168db2fd6b47ca273c677483f6f01f6e97a5528affdf2d2",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
-  "./v268.js": "e18ce297803cdab21585eb721c15ba131da9fe745430b4d11cd5617149af31c3",
-  "./v267.js": "7dee0c9d6ff6410d64cbd7d30d6b02ca32e91883f5b312439f0bc19c9490ef19",
+  "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
+  "./v267.js": "57c9f2155c5a01be46b485a5ddb2ec845a3a7c6fb131e7085763356b36d44cb9",
   "./v264.js": "89781af29ccf573d6fb50c093a6d070a755d2c009d90014b4ba0c641f173ed47",
   "./visual-v260.js": "4dd89556d4d1def3de934290ccc6b8e486f77ae65f43b1c3bdfc9cc0ca1f0241"
 };

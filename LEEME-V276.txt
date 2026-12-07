@@ -430,3 +430,16 @@ V276-27677 · Confirmar antes de registrar + globo que mantiene la cifra
   reescribe el texto del globo (redibujados de la pantalla), se vuelve a poner la cifra elegida
   (vigilancia del globo + comprobación cada 0,8 s mientras se ve Inicio).
 - Interno: qrGuardar acepta una fecha opcional como 4.º parámetro (los demás usos no cambian).
+
+V276-27678 · Pestañas Plan y Meta; la barra pasa a 6 pestañas
+- Nueva barra: Inicio · Registrar · Plan · Meta · Historial · Datos. Las seis caben siempre
+  (probado a 320, 402 y 820 px de ancho).
+- «Plan»: el calendario que estaba en el desplegable de la fecha de Inicio (mes, agenda, buscador,
+  planificar ministerio, además del tiempo y la frase) ahora es una pestaña. En Inicio, la fecha
+  sigue arriba como botón y al tocarla abre Plan; así Inicio queda más despejado y encaja mejor.
+- «Meta»: la meta anual que estaba en un desplegable de Estadísticas es ahora una pestaña, abierta.
+- «Datos» es la pestaña antes llamada «Estadísticas» (mismo contenido, sin la meta anual). El calor
+  del año se queda en Datos.
+- Deslizar entre pestañas con el dedo sigue el nuevo orden.
+- Interno: ids y datos sin cambios (data-vista «plan», «metaanual», «estadisticas»); sin cambios en
+  copias de seguridad ni claves. Estilos del calendario duplicados para #vista-plan.

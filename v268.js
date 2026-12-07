@@ -126,7 +126,7 @@
   }
 
   /* ================= 2. TRANSICIONES ================= */
-  const ORDEN = ["inicio", "registrar", "historial", "estadisticas", "ajustes"];
+  const ORDEN = ["inicio", "registrar", "plan", "metaanual", "historial", "estadisticas", "ajustes"];
   function movReducido() { try { return window.matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } }
   function instalarTransiciones() {
     const vistas = Array.from(document.querySelectorAll(".vista")); if (!vistas.length) return;

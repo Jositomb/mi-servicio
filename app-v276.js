@@ -614,11 +614,7 @@ function configurarNavegacion() {
 function seleccionarVista(
     vista
 ) {
-    if(vista === "meta"){
-        vista="estadisticas";
-        const detalle=document.getElementById("metaDetalleV260");
-        if(detalle)detalle.open=true;
-    }
+    if(vista === "meta")vista="metaanual";
     if(vista !== "ajustes")estado.ultimaVistaPrincipalV260=vista;
     const avatar=document.getElementById("abrirAjustesV260");
     if(avatar)avatar.setAttribute("aria-pressed",String(vista === "ajustes"));
@@ -728,7 +724,13 @@ function seleccionarVista(
             "Historial",
 
         estadisticas:
-            "Estadísticas",
+            "Datos",
+
+        plan:
+            "Plan",
+
+        metaanual:
+            "Meta",
 
         meta:
             "Meta",
@@ -783,8 +785,17 @@ function seleccionarVista(
 
 
         case "meta":
+        case "metaanual":
 
             actualizarMeta();
+            sincronizarMetaVisualV152();
+
+            break;
+
+
+        case "plan":
+
+            if(typeof actualizarCalendarioInicio==="function")actualizarCalendarioInicio();
 
             break;
 
@@ -7749,7 +7760,7 @@ function sincronizarMetaVisualV152(){
   }catch(e){console.warn("V152 visual",e)}
 }
 document.addEventListener("DOMContentLoaded",()=>{setTimeout(sincronizarMetaVisualV152,900);setTimeout(sincronizarMetaVisualV152,1800)});
-document.addEventListener("click",e=>{if(e.target.closest?.('[data-vista="meta"],[data-tab="meta"],[href="#meta"]')) setTimeout(sincronizarMetaVisualV152,250)});
+document.addEventListener("click",e=>{if(e.target.closest?.('[data-vista="meta"],[data-vista="metaanual"],[data-tab="meta"],[href="#meta"]')) setTimeout(sincronizarMetaVisualV152,250)});
 
 // V157 corregida · fecha local del día en la cabecera del calendario
 function actualizarFechaCalendarioInicioV157(){

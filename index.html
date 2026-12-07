@@ -105,7 +105,7 @@
 </style>
 
     <meta name="mi-servicio-version" content="V276">
-<meta name="mi-servicio-build" content="V276-27677">
+<meta name="mi-servicio-build" content="V276-27678">
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V276" data-ambiente="cristal" data-firma="oceano">
 <script>/* V27627: apariencia clara/oscura/automática. Fuerza o libera las reglas prefers-color-scheme por CSSOM. */
@@ -206,25 +206,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
             </section>
 
             <section class="seccion seccion-calendario-inicio inicio-calendario-panel-wrap">
-                <div id="panelCalendarioInicio" class="panel-calendario-inicio oculto">
-                    <article class="tarjeta tarjeta-calendario-inicio">
-                        <div class="calendario-cabecera">
-                            <div><p class="etiqueta">Actividad del mes</p><div class="calendario-mes-selector-v260"><h3 id="tituloCalendarioInicio" aria-live="polite">Mes actual</h3><input id="elegirMesCalendarioV260" type="month" aria-label="Elegir mes y año del calendario"></div></div>
-                            <span id="resumenCalendarioInicio" class="calendario-resumen"></span>
-                        </div>
-                        <div class="calendario-nav-v260" role="group" aria-label="Navegar entre meses"><button id="mesAnteriorCalendarioV260" type="button" aria-label="Mes anterior">‹</button><button id="mesActualCalendarioV260" type="button">Mes actual</button><button id="mesSiguienteCalendarioV260" type="button" aria-label="Mes siguiente">›</button></div><div class="calendario-vistas-v260" role="group" aria-label="Vista del calendario"><button id="vistaMesCalendarioV260" type="button" aria-pressed="true">Mes</button><button id="vistaAgendaCalendarioV260" type="button" aria-pressed="false">Agenda</button></div><div class="calendario-semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-                        <div class="buscar-calendario-v260"><label for="buscarCalendarioV260" class="titulo-campo">Buscar en el calendario</label><input id="buscarCalendarioV260" class="campo" type="search" placeholder="Persona, actividad o evento" autocomplete="off"><div id="resultadosCalendarioV260" hidden></div></div>
-                        <div id="calendarioInicio" class="calendario-mes" aria-label="Calendario de actividad del mes"></div>
-                        <div id="agendaMesCalendarioV260" hidden></div><div id="detalleDiaCalendario" class="detalle-dia-calendario oculto" aria-live="polite"></div>
-                        <div class="leyenda-calendario-v195" aria-label="Leyenda del calendario">
-                            <span><i class="marca-cal-v260 marca-ministerio"></i> Ministerio</span>
-                            <span><i class="marca-cal-v260 marca-ldc"></i> LDC</span>
-                            <span><i class="marca-cal-v260 marca-asambleas"></i> Asamblea</span>
-                            <span><i class="marca-cal-v260 marca-otras"></i> <span data-nombre-otras-v260>Otras</span></span>
-                            <span><i class="marca-cal-v260 marca-evento"></i> Evento</span>
-                        </div>
-                    <p class="leyenda-estados-v260">○ Prevista · Tiempo registrado por actividad</p></article>
-                </div>
+                
             </section>
             <!-- RECORDATORIO DE COPIA DE SEGURIDAD -->
             <section id="recordatorioCopiaInicio" class="seccion seccion-recordatorio-copia oculto" aria-live="polite">
@@ -469,7 +451,112 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
         <!-- =================================================
              HISTORIAL
         ================================================== -->
-        <section id="vista-historial" class="vista">
+        <section id="vista-plan" class="vista">
+<div id="panelCalendarioInicio" class="panel-calendario-inicio oculto">
+                    <article class="tarjeta tarjeta-calendario-inicio">
+                        <div class="calendario-cabecera">
+                            <div><p class="etiqueta">Actividad del mes</p><div class="calendario-mes-selector-v260"><h3 id="tituloCalendarioInicio" aria-live="polite">Mes actual</h3><input id="elegirMesCalendarioV260" type="month" aria-label="Elegir mes y año del calendario"></div></div>
+                            <span id="resumenCalendarioInicio" class="calendario-resumen"></span>
+                        </div>
+                        <div class="calendario-nav-v260" role="group" aria-label="Navegar entre meses"><button id="mesAnteriorCalendarioV260" type="button" aria-label="Mes anterior">‹</button><button id="mesActualCalendarioV260" type="button">Mes actual</button><button id="mesSiguienteCalendarioV260" type="button" aria-label="Mes siguiente">›</button></div><div class="calendario-vistas-v260" role="group" aria-label="Vista del calendario"><button id="vistaMesCalendarioV260" type="button" aria-pressed="true">Mes</button><button id="vistaAgendaCalendarioV260" type="button" aria-pressed="false">Agenda</button></div><div class="calendario-semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                        <div class="buscar-calendario-v260"><label for="buscarCalendarioV260" class="titulo-campo">Buscar en el calendario</label><input id="buscarCalendarioV260" class="campo" type="search" placeholder="Persona, actividad o evento" autocomplete="off"><div id="resultadosCalendarioV260" hidden></div></div>
+                        <div id="calendarioInicio" class="calendario-mes" aria-label="Calendario de actividad del mes"></div>
+                        <div id="agendaMesCalendarioV260" hidden></div><div id="detalleDiaCalendario" class="detalle-dia-calendario oculto" aria-live="polite"></div>
+                        <div class="leyenda-calendario-v195" aria-label="Leyenda del calendario">
+                            <span><i class="marca-cal-v260 marca-ministerio"></i> Ministerio</span>
+                            <span><i class="marca-cal-v260 marca-ldc"></i> LDC</span>
+                            <span><i class="marca-cal-v260 marca-asambleas"></i> Asamblea</span>
+                            <span><i class="marca-cal-v260 marca-otras"></i> <span data-nombre-otras-v260>Otras</span></span>
+                            <span><i class="marca-cal-v260 marca-evento"></i> Evento</span>
+                        </div>
+                    <p class="leyenda-estados-v260">○ Prevista · Tiempo registrado por actividad</p></article>
+                </div>
+</section>
+<section id="vista-metaanual" class="vista">
+<details id="metaDetalleV260" class="stats-accordion-v183" open><summary><span class="stats-accordion-icono-v183">◎</span><span>Meta anual</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><div id="vista-meta" class="meta-integrada-v260">
+            <section class="seccion meta-web meta-v152">
+  <article class="tarjeta meta-principal meta-v152-anio">
+    <div class="meta-v152-top">
+      <div><h2 id="metaAnioServicio" class="meta-titulo">Año de servicio</h2><p id="metaPeriodo" class="meta-subtitulo">septiembre – agosto</p></div>
+      <div class="meta-v152-porcentaje"><strong id="metaPorcentaje">0%</strong><span> completado</span></div>
+    </div>
+    <div class="meta-v152-anio-cuerpo">
+      <div id="metaAnillo" class="meta-anillo"><div class="meta-anillo-centro"><strong data-v152-ringpct>0%</strong><small>600 h</small></div></div>
+      <div class="meta-progreso-datos">
+        <strong id="metaTotal" class="meta-total">0 h</strong><span id="metaObjetivoTexto">de 600 h</span>
+        <div class="meta-barra"><span id="metaBarraRelleno"></span></div>
+        <div id="hitosMetaV201" class="meta-hitos-v201" role="group" aria-label="Hitos de la meta anual">
+          <span data-meta-hito="25" title="25%" aria-label="25% pendiente"></span>
+          <span data-meta-hito="50" title="50%" aria-label="50% pendiente"></span>
+          <span data-meta-hito="75" title="75%" aria-label="75% pendiente"></span>
+          <span data-meta-hito="100" title="100%" aria-label="100% pendiente"></span>
+        </div>
+        <div class="meta-v152-computos">
+          <div class="meta-computo-fila meta-computable"><span>✓ Computa</span><strong id="metaComputableClaro">0 h</strong></div>
+          <div class="meta-computo-fila meta-excedente"><span>◷ Excedente</span><strong id="metaExcedente">0 min</strong></div>
+        </div>
+        <div class="meta-actividad-total"><span>Actividad total registrada</span><strong id="metaActividadTotal">0 h</strong></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="tarjeta meta-v152-mes">
+    <div class="meta-mes-computo-cabecera">
+      <div><small>Este mes</small><strong id="metaMesActividad">0 h de actividad</strong></div>
+      <span id="metaMesEstado" class="meta-mes-badge">Computa todo</span>
+    </div>
+    <div class="meta-v152-mes-principal">
+      <div class="meta-v152-mini-ring"><strong id="metaMesComputable">0 h</strong><small>computan</small></div>
+      <div class="meta-v152-mes-barra"><strong data-v152-mes-total>0 h</strong><span>de 55 h</span><div class="meta-barra"><span data-v152-mes-fill></span></div></div>
+    </div>
+    <div class="meta-v152-cuatro">
+      <div><small>✓ Llevas</small><strong id="metaLlevas">0 h</strong></div>
+      <div><small>🎯 Te queda</small><strong id="metaQueda">0 h</strong></div>
+      <div><small>▥ Previsión</small><strong id="metaPrevisionFecha">—</strong></div>
+      <div><small>🗓 De aquí a agosto</small><strong id="metaTiempoRestante">—</strong></div>
+    </div>
+    <div class="meta-v152-ocultos">
+      <strong id="metaMesExcedente">0 h</strong><p id="metaMesExplicacion"></p>
+      <p id="metaPrevisionDetalle"></p><strong id="metaRitmoNecesario">—</strong>
+    </div>
+  </article>
+
+  <section id="resumenAgendaV141" class="v141-agenda-resumen meta-v152-agenda">
+    <div class="v141-agenda-head"><strong>Agenda del mes</strong><small data-v141-planes>0 planes</small></div>
+    <div class="v141-agenda-grid">
+      <div><small>🗓 Previstas</small><b data-v141-previstas>0 h</b></div>
+      <div><small>✓ Realizadas</small><b data-v141-realizadas>0 h</b></div>
+      <div><small>◷ Pendientes</small><b data-v141-pendientes>0 h</b></div>
+    </div>
+  </section>
+
+  <article class="tarjeta meta-ritmo meta-v152-ritmo">
+    <h2>Cómo vas ahora</h2>
+    <div class="meta-v152-personaje" aria-hidden="true"></div>
+    <div class="meta-v152-bocadillo">
+      <strong id="metaDiferenciaTitulo">¡Buen ritmo!</strong>
+      <p id="metaMensaje" class="meta-mensaje">Constancia, calma y a seguir. 🌿</p>
+    </div>
+    <div class="meta-v152-ocultos">
+      <strong id="metaEsperado">0 h</strong><strong id="metaDiferencia">0 h</strong>
+      <article id="metaPlanificadoV141"><strong data-v141-proyectado>—</strong><p data-v141-detalle>Calculando planificación…</p></article>
+    </div>
+  </article>
+
+  <article id="metaSinObjetivo" class="tarjeta meta-sin-objetivo oculto">
+    <span aria-hidden="true">◎</span><h2>No hay una meta anual activa</h2>
+    <p>La meta anual se muestra para precursores regulares.</p>
+  </article>
+</section>
+        <article id="planInteligenteMes" class="tarjeta plan-inteligente-mes">
+<div class="plan-inteligente-cabecera"><div><span>PLAN INTELIGENTE</span><h3>Organiza lo que queda de mes</h3></div><b>🎯</b></div>
+<div class="plan-inteligente-grid"><div><small>Te faltan</small><strong id="planHorasRestantes">—</strong></div><div><small>Ritmo sugerido</small><strong id="planRitmoSugerido">—</strong></div></div>
+<p id="planMensajeMes">Calculando tu ritmo…</p>
+</article>
+        </div>
+        </div></details>
+</section>
+<section id="vista-historial" class="vista">
             <section class="seccion">
                 
             
@@ -564,88 +651,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
             <div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div></article>
             </section>
 
-            <details id="metaDetalleV260" class="stats-accordion-v183"><summary><span class="stats-accordion-icono-v183">◎</span><span>Meta anual</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><div id="vista-meta" class="meta-integrada-v260">
-            <section class="seccion meta-web meta-v152">
-  <article class="tarjeta meta-principal meta-v152-anio">
-    <div class="meta-v152-top">
-      <div><h2 id="metaAnioServicio" class="meta-titulo">Año de servicio</h2><p id="metaPeriodo" class="meta-subtitulo">septiembre – agosto</p></div>
-      <div class="meta-v152-porcentaje"><strong id="metaPorcentaje">0%</strong><span> completado</span></div>
-    </div>
-    <div class="meta-v152-anio-cuerpo">
-      <div id="metaAnillo" class="meta-anillo"><div class="meta-anillo-centro"><strong data-v152-ringpct>0%</strong><small>600 h</small></div></div>
-      <div class="meta-progreso-datos">
-        <strong id="metaTotal" class="meta-total">0 h</strong><span id="metaObjetivoTexto">de 600 h</span>
-        <div class="meta-barra"><span id="metaBarraRelleno"></span></div>
-        <div id="hitosMetaV201" class="meta-hitos-v201" role="group" aria-label="Hitos de la meta anual">
-          <span data-meta-hito="25" title="25%" aria-label="25% pendiente"></span>
-          <span data-meta-hito="50" title="50%" aria-label="50% pendiente"></span>
-          <span data-meta-hito="75" title="75%" aria-label="75% pendiente"></span>
-          <span data-meta-hito="100" title="100%" aria-label="100% pendiente"></span>
-        </div>
-        <div class="meta-v152-computos">
-          <div class="meta-computo-fila meta-computable"><span>✓ Computa</span><strong id="metaComputableClaro">0 h</strong></div>
-          <div class="meta-computo-fila meta-excedente"><span>◷ Excedente</span><strong id="metaExcedente">0 min</strong></div>
-        </div>
-        <div class="meta-actividad-total"><span>Actividad total registrada</span><strong id="metaActividadTotal">0 h</strong></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="tarjeta meta-v152-mes">
-    <div class="meta-mes-computo-cabecera">
-      <div><small>Este mes</small><strong id="metaMesActividad">0 h de actividad</strong></div>
-      <span id="metaMesEstado" class="meta-mes-badge">Computa todo</span>
-    </div>
-    <div class="meta-v152-mes-principal">
-      <div class="meta-v152-mini-ring"><strong id="metaMesComputable">0 h</strong><small>computan</small></div>
-      <div class="meta-v152-mes-barra"><strong data-v152-mes-total>0 h</strong><span>de 55 h</span><div class="meta-barra"><span data-v152-mes-fill></span></div></div>
-    </div>
-    <div class="meta-v152-cuatro">
-      <div><small>✓ Llevas</small><strong id="metaLlevas">0 h</strong></div>
-      <div><small>🎯 Te queda</small><strong id="metaQueda">0 h</strong></div>
-      <div><small>▥ Previsión</small><strong id="metaPrevisionFecha">—</strong></div>
-      <div><small>🗓 De aquí a agosto</small><strong id="metaTiempoRestante">—</strong></div>
-    </div>
-    <div class="meta-v152-ocultos">
-      <strong id="metaMesExcedente">0 h</strong><p id="metaMesExplicacion"></p>
-      <p id="metaPrevisionDetalle"></p><strong id="metaRitmoNecesario">—</strong>
-    </div>
-  </article>
-
-  <section id="resumenAgendaV141" class="v141-agenda-resumen meta-v152-agenda">
-    <div class="v141-agenda-head"><strong>Agenda del mes</strong><small data-v141-planes>0 planes</small></div>
-    <div class="v141-agenda-grid">
-      <div><small>🗓 Previstas</small><b data-v141-previstas>0 h</b></div>
-      <div><small>✓ Realizadas</small><b data-v141-realizadas>0 h</b></div>
-      <div><small>◷ Pendientes</small><b data-v141-pendientes>0 h</b></div>
-    </div>
-  </section>
-
-  <article class="tarjeta meta-ritmo meta-v152-ritmo">
-    <h2>Cómo vas ahora</h2>
-    <div class="meta-v152-personaje" aria-hidden="true"></div>
-    <div class="meta-v152-bocadillo">
-      <strong id="metaDiferenciaTitulo">¡Buen ritmo!</strong>
-      <p id="metaMensaje" class="meta-mensaje">Constancia, calma y a seguir. 🌿</p>
-    </div>
-    <div class="meta-v152-ocultos">
-      <strong id="metaEsperado">0 h</strong><strong id="metaDiferencia">0 h</strong>
-      <article id="metaPlanificadoV141"><strong data-v141-proyectado>—</strong><p data-v141-detalle>Calculando planificación…</p></article>
-    </div>
-  </article>
-
-  <article id="metaSinObjetivo" class="tarjeta meta-sin-objetivo oculto">
-    <span aria-hidden="true">◎</span><h2>No hay una meta anual activa</h2>
-    <p>La meta anual se muestra para precursores regulares.</p>
-  </article>
-</section>
-        <article id="planInteligenteMes" class="tarjeta plan-inteligente-mes">
-<div class="plan-inteligente-cabecera"><div><span>PLAN INTELIGENTE</span><h3>Organiza lo que queda de mes</h3></div><b>🎯</b></div>
-<div class="plan-inteligente-grid"><div><small>Te faltan</small><strong id="planHorasRestantes">—</strong></div><div><small>Ritmo sugerido</small><strong id="planRitmoSugerido">—</strong></div></div>
-<p id="planMensajeMes">Calculando tu ritmo…</p>
-</article>
-        </div>
-        </div></details><details class="stats-accordion-v183" id="statsPeriodoV183">
+            <details class="stats-accordion-v183" id="statsPeriodoV183">
                 <summary>
                     <span class="stats-accordion-icono-v183">📊</span>
                     <span>Más detalle</span>
@@ -1276,6 +1282,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 Registrar
             </span>
         </button>
+        <button class="nav-item" data-vista="plan" type="button">
+            <span class="nav-icono"><svg class="ico3d-v276" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="n3dplan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#e8590c"/></linearGradient><linearGradient id="n3gplan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1.6" width="22" height="22" rx="6.6" fill="#000" opacity=".16"/><rect x="1" y="1" width="22" height="22" rx="6.6" fill="url(#n3dplan)"/><rect x="1" y="1" width="22" height="11.5" rx="6.6" fill="url(#n3gplan)"/><rect x=".5" y=".5" width="23" height="23" rx="7" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/><g transform="translate(0 .7)" fill="#000" stroke="#000" opacity=".22"><rect x="5.5" y="7" width="13" height="11.5" rx="2.2" fill="none" stroke-width="1.6"/><rect x="5.5" y="7" width="13" height="3.4" stroke="none"/><rect x="8.3" y="4.8" width="1.8" height="3.6" rx=".9" stroke="none"/><rect x="13.9" y="4.8" width="1.8" height="3.6" rx=".9" stroke="none"/><circle cx="9.4" cy="14" r="1.1" stroke="none"/><circle cx="14.6" cy="14" r="1.1" stroke="none"/></g><g fill="#fff" stroke="#fff"><rect x="5.5" y="7" width="13" height="11.5" rx="2.2" fill="none" stroke-width="1.6"/><rect x="5.5" y="7" width="13" height="3.4" stroke="none"/><rect x="8.3" y="4.8" width="1.8" height="3.6" rx=".9" stroke="none"/><rect x="13.9" y="4.8" width="1.8" height="3.6" rx=".9" stroke="none"/><circle cx="9.4" cy="14" r="1.1" stroke="none"/><circle cx="14.6" cy="14" r="1.1" stroke="none"/></g></svg></span>
+            <span>
+                Plan
+            </span>
+        </button>
+        <button class="nav-item" data-vista="metaanual" type="button">
+            <span class="nav-icono"><svg class="ico3d-v276" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="n3dmetaanual" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c77dff"/><stop offset="1" stop-color="#7b2cbf"/></linearGradient><linearGradient id="n3gmetaanual" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1.6" width="22" height="22" rx="6.6" fill="#000" opacity=".16"/><rect x="1" y="1" width="22" height="22" rx="6.6" fill="url(#n3dmetaanual)"/><rect x="1" y="1" width="22" height="11.5" rx="6.6" fill="url(#n3gmetaanual)"/><rect x=".5" y=".5" width="23" height="23" rx="7" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/><g transform="translate(0 .7)" fill="#000" stroke="#000" opacity=".22"><circle cx="12" cy="12" r="6.6" fill="none" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.6"/><circle cx="12" cy="12" r="1.1" stroke="none"/></g><g fill="#fff" stroke="#fff"><circle cx="12" cy="12" r="6.6" fill="none" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.6"/><circle cx="12" cy="12" r="1.1" stroke="none"/></g></svg></span>
+            <span>
+                Meta
+            </span>
+        </button>
         <button class="nav-item" data-vista="historial" type="button">
             <span class="nav-icono"><svg class="ico3d-v276" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="n3dhistorial" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc15a"/><stop offset="1" stop-color="#ee7508"/></linearGradient><linearGradient id="n3ghistorial" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1.6" width="22" height="22" rx="6.6" fill="#000" opacity=".16"/><rect x="1" y="1" width="22" height="22" rx="6.6" fill="url(#n3dhistorial)"/><rect x="1" y="1" width="22" height="11.5" rx="6.6" fill="url(#n3ghistorial)"/><rect x=".5" y=".5" width="23" height="23" rx="7" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/><g transform="translate(0 .7)" fill="#000" stroke="#000" opacity=".22"><circle cx="12" cy="12" r="6.3" fill="none" stroke-width="2"/><path d="M12 8.7V12l2.4 1.6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#fff" stroke="#fff"><circle cx="12" cy="12" r="6.3" fill="none" stroke-width="2"/><path d="M12 8.7V12l2.4 1.6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
             <span>
@@ -1285,10 +1303,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <button class="nav-item" data-vista="estadisticas" type="button">
             <span class="nav-icono"><svg class="ico3d-v276" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="n3destadisticas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c692ff"/><stop offset="1" stop-color="#7a38de"/></linearGradient><linearGradient id="n3gestadisticas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1.6" width="22" height="22" rx="6.6" fill="#000" opacity=".16"/><rect x="1" y="1" width="22" height="22" rx="6.6" fill="url(#n3destadisticas)"/><rect x="1" y="1" width="22" height="11.5" rx="6.6" fill="url(#n3gestadisticas)"/><rect x=".5" y=".5" width="23" height="23" rx="7" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".8"/><g transform="translate(0 .7)" fill="#000" stroke="#000" opacity=".22"><rect x="6.1" y="12" width="3" height="6.2" rx="1" stroke="none"/><rect x="10.5" y="6.6" width="3" height="11.6" rx="1" stroke="none"/><rect x="14.9" y="9.6" width="3" height="8.6" rx="1" stroke="none"/></g><g fill="#fff" stroke="#fff"><rect x="6.1" y="12" width="3" height="6.2" rx="1" stroke="none"/><rect x="10.5" y="6.6" width="3" height="11.6" rx="1" stroke="none"/><rect x="14.9" y="9.6" width="3" height="8.6" rx="1" stroke="none"/></g></svg></span>
             <span>
-                Estadísticas
+                Datos
             </span>
         </button>
-        </nav>
+</nav>
 <div id="modalAgendaSalida" class="modal oculto" aria-hidden="true">
         <div class="modal-fondo" id="fondoModalAgendaSalida"></div>
         <div class="modal-contenido modal-agenda-contenido" role="dialog" aria-modal="true" aria-labelledby="tituloModalAgendaSalida">

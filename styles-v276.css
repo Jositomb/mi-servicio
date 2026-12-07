@@ -15432,3 +15432,422 @@ html body:not(#bta):not(#btb) .orbita-centro[data-vv-per]>strong:not(#btc){font-
 @media (prefers-color-scheme:dark){.vv-conf-dias button[aria-pressed="true"]{background:#636366;color:#fff}}
 html body:not(#bta):not(#btb) .vv-conf-hoja .vv-conf-ok:not(#btc){display:block;width:100%;box-sizing:border-box;padding:14px 0;border:0;border-radius:14px;background:#0a84ff!important;color:#fff!important;font:700 17px system-ui,-apple-system,sans-serif!important;text-align:center!important;border:0!important;outline-offset:3px;box-shadow:0 4px 14px rgba(10,132,255,.35)!important}
 html body:not(#bta):not(#btb) .vv-conf-hoja .qr-cancelar:not(#btc){display:block;width:100%;text-align:center;padding:10px 0}
+
+/* V27678 · pestañas Plan y Meta; barra de 6 pestañas siempre visible */
+html body:not(#bta):not(#btb) nav.barra-navegacion,html body:not(#bta):not(#btb)>nav.barra-navegacion{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;padding-left:2px!important;padding-right:2px!important;overflow:visible!important}
+html body:not(#bta):not(#btb)>nav.barra-navegacion .nav-item{min-width:0!important;padding-left:0!important;padding-right:0!important;font-size:10px!important;letter-spacing:-.1px}
+html body:not(#bta):not(#btb)>nav.barra-navegacion .nav-item>span:not(.nav-icono){max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+#vista-plan #panelCalendarioInicio.oculto{display:block!important}
+#vista-plan #panelCalendarioInicio{margin-top:4px}
+#vista-metaanual #metaDetalleV260>summary{display:none!important}
+#vista-metaanual #metaDetalleV260{border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important}
+#vista-metaanual #metaDetalleV260 .stats-accordion-cuerpo-v183{padding:12px!important}
+#iconoCalendarioInicio{font-size:0!important}
+#iconoCalendarioInicio::after{content:"›";font-size:22px;line-height:1}
+@media (max-width:360px){html body:not(#bta):not(#btb)>nav.barra-navegacion .nav-item{font-size:9px!important}html body .barra-navegacion .nav-item .nav-icono svg.ico3d-v276{width:22px!important;height:22px!important}}
+/* V27678-DUP-INICIO */
+#vista-plan .seccion-frase-animo + *{ margin-top: 0; }
+#vista-plan .seccion-frase-animo{ margin-top: -2px; margin-bottom: 10px; }
+#vista-plan .frase-animo-card{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 13px;
+    background: linear-gradient(135deg, rgba(52,120,246,.10), rgba(243,154,193,.10));
+}
+#vista-plan .frase-animo-icono{ font-size: 20px; }
+#vista-plan .frase-animo-card p{
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 650;
+}
+#vista-plan .seccion-frase-animo{ margin: 0 0 5px; }
+#vista-plan .frase-animo-card{ min-height: 42px; padding: 7px 10px; }
+#vista-plan .frase-animo-icono{ font-size: 17px; }
+#vista-plan .frase-animo-card p{ font-size: 11.5px; line-height: 1.2; }
+@media (max-width: 430px){#vista-plan .seccion-frase-animo{
+        margin-top: auto;
+        margin-bottom: 3px;
+    }}
+@media (max-width: 430px){#vista-plan .seccion-frase-animo{
+        margin-top: auto !important;
+    }}
+@media (max-width: 430px){#vista-plan .seccion-frase-animo{
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+#vista-plan .seccion-frase-animo{
+        margin-top: 0 !important;
+    }
+#vista-plan .frase-animo-card{
+        min-height: 40px;
+    }}
+@media (max-width: 430px){#vista-plan .inicio-calendario-panel-wrap:has(.panel-calendario-inicio.oculto){
+        display: none !important;
+    }
+#vista-plan .seccion-frase-animo,#vista-plan > .seccion:not(#seccionGraficoInicio):not(.seccion-frase-animo){
+        margin: 0 !important;
+    }
+#vista-plan > .seccion:not(#seccionGraficoInicio):not(.seccion-frase-animo) .tarjeta{
+        padding: clamp(10px, 1.35vh, 13px) 12px !important;
+    }
+#vista-plan .seccion-frase-animo{
+        align-self: stretch !important;
+    }
+#vista-plan .frase-animo-card{
+        min-height: clamp(44px, 6.2vh, 56px) !important;
+        display: flex !important;
+        align-items: center !important;
+    }}
+@media (max-width: 430px){#vista-plan .seccion-frase-animo{
+        margin-top: auto !important;
+        margin-bottom: 0 !important;
+    }}
+@media (max-width: 520px){#vista-plan.activa .seccion-frase-animo{
+        margin-top: auto !important;
+        margin-bottom: 0 !important;
+    }}
+@media (max-width: 520px){#vista-plan .inicio-calendario-panel-wrap:has(#panelCalendarioInicio.oculto){
+        display: none !important;
+    }
+#vista-plan .seccion-frase-animo{
+        margin-top: auto !important;
+        margin-bottom: 4px !important;
+    }}
+@media (max-width: 520px) and (max-height: 900px){#vista-plan .frase-animo-card{
+        min-height: 42px !important;
+    }}
+#vista-plan .tiempo-esquina{position:absolute;display:flex;flex-direction:column;max-width:29%;font-size:10px;font-weight:800;line-height:1.1;text-shadow:0 1px 8px var(--background)}
+#vista-plan .tiempo-esquina small{font-size:8px;font-weight:700;opacity:.58;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vista-plan .tiempo-esquina-tl{left:0;top:0;align-items:flex-start}
+#vista-plan .tiempo-esquina-tl>span{font-size:27px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12));animation:flotarTiempo 3.4s ease-in-out infinite}
+#vista-plan .tiempo-esquina-tr{right:0;top:0;align-items:flex-end;text-align:right}
+#vista-plan .tiempo-esquina-tr strong{font-size:23px;line-height:1}
+#vista-plan .tiempo-esquina-bl{left:0;bottom:0;align-items:flex-start}
+#vista-plan .tiempo-esquina-br{right:0;bottom:0;align-items:flex-end;text-align:right;max-width:36%}
+#vista-plan .tiempo-esquina-br small{white-space:normal;line-height:1.15}
+#vista-plan .tiempo-recargar{position:absolute;right:0;top:35px;pointer-events:auto;width:22px;height:22px;border:0;border-radius:50%;background:rgba(127,127,127,.09);color:var(--text-secondary);font-size:13px;font-weight:800;padding:0}
+@media(max-width:390px){#vista-plan .tiempo-esquina{font-size:9px}
+#vista-plan .tiempo-esquina small{font-size:7.5px}
+#vista-plan .tiempo-esquina-tl>span{font-size:24px}
+#vista-plan .tiempo-esquina-tr strong{font-size:21px}}
+#vista-plan .tiempo-esquina-tr{right:0!important;top:0!important;align-items:flex-end!important;text-align:right!important;max-width:34%!important}
+#vista-plan .tiempo-esquina-tr .tiempo-ropa-icono{font-size:20px;line-height:1;margin-bottom:2px}
+#vista-plan .tiempo-esquina-tr small{white-space:normal!important;line-height:1.15!important}
+#vista-plan .tiempo-esquina-bl{left:0!important;bottom:0!important;align-items:flex-start!important}
+#vista-plan .tiempo-esquina-bl strong{font-size:23px!important;line-height:1!important}
+#vista-plan .tiempo-esquina-br{right:0!important;bottom:0!important;align-items:flex-end!important;text-align:right!important;max-width:29%!important}
+#vista-plan .tiempo-esquina-br small{white-space:nowrap!important}
+#vista-plan .calendario-dia{position:relative;transition:transform .18s ease,box-shadow .18s ease!important}
+#vista-plan .calendario-dia:active{transform:scale(.965)}
+#vista-plan .calendario-dia.hoy{box-shadow:0 0 0 2px rgba(0,122,255,.18),0 5px 14px rgba(0,122,255,.08)!important}
+@media(max-width:390px){#vista-plan .tiempo-esquina{max-width:25%!important}}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:translateY(-15px)!important;
+}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:translateY(-21px)!important;
+  z-index:30!important;
+}
+#vista-plan .tiempo-esquina,#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr,#vista-plan .tiempo-esquina-bl,#vista-plan .tiempo-esquina-br{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+#vista-plan .tiempo-esquina::before,#vista-plan .tiempo-esquina::after{
+  display:none!important;
+}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:translateY(-27px)!important;
+}
+#vista-plan #tiempoIcono{
+  font-size:31px!important;
+  line-height:1!important;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))!important;
+}
+#vista-plan .tiempo-ropa-icono{
+  font-size:29px!important;
+  line-height:1!important;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.16))!important;
+}
+#vista-plan #tiempoTemperatura{
+  font-size:25px!important;
+  font-weight:950!important;
+}
+#vista-plan #tiempoLluvia{
+  font-size:15px!important;
+  font-weight:900!important;
+}
+#vista-plan .tiempo-esquina small{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#vista-plan .tiempo-recargar{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  opacity:.58!important;
+}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:translateY(-31px)!important;
+}
+#vista-plan .tiempo-esquina{
+  background:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:translateY(-30px)!important;
+}
+#vista-plan .tiempo-esquina-tl{
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+#vista-plan .tiempo-esquina-tr{
+  align-items:flex-end!important;
+  text-align:right!important;
+}
+#vista-plan .tiempo-esquina-bl{
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+#vista-plan .tiempo-esquina-br{
+  align-items:flex-end!important;
+  text-align:right!important;
+}
+#vista-plan #tiempoIcono{
+  font-size:30px!important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.20))!important;
+}
+#vista-plan .tiempo-ropa-icono{
+  font-size:28px!important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))!important;
+}
+#vista-plan .tiempo-esquina small{
+  font-size:9px!important;
+  line-height:1.15!important;
+  opacity:.72!important;
+  background:none!important;
+}
+#vista-plan #tiempoTemperatura{
+  font-size:25px!important;
+}
+#vista-plan #tiempoLluvia{
+  font-size:15px!important;
+}
+#vista-plan .tiempo-recargar{
+  pointer-events:auto!important;
+  position:absolute!important;
+  top:50px!important;
+  right:4px!important;
+  width:34px!important;
+  height:34px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:19px!important;
+  opacity:.62!important;
+  z-index:40!important;
+}
+#vista-plan .tiempo-recargar:active{
+  transform:rotate(35deg) scale(.94)!important;
+  opacity:1!important;
+}
+#vista-plan .tiempo-esquina,#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr,#vista-plan .tiempo-esquina-bl,#vista-plan .tiempo-esquina-br{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+#vista-plan .tiempo-esquina-tl,#vista-plan .tiempo-esquina-tr{
+  transform:none!important;
+  top:0!important;
+}
+#vista-plan .tiempo-esquina-bl,#vista-plan .tiempo-esquina-br{
+  bottom:0!important;
+}
+#vista-plan .tiempo-esquina-tl{
+  left:0!important;
+  right:auto!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+  max-width:92px!important;
+}
+#vista-plan .tiempo-esquina-tr{
+  right:0!important;
+  left:auto!important;
+  align-items:flex-end!important;
+  text-align:right!important;
+  max-width:126px!important;
+}
+#vista-plan .tiempo-esquina-bl{
+  left:0!important;
+  right:auto!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+#vista-plan .tiempo-esquina-br{
+  right:0!important;
+  left:auto!important;
+  align-items:flex-end!important;
+  text-align:right!important;
+}
+#vista-plan #tiempoIcono,#vista-plan .tiempo-ropa-icono{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#vista-plan #tiempoIcono{font-size:29px!important}
+#vista-plan .tiempo-ropa-icono{font-size:28px!important}
+#vista-plan .tiempo-esquina small{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:9px!important;
+  line-height:1.12!important;
+  opacity:.74!important;
+}
+#vista-plan #tiempoTemperatura{
+  font-size:26px!important;
+  line-height:1!important;
+}
+#vista-plan #tiempoLluvia{
+  font-size:16px!important;
+  line-height:1!important;
+}
+#vista-plan .tiempo-recargar{
+  pointer-events:auto!important;
+  top:47px!important;
+  right:1px!important;
+  width:34px!important;
+  height:34px!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:19px!important;
+  opacity:.62!important;
+  z-index:50!important;
+}
+@media (max-width: 390px){#vista-plan .tiempo-esquina small{
+        font-size: clamp(9px, 2.7vw, 11px);
+    }
+#vista-plan .tiempo-esquina{
+        max-width: 42%;
+    }
+#vista-plan .frase-animo-card{
+        padding-inline: 12px;
+    }}
+@media (max-width: 360px){#vista-plan .tiempo-esquina{
+        max-width: 40%;
+    }}
+#vista-plan .tiempo-esquina small{font-size:9px!important}
+#vista-plan #tiempoTemperatura{font-size:22px!important}
+#vista-plan #tiempoLluvia{font-size:14px!important}
+#vista-plan .tiempo-recargar{top:39px!important;width:28px!important;height:28px!important;font-size:17px!important}
+#vista-plan .seccion-frase-animo{margin:5px 0!important}
+#vista-plan .frase-animo-card{min-height:38px!important;padding:8px 11px!important;border-radius:15px!important}
+#vista-plan .frase-animo-icono{font-size:16px!important}
+#vista-plan #fraseAnimoInicio{font-size:11px!important;line-height:1.15!important}
+#vista-plan .seccion-frase-animo{
+  margin-top:3px!important;
+}
+#vista-plan.v167-animar .frase-animo-card{
+  animation:v167EntradaSuave .34s .11s ease-out both;
+}
+@media (prefers-reduced-motion: reduce){#vista-plan.v167-animar .frase-animo-card{
+    animation:none!important;
+  }}
+#vista-plan .calendario-dia.con-evento-v172{
+  box-shadow:inset 0 0 0 1px rgba(139,92,246,.20);
+}
+#vista-plan .seccion-frase-animo{margin-top:12px!important}
+#vista-plan .clima-detalle-v260{background:var(--card);border:1px solid var(--divider);border-radius:16px;margin:12px 0;font-size:14px}
+#vista-plan .clima-detalle-v260>summary{padding:12px 14px;min-height:46px;cursor:pointer;font-weight:650;display:flex;align-items:center;gap:8px;list-style:none;color:var(--text-secondary)}
+#vista-plan .clima-detalle-v260>summary::-webkit-details-marker{display:none}
+#vista-plan .clima-flecha-v260{margin-left:auto}
+#vista-plan #tiempoEsquinas{position:static!important;inset:auto!important;width:auto!important;height:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 14px 14px;pointer-events:auto!important}
+#vista-plan #tiempoEsquinas .tiempo-esquina{position:static!important;inset:auto!important;text-align:left!important;max-width:none!important;width:auto!important;display:flex;flex-direction:column;align-items:flex-start!important;gap:4px}
+#vista-plan #tiempoEsquinas .tiempo-esquina small{font-size:13px!important;line-height:1.4!important}
+#vista-plan #tiempoEsquinas .tiempo-esquina strong,#vista-plan #tiempoEsquinas .tiempo-esquina>span{font-size:22px!important}
+#vista-plan #actualizarTiempoInicio{position:static!important;grid-column:1/-1;justify-self:end;min-width:44px;min-height:44px;color:var(--primary)}
+#vista-plan .tiempo-esquina small{white-space:normal!important;opacity:1!important}
+#vista-plan .tarjeta-calendario-inicio{
+ border-color:var(--ms-edge)!important;box-shadow:var(--ms-depth)!important;
+}
+#vista-plan #calendarioInicio[hidden],#vista-plan .calendario-semana[hidden]{display:none!important}
+#vista-plan #calendarioInicio{gap:2px!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#vista-plan #calendarioInicio .calendario-dia{min-height:64px!important;height:64px!important;min-width:0!important;padding:4px 0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:center!important;gap:5px!important;overflow:visible!important;transform:none!important}
+#vista-plan #calendarioInicio .calendario-dia-numero{width:36px!important;height:36px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;border-radius:50%!important;background:transparent!important;color:var(--text-primary)!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
+#vista-plan #calendarioInicio .hoy .calendario-dia-numero{color:#f14e58!important;font-weight:800!important}
+#vista-plan #calendarioInicio .seleccionado-v260 .calendario-dia-numero{background:var(--primary,#3478f6)!important;color:white!important}
+#vista-plan #calendarioInicio .calendario-otro-mes-v260{justify-content:flex-start!important;padding-top:14px!important;font-size:17px!important;opacity:.35!important}
+#vista-plan .calendario-marcas-v260{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:40px;min-height:8px}
+#vista-plan .calendario-vistas-v260{display:flex;padding:3px;background:rgba(127,127,127,.13);border-radius:12px;margin:12px 0 16px}
+#vista-plan .calendario-vistas-v260 button{flex:1;min-height:44px;border:0;border-radius:10px;color:var(--text-secondary);background:transparent;font-size:14px;font-weight:600}
+#vista-plan .calendario-vistas-v260 button[aria-pressed="true"]{background:var(--card);color:var(--text-primary);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+#vista-plan .calendario-nav-v260{grid-template-columns:44px 1fr 44px!important;gap:8px!important}
+#vista-plan .calendario-nav-v260 button{min-height:44px!important;height:44px!important;padding:6px!important;border-radius:12px!important;font-size:16px!important}
+#vista-plan .calendario-semana{margin-bottom:4px!important}
+#vista-plan .leyenda-calendario-v195{font-size:11px!important;gap:8px!important;margin-top:8px!important;flex-wrap:wrap!important}
+#vista-plan .leyenda-calendario-v195 span{display:inline-flex;align-items:center;gap:4px}
+#vista-plan #calendarioInicio button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+#vista-plan .tarjeta-calendario-inicio{padding-left:10px!important;padding-right:10px!important}
+#vista-plan .calendario-cabecera{padding:4px 4px 0;flex-wrap:wrap;align-items:center}
+#vista-plan .calendario-cabecera h3{font-size:26px!important;line-height:1.2;font-weight:800;letter-spacing:-.6px}
+#vista-plan .calendario-cabecera .etiqueta{font-size:11px}
+#vista-plan #calendarioInicio{gap:0!important}
+#vista-plan #calendarioInicio .calendario-dia{height:136px!important;min-height:136px!important;border-radius:0!important;border-top:1px solid var(--divider)!important;gap:8px!important;padding:10px 1px 6px!important}
+#vista-plan #calendarioInicio .calendario-dia-numero{font-size:20px!important;font-weight:600!important;width:36px!important;height:36px!important;flex:0 0 36px}
+#vista-plan #calendarioInicio .hoy .calendario-dia-numero{background:#ff424b!important;color:white!important}
+#vista-plan #calendarioInicio .seleccionado-v260:not(.hoy) .calendario-dia-numero{background:var(--primary)!important;color:white!important}
+#vista-plan #calendarioInicio .calendario-otro-mes-v260{padding-top:17px!important;font-size:20px!important;opacity:.3!important}
+#vista-plan #calendarioInicio .calendario-marcas-v260{display:none!important}
+#vista-plan .calendario-etiquetas-v260{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;align-items:stretch}
+#vista-plan .calendario-etiqueta-v260{display:block;min-width:0;max-width:100%;padding:3px 3px;line-height:1.25;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:10px;font-weight:650;color:var(--marca);background:color-mix(in srgb,var(--marca) 19%,transparent);border-left:2px solid var(--marca)}
+#vista-plan .calendario-etiqueta-v260.es-prevista{background:transparent;border:1px dashed var(--marca);padding:2px 2px}
+#vista-plan .calendario-etiqueta-v260.evento-vacaciones,#vista-plan .calendario-etiqueta-v260.evento-viaje{--marca:#cf82e7}
+#vista-plan .calendario-etiqueta-v260.evento-trabajo,#vista-plan .calendario-etiqueta-v260.evento-cita,#vista-plan .calendario-etiqueta-v260.evento-personal{--marca:#efa04e}
+#vista-plan .leyenda-estados-v260{font-size:11px}
+@media(min-width:600px){#vista-plan .calendario-etiqueta-v260{font-size:12px;padding:4px}
+#vista-plan #calendarioInicio .calendario-dia{height:156px!important}}
+#vista-plan .calendario-etiqueta-v260{color:var(--text-primary)}
+@media(prefers-color-scheme:dark){#vista-plan .calendario-etiqueta-v260{color:var(--marca)}}
+:is(html.dark,body.dark,[data-theme="dark"],.tema-oscuro) #vista-plan .calendario-etiqueta-v260{color:var(--marca)}
+:is(html.light,body.light,[data-theme="light"],.tema-claro) #vista-plan .calendario-etiqueta-v260{color:var(--text-primary)}
+#vista-plan .calendario-fecha-horas-v260{display:flex;align-items:center;justify-content:center;width:100%;height:36px;min-height:36px;gap:2px}
+#vista-plan #calendarioInicio .con-horas .calendario-dia-numero{width:28px!important;height:28px!important;flex:0 0 28px!important;font-size:18px!important}
+#vista-plan .calendario-horas-dia-v260{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;flex:0 1 auto;max-width:calc(100% - 30px);color:var(--primary);font-size:9px;font-weight:800;line-height:1.3;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+#vista-plan .calendario-horas-dia-v260 span{white-space:nowrap}
+@media(min-width:600px){#vista-plan .calendario-horas-dia-v260{font-size:11px;letter-spacing:0}}
+body[data-ambiente="metal"] #vista-plan :is(.clima-detalle-v260,.frase-animo-card){background:var(--metal-caja)!important;color:var(--metal-texto)!important;border:1px solid rgba(144,159,138,.45)!important;box-shadow:inset 0 1px 1px var(--metal-brillo),1px 3px 4px var(--metal-sombra)!important}
+body[data-ambiente="metal"] #vista-plan .frase-animo-card p{color:var(--metal-texto)!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) #climaDetalleV260{margin:0!important;padding:0!important;min-height:44px;border-radius:12px!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) #climaDetalleV260>summary{padding:5px 7px!important;min-height:44px;gap:4px!important;font-size:10px!important;line-height:1.1!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) #climaDetalleV260>summary>span:first-child{font-size:16px!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) .inicio-pie-v260>.seccion-frase-animo{margin:0!important;padding:0!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) .inicio-pie-v260 .frase-animo-card{height:100%;padding:5px 7px!important;gap:4px!important;margin:0!important;border-radius:12px!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) .inicio-pie-v260 .frase-animo-icono{font-size:15px!important;min-width:15px!important;width:15px!important}
+body.inicio-encajado-v260:has(#vista-plan.activa) #fraseAnimoInicio{font-size:11px!important;line-height:1.2!important;margin:0!important;white-space:normal!important}
+body.estilo-cristal-v264[data-ambiente="metal"] :is(#vista-plan,#vista-registrar,#vista-historial,#vista-estadisticas,#vista-ajustes) :is(.boton-secundario,.stats-accordion-v183>summary,.ajustes-acordeon-v179>summary,.registro-card,.filtro-historial:not(.activo),.registro-acciones button,.actividad-boton:not(.seleccionada),.atajo-tiempo,.fecha-opciones-v203 button,.tiempo-total-v203 button,.historial-mes-desplegable-v260>summary,.historial-mes-v260,.tarjeta:not(.tarjeta-grafico-inicio),.stats-accordion-v183,.ajustes-acordeon-v179,.selector-personaje-resumen,.boton-contador,.boton-periodo,.v193-semana-visual,.inicio-mini-card,.frase-animo-card,.clima-detalle-v260,.cierre-mes-v260,.onedrive-panel,.detalles-registro-v203>summary,.v193-dia,.resumen-actividad-v198,.historial-mes-desplegable-v260,.grupo-historial-total){
+ background-image:none!important;background-color:var(--v264-cristal)!important;border:1px solid var(--v264-borde)!important;
+ box-shadow:var(--v264-sombra)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+}
+#vista-plan :is(#fechaProgresoMes,.clima-titulo-v260,.clima-flecha-v260){font-size:11.5px!important}
+html body:not(#iva):not(#ivb) #vista-plan:not(#ivc) #climaDetalleV260:not(#ivd)>summary .clima-titulo-v260{font-size:11.5px!important;line-height:1.15!important;white-space:normal}

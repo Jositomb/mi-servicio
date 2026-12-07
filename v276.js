@@ -1761,7 +1761,7 @@
   }
 
   /* 24c · Gestos: pulsación larga en un globo y deslizar entre pestañas */
-  const GS_K = "miServicio.gestosV27633", GS_VISTAS = ["inicio", "registrar", "historial", "estadisticas"], QR_MINS = [30, 60, 90, 120];
+  const GS_K = "miServicio.gestosV27633", GS_VISTAS = ["inicio", "registrar", "plan", "metaanual", "historial", "estadisticas"], QR_MINS = [30, 60, 90, 120];
   function gsActivo() { try { return localStorage.getItem(GS_K) !== "0"; } catch (e) { return true; } }
   let qrTs = 0;
   function qrCerrar() { const o = $("qrV27633"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
@@ -2232,12 +2232,12 @@
     { g: "Estadísticas", id: "resmensual", t: "Resumen mensual", s: "#historialResumenV153" },
     { g: "Estadísticas", id: "anio", t: "Tu año en cifras", s: "#anioServicioV276" },
     { g: "Estadísticas", id: "vitrina", t: "Vitrina de insignias", s: "#vitrinaV27631" },
-    { g: "Estadísticas", id: "metaanual", t: "Meta anual", s: "#metaDetalleV260" },
     { g: "Estadísticas", id: "logros", t: "Logros", s: "#logrosV267" },
     { g: "Estadísticas", id: "masdetalle", t: "Más detalle", s: "#statsPeriodoV183" },
     { g: "Estadísticas", id: "diasfuertes", t: "Tus días fuertes", s: "#diasFuertesV27644" },
     { g: "Estadísticas", id: "comparar", t: "Comparar dos meses", s: "#compararMesesV202" },
-    { g: "Estadísticas", id: "evolucion", t: "Evolución", s: "#statsEvolucionV183" }
+    { g: "Estadísticas", id: "evolucion", t: "Evolución", s: "#statsEvolucionV183" },
+    { g: "Meta", id: "metaanual", t: "Meta anual", s: "#metaDetalleV260" }
   ];
   function scLeer() {
     let o = []; try { o = JSON.parse(localStorage.getItem(SC_K) || "[]"); } catch (e) { o = []; }
@@ -3444,8 +3444,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar(); };
     let pend = false; new MutationObserver(l => { if (l.every(m => { const n = m.target.nodeType === 3 ? m.target.parentNode : m.target; return n && n.closest && n.closest("#rapidoV27675"); })) return; if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -5226,9 +5226,26 @@
       if (reg.creadoEn !== reg.modificadoEn || Date.now() - (Date.parse(reg.creadoEn) || 0) > 8000) return;
       VV.pend = { min: Number(reg.minutos) || 0, tipo: v9Tipo(reg), t: Date.now() }; vvSiInicio(); setTimeout(vvPintarBarra, 100);
     });
-    window.MiServicioV27675 = { vvConfirmar, vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
+    window.MiServicioV27678 = { v74Instalar };
+  window.MiServicioV27675 = { vvConfirmar, vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
   }
 
+  /* 60 · V27678 · Pestañas «Plan» (calendario) y «Meta» (meta anual); la barra tiene 6 */
+  function plPanel() { return $("panelCalendarioInicio"); }
+  function v74Instalar() {
+    const p = plPanel(), b = $("botonCalendarioInicio");
+    if (p && !p.classList.contains("oculto")) p.classList.add("oculto"); /* en Inicio nunca «expandido»: así Inicio sigue encajando */
+    if (b && b.getAttribute("aria-expanded") !== "false") b.setAttribute("aria-expanded", "false");
+    const d = $("metaDetalleV260"); if (d && !d.open) d.open = true;
+    if (window.__v74) return; window.__v74 = true;
+    try { if (typeof guardarInicioCompactoV191 === "function") guardarInicioCompactoV191({ calendario: false }); } catch (e) {}
+    document.addEventListener("click", e => {
+      const x = e.target.closest && e.target.closest("#botonCalendarioInicio"); if (!x) return;
+      e.stopImmediatePropagation(); e.preventDefault(); atIr("plan");
+    }, true);
+    const vp = $("vista-plan");
+    if (vp) new MutationObserver(() => { if (vp.classList.contains("activa")) setTimeout(() => { try { if (typeof actualizarCalendarioInicio === "function") actualizarCalendarioInicio(); } catch (e) {} }, 30); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
+  }
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
   function omClave(d) { return fechaISO(d || new Date()).slice(0, 7); }
