@@ -484,3 +484,13 @@ V276-27682 · Quitar lo que estaba oculto (simplificar)
 - Código: la creación de esas pantallas se corta al principio de cada función (return). El código interno sin uso
   se deja a propósito para no romper nada; se puede limpiar más adelante.
 - Personalizar ya no lista las 7 secciones quitadas.
+
+V276-27683 · Inicio más limpio
+- Inicio: la tarjeta de la fecha muestra la fecha y, debajo, tu lema (Ajustes > nombre/lema) entero, en cursiva. Si no
+  hay lema, sigue el texto de antes. El lema ya no se corta en la cabecera junto al saludo.
+- La frase animadora ha pasado a la pestaña Plan, arriba de todo (el interruptor «frase» de Personalizar la sigue
+  ocultando/mostrando).
+- Objetivo: «Ver plan para llegar» y «¿Y si…? Probar escenarios» van en una sola línea; el % tiene el mismo tamaño
+  que «Progreso mensual» y queda en su misma fila; el hueco ganado lo usa el personaje, que es bastante más grande
+  (en pantallas bajas, algo menos para que todo quepa).
+- Sin cambios en datos, claves ni copias.

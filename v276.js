@@ -5067,8 +5067,22 @@
     if (!host) { host = document.createElement("div"); host.id = "vidaDiaV27675"; host.className = "vida-dia-v27675"; panel.insertBefore(host, panel.firstChild); }
     const clima = $("climaDetalleV260"), frase = document.querySelector(".seccion-frase-animo");
     if (clima && clima.parentNode !== host) host.appendChild(clima);
-    const rg = document.querySelector("#vista-inicio > .inicio-resumen-grid");
-    if (frase && rg && frase.parentNode !== rg) rg.appendChild(frase);
+    /* V27683: la frase animadora va arriba de todo en Plan; el lema (si lo hay) se ve entero junto a la fecha */
+    const pl = $("vista-plan");
+    if (frase && pl && pl.firstElementChild !== frase) pl.insertBefore(frase, pl.firstChild);
+    const btn = $("botonCalendarioInicio"), sal = $("saludoDinamicoV195"), lema = (sal && sal.getAttribute("data-lema")) || "";
+    const dv = btn && btn.querySelector(".inicio-mini-cabecera > div");
+    if (dv) {
+      let lp = $("lemaFechaV27683");
+      if (lema) {
+        if (!lp) { lp = document.createElement("p"); lp.id = "lemaFechaV27683"; lp.className = "inicio-mini-subtitulo lema-fecha-v27683"; dv.appendChild(lp); }
+        if (lp.textContent !== lema) lp.textContent = lema;
+        if (!btn.hasAttribute("data-lema-v27683")) btn.setAttribute("data-lema-v27683", "1");
+      } else {
+        if (lp) lp.remove();
+        if (btn.hasAttribute("data-lema-v27683")) btn.removeAttribute("data-lema-v27683");
+      }
+    }
     vvResumen();
   }
   /* --- barra de acciones rápidas (ocupa el sitio del pie) --- */

@@ -15877,3 +15877,38 @@ html[data-ini-sin-frase-v27636] body:not(#bta):not(#btb) #vista-inicio .inicio-r
 
 /* V27682 · sin barra rápida: el pie de Inicio no ocupa sitio */
 html body:not(#bta):not(#btb) .inicio-pie-v260:not(#btc){display:none!important}
+
+/* V27683 · Inicio: fecha + lema enteros; la frase animadora pasa a Plan; Objetivo en dos líneas y personaje mayor */
+html body:not(#bta):not(#btb) #saludoDinamicoV195[data-lema]:not(#btc)::after{content:none!important}
+html body:not(#bta):not(#btb) #botonCalendarioInicio[data-lema-v27683] .inicio-mini-subtitulo:not(#lemaFechaV27683):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #lemaFechaV27683:not(#btc){display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-style:italic;font-size:14px!important;line-height:1.25!important;margin-top:2px!important}
+html body:not(#bta):not(#btb) #vista-plan>.seccion-frase-animo:not(#btc){display:block!important;margin:0 0 12px!important}
+html[data-ini-sin-frase-v27636] body:not(#bta):not(#btb) #vista-plan>.seccion-frase-animo:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-plan>.seccion-frase-animo .frase-animo-card:not(#btc){display:flex!important;align-items:center;gap:9px;padding:10px 12px!important}
+html body:not(#bta):not(#btb) #vista-plan>.seccion-frase-animo #fraseAnimoInicio:not(#btc){font-size:14.5px!important;line-height:1.3!important;white-space:normal!important;margin:0!important}
+html body #seccionObjetivoInicioV260 .objetivo-cabecera:not(#btc){position:relative!important;display:block!important}
+html body #seccionObjetivoInicioV260 .objetivo-cabecera>div:first-child:not(#btc){display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+html body #seccionObjetivoInicioV260 .objetivo-cabecera .etiqueta:not(#btc){flex:0 0 100%;font-size:17px!important;line-height:1.2!important}
+html body #seccionObjetivoInicioV260 .objetivo-cabecera>.porcentaje:not(#btc){position:absolute!important;top:0;right:0;font-size:17px!important;line-height:1.2!important;font-weight:800!important;width:auto!important;height:auto!important}
+html body #seccionObjetivoInicioV260 #proyeccionV27633:not(#btc){flex:0 0 100%}
+html body #seccionObjetivoInicioV260 #proyeccionV27633:empty:not(#btc){display:none!important}
+html body #seccionObjetivoInicioV260 #planObjetivoV27668:not(#btc),html body #seccionObjetivoInicioV260 #simuladorBtnV27674:not(#btc){font-size:13.5px!important;margin:0!important;white-space:nowrap!important;padding:3px 0!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #progresoPersonaje:not(#btc){height:118px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso:not(#btc){width:110px!important;min-width:110px!important;height:92px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso img.personaje-cuerpo-img:not(#btc){max-height:92px!important;max-width:92px!important;width:92px!important;height:92px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso .personaje-sombra-suelo-v186:not(#btc){width:58px!important}
+@media (max-width:359px),(max-height:700px){
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #progresoPersonaje:not(#btc){height:92px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso:not(#btc){width:90px!important;min-width:90px!important;height:70px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso img.personaje-cuerpo-img:not(#btc){max-height:70px!important;max-width:70px!important;width:70px!important;height:70px!important}
+html body #seccionObjetivoInicioV260 #planObjetivoV27668:not(#btc),html body #seccionObjetivoInicioV260 #simuladorBtnV27674:not(#btc){font-size:12px!important}
+}
+
+/* V27683 · reglas con prefijo de Inicio encajado (ganan a las antiguas) */
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .objetivo-cabecera:not(#btc){position:relative!important;display:block!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .objetivo-cabecera>div:first-child:not(#btc){display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .objetivo-cabecera .etiqueta:not(#btc){flex:0 0 100%;font-size:17px!important;line-height:1.2!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .objetivo-cabecera>.porcentaje:not(#btc){position:absolute!important;top:0;right:0;font-size:17px!important;line-height:1.2!important;font-weight:800!important;width:auto!important;height:auto!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #proyeccionV27633:not(#btc){flex:0 0 100%}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #proyeccionV27633:empty:not(#btc){display:none!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #planObjetivoV27668:not(#btc),html body.inicio-encajado-v260:has(#vista-inicio.activa) #simuladorBtnV27674:not(#btc){font-size:13.5px!important;margin:0!important;white-space:nowrap!important;padding:3px 0!important}
