@@ -1,5 +1,5 @@
-const BUILD = "V276-27680";
-const CACHE = "mi-servicio-v27680";
+const BUILD = "V276-27681";
+const CACHE = "mi-servicio-v27681";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./app-v276.js": "1707df3bb2320e82aaa959cc847bcf859d6bab0400980bc44ab98bd2beb44fba",
@@ -122,6 +122,7 @@ self.addEventListener("fetch",event=>{
   const req=event.request;if(req.method!=="GET")return;
   const url=new URL(req.url);if(url.origin!==self.location.origin)return;
   if(req.mode==="navigate"){
+    if(/\/recuperar\.html$/.test(url.pathname))return; /* página de rescate de datos: siempre desde la red, sin tocar nada */
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
       const pagina=await cache.match("./index.html");

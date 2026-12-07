@@ -464,3 +464,11 @@ V276-27680 · Pantalla de rescate
   los registros) y «Solo recargar». En un arranque normal no aparece nunca.
 - Importante en iPhone/iPad: el icono de inicio tiene su propio almacenamiento. No lo borres para «arreglarlo» sin
   antes tener una copia de seguridad.
+
+V276-27681 · Rescate de datos
+- Nueva página independiente recuperar.html: lee lo guardado en el dispositivo (solo lectura), muestra
+  cuántos registros / interesados / compañeros hay, y deja descargar una copia JSON (formato
+  mi-servicio-backup, importable desde Ajustes) o copiarla como texto. No depende de la app.
+- sw.js: las navegaciones a recuperar.html van siempre a la red (no se sirve index.html).
+- La pantalla de rescate (si la app no arranca) incluye «Guardar copia de mis datos primero».
+- En iPhone/iPad el icono de inicio y Safari guardan datos por separado.

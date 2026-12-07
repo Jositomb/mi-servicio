@@ -82,3 +82,6 @@ meta anual; y que deslizar entre pestañas sigue el orden Inicio, Registrar, Pla
 V276-27679: en Inicio, comprueba que la frase se lee entera bajo la fecha y que «Objetivo» y el personaje se
 ven grandes sin scroll (iPhone pequeño y grande). En Datos y Ajustes, comprueba que lo ocultado no aparece y
 que «Tus datos» y OneDrive se despliegan al tocarlos. Prueba a volver a mostrar «Mi cielo» desde Personalizar.
+
+V276-27681: abre .../recuperar.html en Safari y comprueba que cuenta tus registros; descarga la copia.
+Si usas el icono de inicio y la app no arranca, la pantalla de rescate trae el botón de copia.

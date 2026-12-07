@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recuperar mis datos · Mi Servicio</title>
+<style>body{font:16px -apple-system,system-ui,sans-serif;background:#f2f2f7;color:#111;margin:0;padding:22px;max-width:520px;margin:auto}h1{font-size:24px;margin:6px 0}button{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:700 17px -apple-system,system-ui,sans-serif;margin:10px 0}button.s{background:#e5e5ea;color:#0a84ff}.c{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.5}textarea{width:100%;height:120px;box-sizing:border-box;font:12px monospace}small{color:#666}</style></head><body>
+<h1>🛟 Recuperar mis datos</h1>
+<p>Esta página <b>no modifica ni borra nada</b>. Solo lee lo guardado en este dispositivo y te deja descargarlo como copia de seguridad.</p>
+<div class="c" id="res">Leyendo…</div>
+<button id="bd">⬇︎ Descargar copia (JSON)</button>
+<button id="bc" class="s">Copiar como texto</button>
+<button id="bs" class="s" hidden>Compartir / guardar en Archivos</button>
+<textarea id="tx" hidden readonly></textarea>
+<p><small>Guarda el archivo en Archivos o iCloud Drive. Después, en Mi Servicio: Ajustes → importar copia. Importante: si abres esto desde el icono de la pantalla de inicio verás los datos del icono; si lo abres en Safari, los de Safari (son almacenes distintos). Haz la copia en ambos si dudas.</small></p>
+<script>
+(function(){
+  var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("miServicio")===0)d[k]=localStorage.getItem(k);}}catch(e){}
+  function j(k){try{return JSON.parse(d[k]);}catch(e){return null;}}
+  var reg=j("miServicio.registros")||[],pref=j("miServicio.preferencias")||{},ag=j("miServicio.agendaSalidas")||[],ints=j("miServicio.interesadosV276")||[];
+  var comp={};reg.forEach(function(r){if(r&&r.companero)comp[String(r.companero).trim()]=1;});
+  var marta=JSON.stringify(d).toLowerCase().split("marta").length-1;
+  var min=0;reg.forEach(function(r){min+=Number(r&&r.minutos)||0;});
+  var f=new Date().toISOString().slice(0,10);
+  var copia={formato:"mi-servicio-backup",version:3,exportadoEn:new Date().toISOString(),registros:reg,preferencias:pref,agendaSalidas:ag,ajustesLocales:{},clavesCompletas:d,origen:"recuperar.html"};
+  Object.keys(d).forEach(function(k){if(["miServicio.registros","miServicio.preferencias","miServicio.agendaSalidas"].indexOf(k)<0)copia.ajustesLocales[k]=d[k];});
+  var txt=JSON.stringify(copia,null,1);
+  document.getElementById("res").innerHTML="<b>"+reg.length+"</b> registros ("+Math.floor(min/60)+" h "+(min%60)+" min)<br><b>"+(Array.isArray(ints)?ints.length:0)+"</b> en la libreta de interesados<br><b>"+Object.keys(comp).length+"</b> compañeros distintos"+(marta?"<br>«Marta» aparece <b>"+marta+"</b> veces en tus datos ✔︎":"")+"<br><b>"+Object.keys(d).length+"</b> claves guardadas en total"+(reg.length?"":"<br><b>⚠︎ No hay registros en este almacén.</b> Prueba abriendo esta página desde el otro lugar (icono o Safari).");
+  function blob(){return new Blob([txt],{type:"application/json"});}
+  document.getElementById("bd").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(blob());a.download="MiServicio_rescate_"+f+".json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);};
+  document.getElementById("bc").onclick=function(){var t=document.getElementById("tx");t.hidden=false;t.value=txt;t.select();try{navigator.clipboard.writeText(txt);}catch(e){try{document.execCommand("copy");}catch(x){}}};
+  try{var file=new File([txt],"MiServicio_rescate_"+f+".json",{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})){var b=document.getElementById("bs");b.hidden=false;b.onclick=function(){navigator.share({files:[file],title:"Copia Mi Servicio"}).catch(function(){});};}}catch(e){}
+})();
+</script></body></html>
