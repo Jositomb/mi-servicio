@@ -1769,7 +1769,7 @@
   function qrGuardar(tipo, min, companero) {
     companero = String(companero || "");
     if (!V8_NOMBRE[tipo] || !(min > 0)) return false;
-    const fecha = fechaISO(new Date()), ahora = new Date().toISOString();
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(arguments[3] || "")) ? String(arguments[3]) : fechaISO(new Date()), ahora = new Date().toISOString();
     if (typeof posibleDuplicadoV260 === "function" && posibleDuplicadoV260(estado.registros, { fecha, tipo, minutos: min, companero, notas: "", cursosBiblicos: 0 }) &&
       !window.confirm("Ya hay un registro idéntico de " + V8_NOMBRE[tipo] + " (" + v8Hm(min) + ") hoy. ¿Guardar otro igual?")) return false;
     const reg = { id: crearID(), fecha, tipo, minutos: min, notas: "", companero, cursosBiblicos: 0, creadoEn: ahora, modificadoEn: ahora, sincronizacion: { estado: "pendiente", ultimaSincronizacion: null } };
@@ -5073,11 +5073,40 @@
       b.addEventListener("click", ev => {
         const x = ev.target.closest("button"); if (!x) return;
         if (x.classList.contains("rp-tipo")) { const ks = V8_TIPOS.map(q => q[0]), n = ks[(ks.indexOf(vvTipo()) + 1) % ks.length]; lsSet(VV_K, n); vvPintarBarra(); }
-        else if (x.classList.contains("rp-min")) { const t = vvTipo(), m = Number(x.dataset.min); if (qrGuardar(t, m, "")) vvPintarBarra(); }
+        else if (x.classList.contains("rp-min")) vvConfirmar(vvTipo(), Number(x.dataset.min));
       });
       pie.appendChild(b);
     }
     vvPintarBarra();
+  }
+  /* --- confirmar antes de registrar desde la barra rápida (evita registros sin querer) --- */
+  function vvCerrarConf() { const o = $("confV27676"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
+  function vvConfirmar(tipo, min) {
+    if ($("confV27676") || !V8_NOMBRE[tipo] || !(min > 0)) return;
+    const hoyD = new Date(), ayerD = new Date(hoyD.getFullYear(), hoyD.getMonth(), hoyD.getDate() - 1), isoH = fechaISO(hoyD), isoA = fechaISO(ayerD);
+    let dia = isoH;
+    const o = document.createElement("div"); o.id = "confV27676"; o.className = "qr-fondo";
+    const h = document.createElement("div"); h.className = "qr-hoja vv-conf-hoja"; h.setAttribute("role", "dialog"); h.setAttribute("aria-modal", "true");
+    const ag = document.createElement("span"); ag.className = "qr-agarre"; ag.setAttribute("aria-hidden", "true");
+    const t = document.createElement("h3"); t.textContent = "¿Registrar " + v8Hm(min) + "?"; h.setAttribute("aria-label", t.textContent);
+    const sub = document.createElement("p"); sub.className = "pa-intro"; sub.textContent = V8_NOMBRE[tipo];
+    const seg = document.createElement("div"); seg.className = "vv-conf-dias"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Día del registro");
+    const bH = document.createElement("button"), bA = document.createElement("button");
+    [[bH, "Hoy", isoH], [bA, "Ayer", isoA]].forEach(([b, tx, iso]) => { b.type = "button"; b.textContent = tx; b.dataset.iso = iso; seg.appendChild(b); });
+    const efecto = document.createElement("p"); efecto.className = "vv-conf-efecto";
+    const pinta = () => {
+      [bH, bA].forEach(b => b.setAttribute("aria-pressed", b.dataset.iso === dia ? "true" : "false"));
+      let tx = ""; try { if (dia.slice(0, 7) === isoH.slice(0, 7)) { const m0 = mesTotalCompu().total, ob = objetivo(); tx = "Total del mes: " + v8Hm(m0) + " → " + v8Hm(m0 + min) + (ob > 0 ? " · objetivo " + v8Hm(ob) : ""); } else tx = "Se guardará en el mes anterior."; } catch (e) {}
+      if (efecto.textContent !== tx) efecto.textContent = tx;
+    };
+    seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { dia = b.dataset.iso; pinta(); } });
+    const ok = document.createElement("button"); ok.type = "button"; ok.className = "pa-boton-v27668 vv-conf-ok"; ok.textContent = "Registrar";
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "qr-cancelar"; cb.textContent = "Cancelar";
+    h.append(ag, t, sub, seg, efecto, ok, cb); o.appendChild(h); document.body.appendChild(o); pinta(); const t0 = Date.now();
+    ok.addEventListener("click", () => { vvCerrarConf(); if (qrGuardar(tipo, min, "", dia)) vvPintarBarra(); });
+    o.addEventListener("click", e => { if (e.target === o) { if (Date.now() - t0 > 400) vvCerrarConf(); } else if (e.target.closest(".qr-cancelar")) vvCerrarConf(); });
+    document.addEventListener("keydown", function esc(e) { if (!$("confV27676")) { document.removeEventListener("keydown", esc); return; } if (e.key === "Escape") { vvCerrarConf(); document.removeEventListener("keydown", esc); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("qr-entra"))); h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
   }
   /* --- celebración al registrar (se reproduce al ver Inicio, una vez) --- */
   function vvAnimar(el, kf, ms) { try { if (el && el.animate) el.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.9,.3,1.2)" }); } catch (e) {} }
@@ -5188,7 +5217,8 @@
     });
     document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "progresoPersonaje") { e.preventDefault(); vvHabla(); } });
     const cl = $("climaDetalleV260"); if (cl) new MutationObserver(vvResumen).observe(cl, { childList: true, characterData: true, subtree: true });
-    const g = $("graficoInicio"); if (g) new MutationObserver(() => { if (VV.per !== "mes") vvAplicarPeriodo(); }).observe(g, { childList: true });
+    const g = $("graficoInicio"); if (g) { let pr = false; new MutationObserver(() => { if (VV.per === "mes" || pr) return; pr = true; requestAnimationFrame(() => { pr = false; if (VV.per !== "mes") vvAplicarPeriodo(); }); }).observe(g, { childList: true, subtree: true, characterData: true }); }
+    setInterval(() => { if (!document.hidden && VV.per !== "mes" && vvInicio()) vvAplicarPeriodo(); }, 800);
     const vi = $("vista-inicio"); if (vi) new MutationObserver(() => { if (!vvInicio() && VV.per !== "mes") { VV.per = "mes"; vvAplicarPeriodo(); } vvSiInicio(); }).observe(vi, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { vvSiInicio(); vvPintarBarra(); } });
     window.addEventListener("miServicio:registroGuardadoV188", ev => {
@@ -5196,7 +5226,7 @@
       if (reg.creadoEn !== reg.modificadoEn || Date.now() - (Date.parse(reg.creadoEn) || 0) > 8000) return;
       VV.pend = { min: Number(reg.minutos) || 0, tipo: v9Tipo(reg), t: Date.now() }; vvSiInicio(); setTimeout(vvPintarBarra, 100);
     });
-    window.MiServicioV27675 = { vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
+    window.MiServicioV27675 = { vvConfirmar, vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
   }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */

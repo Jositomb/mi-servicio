@@ -15422,3 +15422,13 @@ html body:not(#bta):not(#btb) .orbita-centro .vv-per-v27675 em:not(#btc){font-si
 .orbita-centro[data-vv-per]>span{white-space:pre-line!important;font-size:8.5px!important;line-height:1.15!important;text-align:center!important}
 html body:not(#bta):not(#btb) .orbita-centro[data-vv-per]>span:not(#btc){white-space:pre-line!important;font-size:8.5px!important;line-height:1.2!important;text-align:center!important;max-width:92%!important;overflow:visible!important;margin:0 auto!important}
 html body:not(#bta):not(#btb) .orbita-centro[data-vv-per]>strong:not(#btc){font-size:14px!important;white-space:nowrap!important}
+
+/* V27676 · confirmación de registro rápido */
+.vv-conf-dias{display:flex;gap:6px;margin:8px 0 6px;padding:3px;border-radius:12px;background:rgba(120,120,128,.16)}
+.vv-conf-dias button{flex:1;border:0;border-radius:10px;padding:9px 0;font:600 15px system-ui,-apple-system,sans-serif;background:transparent;color:inherit;cursor:pointer}
+.vv-conf-dias button[aria-pressed="true"]{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.vv-conf-efecto{margin:4px 0 12px;font-size:13px;opacity:.75;text-align:center;min-height:1.2em}
+.vv-conf-ok{width:100%;margin-bottom:4px}
+@media (prefers-color-scheme:dark){.vv-conf-dias button[aria-pressed="true"]{background:#636366;color:#fff}}
+html body:not(#bta):not(#btb) .vv-conf-hoja .vv-conf-ok:not(#btc){display:block;width:100%;box-sizing:border-box;padding:14px 0;border:0;border-radius:14px;background:#0a84ff!important;color:#fff!important;font:700 17px system-ui,-apple-system,sans-serif!important;text-align:center!important;border:0!important;outline-offset:3px;box-shadow:0 4px 14px rgba(10,132,255,.35)!important}
+html body:not(#bta):not(#btb) .vv-conf-hoja .qr-cancelar:not(#btc){display:block;width:100%;text-align:center;padding:10px 0}

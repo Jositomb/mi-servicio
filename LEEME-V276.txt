@@ -420,3 +420,13 @@ V276-27676 · Barra rápida de Inicio: sin cronómetro, con todas las opciones d
   reproducir en Chromium. Se sospecha de la capa superpuesta animada que usaba para mostrar hoy/semana/año;
   ahora se cambia directamente el texto del propio globo (sin capa nueva ni animación) y se restaura el
   original al volver al mes. Pendiente de confirmar en iPhone real.
+
+V276-27677 · Confirmar antes de registrar + globo que mantiene la cifra
+- Barra rápida de Inicio: pulsar +15 min … +4 h ya NO guarda directamente. Abre una hoja
+  «¿Registrar 1 h 30 min?» con la actividad, un selector Hoy/Ayer y «Total del mes: X → Y».
+  Solo «Registrar» guarda (con «Deshacer» como antes); Cancelar, Escape o tocar fuera no guardan.
+  Novedad: «Ayer» permite anotar lo que se olvidó ayer sin ir a Registrar.
+- Globo central: la cifra de hoy/semana/año se mantiene hasta volver al mes con más toques. Si algo
+  reescribe el texto del globo (redibujados de la pantalla), se vuelve a poner la cifra elegida
+  (vigilancia del globo + comprobación cada 0,8 s mientras se ve Inicio).
+- Interno: qrGuardar acepta una fecha opcional como 4.º parámetro (los demás usos no cambian).
