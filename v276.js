@@ -5053,13 +5053,10 @@
   /* --- barra de acciones rápidas (ocupa el sitio del pie) --- */
   function vvTiempoCron(e) { const s = Math.floor(Math.max(0, (e.pausado || Date.now()) - e.inicio - (Number(e.pausas) || 0)) / 1000), p = n => String(n).padStart(2, "0"); return Math.floor(s / 3600) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); }
   function vvPintarBarra() {
-    const b = $("rapidoV27675"); if (!b) return; const t = vvTipo(), e = ciEstado();
+    const b = $("rapidoV27675"); if (!b) return; const t = vvTipo();
     vvSet(b.querySelector(".rp-tipo .rp-ic"), VV_IC[t]); vvSet(b.querySelector(".rp-tipo b"), V8_NOMBRE[t]);
     vvAttr(b.querySelector(".rp-tipo"), "aria-label", "Actividad: " + V8_NOMBRE[t] + ". Toca para cambiarla");
     b.style.setProperty("--rp-c1", (V8_TIPOS.find(x => x[0] === t) || V8_TIPOS[0])[2]); b.style.setProperty("--rp-c2", (V8_TIPOS.find(x => x[0] === t) || V8_TIPOS[0])[1]);
-    const c = b.querySelector(".rp-cron"); vvSet(c.querySelector(".rp-cron-ic"), e ? (e.pausado ? "⏸" : "⏱") : "▶"); vvSet(c.querySelector("b"), e ? vvTiempoCron(e) : "Cronómetro");
-    vvAttr(c, "aria-label", e ? "Cronómetro en marcha. Toca para abrirlo" : "Iniciar cronómetro de " + V8_NOMBRE[t]);
-    c.classList.toggle("rp-marcha", !!e);
   }
   function vvCron() {
     if (ciEstado()) { ciAbrir(); return; }
@@ -5072,12 +5069,11 @@
     let b = $("rapidoV27675");
     if (!b) {
       b = document.createElement("div"); b.id = "rapidoV27675"; b.className = "rapido-v27675"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Acciones rápidas");
-      b.innerHTML = '<button type="button" class="rp-tipo"><span class="rp-ic" aria-hidden="true"></span><b></b></button><button type="button" class="rp-min" data-min="30" aria-label="Registrar 30 minutos">+30 min</button><button type="button" class="rp-min" data-min="60" aria-label="Registrar 1 hora">+1 h</button><button type="button" class="rp-cron"><span class="rp-cron-ic" aria-hidden="true">▶</span><b>Cronómetro</b></button>';
+      b.innerHTML = '<button type="button" class="rp-tipo"><span class="rp-ic" aria-hidden="true"></span><b></b></button><div class="rp-chips" role="group" aria-label="Registrar tiempo"><button type="button" class="rp-min" data-min="15" aria-label="Registrar 15 minutos">+15 min</button><button type="button" class="rp-min" data-min="30" aria-label="Registrar 30 minutos">+30 min</button><button type="button" class="rp-min" data-min="45" aria-label="Registrar 45 minutos">+45 min</button><button type="button" class="rp-min" data-min="60" aria-label="Registrar 1 hora">+1 h</button><button type="button" class="rp-min" data-min="90" aria-label="Registrar 1 hora y 30 minutos">+1 h 30</button><button type="button" class="rp-min" data-min="120" aria-label="Registrar 2 horas">+2 h</button><button type="button" class="rp-min" data-min="180" aria-label="Registrar 3 horas">+3 h</button><button type="button" class="rp-min" data-min="240" aria-label="Registrar 4 horas">+4 h</button></div>';
       b.addEventListener("click", ev => {
         const x = ev.target.closest("button"); if (!x) return;
         if (x.classList.contains("rp-tipo")) { const ks = V8_TIPOS.map(q => q[0]), n = ks[(ks.indexOf(vvTipo()) + 1) % ks.length]; lsSet(VV_K, n); vvPintarBarra(); }
         else if (x.classList.contains("rp-min")) { const t = vvTipo(), m = Number(x.dataset.min); if (qrGuardar(t, m, "")) vvPintarBarra(); }
-        else if (x.classList.contains("rp-cron")) vvCron();
       });
       pie.appendChild(b);
     }
@@ -5136,14 +5132,23 @@
     return null;
   }
   function vvDelta(x, corto) { const d = x.total - x.prev; if (!x.prev && !x.total) return ""; const t = !d ? "= que " + x.vs : (d > 0 ? "▲ " : "▼ ") + v8Hm(Math.abs(d)) + " vs " + x.vs; return corto && t.length > 17 ? t.split(" vs ")[0] : t; }
+  /* Cambia el texto del propio globo (sin capas encima: más seguro en Safari). Guarda el original para volver al mes. */
   function vvAplicarPeriodo() {
     const c = document.querySelector(".orbita-centro"); if (!c) return;
-    let w = c.querySelector(".vv-per-v27675");
-    if (VV.per === "mes") { if (w) { w.remove(); c.removeAttribute("data-vv-per"); if (c.dataset.vvEt) { c.setAttribute("aria-label", c.dataset.vvEt); delete c.dataset.vvEt; } } return; }
-    const x = vvPeriodo(VV.per, new Date()); if (!x) return;
-    if (!c.dataset.vvEt) c.dataset.vvEt = c.getAttribute("aria-label") || "";
-    if (!w) { w = document.createElement("div"); w.className = "vv-per-v27675"; w.innerHTML = "<strong></strong><span></span><em></em>"; c.appendChild(w); }
-    c.setAttribute("data-vv-per", VV.per); vvSet(w.querySelector("strong"), v8Hm(x.total)); vvSet(w.querySelector("span"), x.et); vvSet(w.querySelector("em"), vvDelta(x, true));
+    const st = c.querySelector(":scope > strong"), sp = c.querySelector(":scope > span");
+    if (VV.per === "mes") {
+      if (c.hasAttribute("data-vv-per")) {
+        if (st && c.dataset.vvS !== undefined) vvSet(st, c.dataset.vvS); if (sp && c.dataset.vvP !== undefined) vvSet(sp, c.dataset.vvP);
+        if (sp) { sp.style.removeProperty("white-space"); sp.style.removeProperty("text-align"); } c.removeAttribute("data-vv-per"); delete c.dataset.vvS; delete c.dataset.vvP;
+        if (c.dataset.vvEt !== undefined) { c.setAttribute("aria-label", c.dataset.vvEt); delete c.dataset.vvEt; }
+      }
+      const w0 = c.querySelector(".vv-per-v27675"); if (w0) w0.remove(); return;
+    }
+    if (!st || !sp) return; const x = vvPeriodo(VV.per, new Date()); if (!x) return;
+    if (!c.hasAttribute("data-vv-per")) { c.dataset.vvS = st.textContent; c.dataset.vvP = sp.textContent; c.dataset.vvEt = c.getAttribute("aria-label") || ""; }
+    const old = c.querySelector(".vv-per-v27675"); if (old) old.remove();
+    const d = vvDelta(x, true).split(" vs ")[0];
+    if (c.getAttribute("data-vv-per") !== VV.per) c.setAttribute("data-vv-per", VV.per); vvSet(st, v8Hm(x.total)); vvSet(sp, x.et + (d ? "\n" + d : "")); sp.style.setProperty("white-space", "pre", "important"); sp.style.setProperty("text-align", "center", "important");
     vvAttr(c, "aria-label", "Total " + x.et + ": " + v8Hm(x.total) + (vvDelta(x) ? ", " + vvDelta(x) : ""));
   }
   function vvCiclo() { VV.per = VV_PER[(VV_PER.indexOf(VV.per) + 1) % VV_PER.length]; vvAplicarPeriodo(); }
@@ -5191,7 +5196,6 @@
       if (reg.creadoEn !== reg.modificadoEn || Date.now() - (Date.parse(reg.creadoEn) || 0) > 8000) return;
       VV.pend = { min: Number(reg.minutos) || 0, tipo: v9Tipo(reg), t: Date.now() }; vvSiInicio(); setTimeout(vvPintarBarra, 100);
     });
-    setInterval(() => { if (!document.hidden && vvInicio()) vvPintarBarra(); }, 1000);
     window.MiServicioV27675 = { vvMover, vvBarra, vvCron, vvCelebrar, vvDia, vvPeriodo, vvDelta, vvCiclo, vvHabla, vvTipo, vvPer: () => VV.per };
   }
 

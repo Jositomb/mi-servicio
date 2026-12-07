@@ -15391,7 +15391,7 @@ button.sr-dia:focus-visible{outline:2px solid var(--app-fuerte,#0a84ff);outline-
 .vv-dia-fila i{width:14px;height:14px;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .vv-dia-fila small{grid-column:2/4;opacity:.75;overflow-wrap:anywhere}
 .vv-dia-add{display:block;margin:0 0 6px!important}
-.orbita-centro[data-vv-per]>strong,.orbita-centro[data-vv-per]>span{display:none!important}
+
 .vv-per-v27675{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;pointer-events:none;animation:vvEntra27675 .35s ease both}
 .vv-per-v27675 strong,.vv-per-v27675 span{position:static!important;transform:none!important;inset:auto!important;display:block!important}
 .vv-per-v27675 em{font-style:normal;font-size:9px;opacity:.85;max-width:84%;line-height:1.15}
@@ -15410,3 +15410,15 @@ button.sr-dia:focus-visible{outline:2px solid var(--app-fuerte,#0a84ff);outline-
 html body:not(#bta):not(#btb) .orbita-centro .vv-per-v27675 strong:not(#btc){font-size:13px!important;line-height:1.1!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;text-shadow:none}
 html body:not(#bta):not(#btb) .orbita-centro .vv-per-v27675 span:not(#btc){font-size:8.5px!important;line-height:1.1!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
 html body:not(#bta):not(#btb) .orbita-centro .vv-per-v27675 em:not(#btc){font-size:8px!important;line-height:1.1!important;margin:1px 0 0!important}
+
+/* V27675b · barra rápida: todas las opciones de tiempo en una fila deslizable */
+.rapido-v27675 .rp-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 2px}
+.rapido-v27675 .rp-chips::-webkit-scrollbar{display:none}
+.rapido-v27675 .rp-chips .rp-min{flex:0 0 auto;scroll-snap-align:start;min-width:64px}
+.rapido-v27675 .rp-tipo{flex:0 0 auto;max-width:42%}
+
+/* V27676 · el periodo del globo cambia el texto original (sin capa superpuesta) */
+.orbita-centro[data-vv-per]>strong{font-size:14px!important;line-height:1.1!important;white-space:nowrap!important}
+.orbita-centro[data-vv-per]>span{white-space:pre-line!important;font-size:8.5px!important;line-height:1.15!important;text-align:center!important}
+html body:not(#bta):not(#btb) .orbita-centro[data-vv-per]>span:not(#btc){white-space:pre-line!important;font-size:8.5px!important;line-height:1.2!important;text-align:center!important;max-width:92%!important;overflow:visible!important;margin:0 auto!important}
+html body:not(#bta):not(#btb) .orbita-centro[data-vv-per]>strong:not(#btc){font-size:14px!important;white-space:nowrap!important}

@@ -409,3 +409,14 @@ V276-27675 · Inicio más vivo e interactivo
   (encaje de Inicio, hitos, etc.) lo ignoran, así que no provoca recálculos en cadena.
 - No se tocan datos, claves ni copias de seguridad. Nueva clave local:
   miServicio.rapidoTipoV27675 (actividad elegida en la barra; no se guarda en la copia).
+
+V276-27676 · Barra rápida de Inicio: sin cronómetro, con todas las opciones de tiempo
+- Se quita el botón de cronómetro de la barra de Inicio (el cronómetro sigue en Registrar, en el
+  acceso directo de la pantalla de inicio y en la isla cuando está en marcha).
+- La barra ofrece +15 min, +30 min, +45 min, +1 h, +1 h 30, +2 h, +3 h y +4 h en una fila que se
+  desliza con el dedo; la actividad queda fija a la izquierda. Ya no se repinta cada segundo.
+- Sin cambios en datos ni copias. Probado solo en Chromium.
+- Globo central (V27676): al tocarlo se quedaba en blanco en el iPhone de la persona usuaria. No se pudo
+  reproducir en Chromium. Se sospecha de la capa superpuesta animada que usaba para mostrar hoy/semana/año;
+  ahora se cambia directamente el texto del propio globo (sin capa nueva ni animación) y se restaura el
+  original al volver al mes. Pendiente de confirmar en iPhone real.

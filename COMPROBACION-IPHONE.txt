@@ -67,3 +67,6 @@ V276-27675 · Inicio más vivo (probado solo en Chromium; NO probado en iPhone/i
  6. Toca el globo central varias veces (hoy/semana/año/mes) y al personaje.
  7. Desliza la curiosidad con el dedo (izquierda/derecha) y comprueba que no cambia de pestaña.
  8. Modo oscuro y iPad en horizontal: revisa que la barra no se corta.
+
+V276-27676: en Inicio, desliza la fila de tiempos (+15 min … +4 h) con el dedo y comprueba que
+no cambia de pestaña y que cada botón guarda lo que dice (con «Deshacer»).
