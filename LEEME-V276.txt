@@ -509,3 +509,8 @@ V276-27685 · Registrar, Plan e Historial más sencillos
 - Historial: filtros en una fila deslizable; sin la etiqueta «Buscar en Historial».
 - Ajustes y Datos: sin cambios (ya estaban en 4 grupos y 3 bloques).
 - Datos, claves y copias: sin cambios.
+
+V276-27686 · Tiempos de 1 a 6 h
+- Pulsación larga en los globos de Inicio: opciones 1, 2, 3, 4, 5 y 6 h (antes 30 min, 1 h, 1 h 30, 2 h), en 2 filas de 3.
+- Registrar: atajos +1 h … +6 h (antes +30 min … +4 h), en 2 filas de 3. Se sigue pudiendo escribir minutos exactos.
+- La pantalla de edición de un registro (Historial) conserva sus atajos de siempre.

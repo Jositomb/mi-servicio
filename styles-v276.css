@@ -15939,3 +15939,7 @@ html body:not(#bta):not(#btb) .buscar-historial-v260>label:not(#btc){display:non
 html body:not(#bta):not(#btb) #vista-historial .filtros-historial:not(#btc){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding:2px 0!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 html body:not(#bta):not(#btb) #vista-historial .filtros-historial::-webkit-scrollbar{display:none}
 html body:not(#bta):not(#btb) #vista-historial .filtro-historial:not(#btc){flex:0 0 auto!important;min-height:0!important;height:38px!important;padding:0 14px!important}
+
+/* V27686 · pulsación larga y atajos de Registrar: de 1 a 6 h */
+html body:not(#bta):not(#btb) .qr-chips:not(#btc){grid-template-columns:repeat(3,1fr)!important}
+html body:not(#bta):not(#btb) #vista-registrar .atajos-tiempo:not(#btc){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}

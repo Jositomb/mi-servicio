@@ -96,3 +96,5 @@ V276-27684: reescribe tu lema entero en Ajustes y comprueba que sale completo ba
 
 V276-27685: Registrar: toca «Escríbelo o díctalo» y comprueba que se abre y puedes dictar; guarda un registro de prueba.
 Plan: comprueba «Ver mes completo ›» y volver; Historial: desliza los filtros de lado a lado.
+
+V276-27686: pulsación larga en un globo: deben salir 1 h a 6 h; en Registrar, atajos +1 h a +6 h.

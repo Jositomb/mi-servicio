@@ -1761,7 +1761,7 @@
   }
 
   /* 24c · Gestos: pulsación larga en un globo y deslizar entre pestañas */
-  const GS_K = "miServicio.gestosV27633", GS_VISTAS = ["inicio", "registrar", "plan", "metaanual", "historial", "estadisticas"], QR_MINS = [30, 60, 90, 120];
+  const GS_K = "miServicio.gestosV27633", GS_VISTAS = ["inicio", "registrar", "plan", "metaanual", "historial", "estadisticas"], QR_MINS = [60, 120, 180, 240, 300, 360];
   function gsActivo() { try { return localStorage.getItem(GS_K) !== "0"; } catch (e) { return true; } }
   let qrTs = 0;
   function qrCerrar() { const o = $("qrV27633"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
