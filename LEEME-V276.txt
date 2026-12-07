@@ -456,3 +456,11 @@ V276-27679 · Simplificar
   Ajustes → Personalizar (lista de secciones; la barra rápida en «Tarjetas de Inicio»). Se ocultan una sola
   vez (clave miServicio.simplificarV27679); si las vuelves a mostrar, se respeta tu elección.
 - Datos, claves y copias de seguridad sin cambios.
+
+V276-27680 · Pantalla de rescate
+- Si tras abrir la app (icono de la pantalla de inicio) no llegan a cargar los scripts principales —por ejemplo
+  al actualizar, cuando se mezclan archivos de dos versiones— a los 3 s aparece una pantalla «Mi Servicio no ha
+  arrancado bien» con «Reparar y volver a abrir» (da de baja el service worker y borra la caché de la app; NO toca
+  los registros) y «Solo recargar». En un arranque normal no aparece nunca.
+- Importante en iPhone/iPad: el icono de inicio tiene su propio almacenamiento. No lo borres para «arreglarlo» sin
+  antes tener una copia de seguridad.

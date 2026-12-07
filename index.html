@@ -105,7 +105,7 @@
 </style>
 
     <meta name="mi-servicio-version" content="V276">
-<meta name="mi-servicio-build" content="V276-27679">
+<meta name="mi-servicio-build" content="V276-27680">
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V276" data-ambiente="cristal" data-firma="oceano">
 <script>/* V27627: apariencia clara/oscura/automática. Fuerza o libera las reglas prefers-color-scheme por CSSOM. */
@@ -1474,5 +1474,28 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 </div>
 
+<script id="rescateV27680">(function(){
+  function revisar(){
+    try{
+      if(typeof window.seleccionarVista==="function"&&window.MiServicioV27678)return;
+      if(document.getElementById("rescateV27680"+"Caja"))return;
+      var e="";try{var l=JSON.parse(localStorage.getItem("miServicio.erroresV273")||"[]");if(l&&l.length){var u=l[0];e=String((u&&(u.m||u.mensaje||u.msg))||JSON.stringify(u)).slice(0,160);}}catch(x){}
+      var d=document.createElement("div");d.id="rescateV27680Caja";
+      d.setAttribute("style","position:fixed;inset:0;z-index:2147483647;background:#f2f2f7;color:#111;display:flex;align-items:center;justify-content:center;padding:24px;font:16px -apple-system,system-ui,sans-serif");
+      d.innerHTML='<div style="max-width:380px;text-align:center"><div style="font-size:44px">🛠️</div><h2 style="margin:8px 0">Mi Servicio no ha arrancado bien</h2><p style="line-height:1.4;color:#444">Tus registros siguen guardados en este dispositivo. Suele pasar justo después de actualizar, cuando se mezclan archivos de dos versiones.</p><button id="rescateReparar" style="width:100%;margin:10px 0 6px;padding:14px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:700 17px -apple-system,system-ui,sans-serif">Reparar y volver a abrir</button><button id="rescateRecargar" style="width:100%;padding:12px;border:0;background:transparent;color:#0a84ff;font:600 16px -apple-system,system-ui,sans-serif">Solo recargar</button><p style="font-size:12px;color:#777;margin-top:10px">Reparar borra solo los archivos guardados de la aplicación (caché), no tus registros.'+(e?"<br>Error: "+e.replace(/[<>&]/g,""):"")+'</p></div>';
+      document.body.appendChild(d);
+      document.getElementById("rescateRecargar").onclick=function(){location.reload();};
+      document.getElementById("rescateReparar").onclick=function(){
+        var t=this;t.textContent="Reparando…";t.disabled=true;
+        var p=[];
+        try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}));}catch(x){}
+        try{if(window.caches&&caches.keys)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));}));}catch(x){}
+        Promise.all(p).catch(function(){}).then(function(){location.replace(location.pathname+"?r="+Date.now());});
+      };
+    }catch(x){}
+  }
+  function programar(){setTimeout(revisar,3000);}
+  if(document.readyState==="complete")programar();else window.addEventListener("load",programar,{once:true});
+})();</script>
 </body>
 </html>
