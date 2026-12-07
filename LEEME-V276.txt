@@ -472,3 +472,15 @@ V276-27681 · Rescate de datos
 - sw.js: las navegaciones a recuperar.html van siempre a la red (no se sirve index.html).
 - La pantalla de rescate (si la app no arranca) incluye «Guardar copia de mis datos primero».
 - En iPhone/iPad el icono de inicio y Safari guardan datos por separado.
+
+V276-27682 · Quitar lo que estaba oculto (simplificar)
+- Se ha quitado de la pantalla, definitivamente, lo que en V27679 solo se ocultaba: barra de registro rápido de Inicio,
+  «Mi cielo», «Reloj de tus horas», «Pregúntale a tu app», Etiquetas, Pasar datos a otro dispositivo,
+  Atajos de iPhone y Siri (sección de Ajustes) y Modo visita/vista rápida. Ya no se crean ni se muestran.
+- Se mantiene: las 6 pestañas (Inicio, Registrar, Plan, Meta, Historial, Datos) y todo lo demás.
+- NO se ha tocado ningún dato: registros, preferencias, copias JSON y claves de almacenamiento son los mismos.
+  Las copias de seguridad anteriores se importan igual.
+- Se mantienen las acciones por URL (?accion=...) y los accesos directos del manifest.
+- Código: la creación de esas pantallas se corta al principio de cada función (return). El código interno sin uso
+  se deja a propósito para no romper nada; se puede limpiar más adelante.
+- Personalizar ya no lista las 7 secciones quitadas.

@@ -85,3 +85,6 @@ que «Tus datos» y OneDrive se despliegan al tocarlos. Prueba a volver a mostra
 
 V276-27681: abre .../recuperar.html en Safari y comprueba que cuenta tus registros; descarga la copia.
 Si usas el icono de inicio y la app no arranca, la pantalla de rescate trae el botón de copia.
+
+V276-27682: comprueba en iPhone/iPad que Inicio, Registrar, Plan, Meta, Historial y Datos abren y que Ajustes ya no
+muestra Etiquetas, Pasar datos, Atajos ni Modo visita. Comprueba que tus registros siguen. (Probado solo en Chromium.)

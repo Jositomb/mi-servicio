@@ -2237,14 +2237,7 @@
     { g: "Datos", id: "diasfuertes", t: "Tus días fuertes", s: "#diasFuertesV27644" },
     { g: "Datos", id: "comparar", t: "Comparar dos meses", s: "#compararMesesV202" },
     { g: "Datos", id: "evolucion", t: "Evolución", s: "#statsEvolucionV183" },
-    { g: "Datos", id: "cielo", t: "Mi cielo", s: "#cieloAccesoV27669" },
-    { g: "Datos", id: "reloj", t: "Reloj de tus horas", s: "#relojAccesoV27671" },
-    { g: "Datos", id: "pregunta", t: "Pregúntale a tu app", s: "#preguntaV27668" },
     { g: "Meta", id: "metaanual", t: "Meta anual", s: "#metaDetalleV260" },
-    { g: "Ajustes", id: "etiquetasaj", t: "Etiquetas", s: "#etiquetasAjV27654" },
-    { g: "Ajustes", id: "transferenciaaj", t: "Pasar datos a otro dispositivo", s: "#transferenciaAjV27655" },
-    { g: "Ajustes", id: "atajosaj", t: "Atajos de iPhone y Siri", s: "#atajosAjV27657" },
-    { g: "Ajustes", id: "visitaaj", t: "Modo visita y vista rápida", s: "#visitaAjV27659" }
   ];
   function scLeer() {
     let o = []; try { o = JSON.parse(localStorage.getItem(SC_K) || "[]"); } catch (e) { o = []; }
@@ -2255,7 +2248,7 @@
   function scSimplificar() {
     try {
       if (localStorage.getItem("miServicio.simplificarV27679")) return;
-      const nuevos = ["cielo", "reloj", "pregunta", "etiquetasaj", "transferenciaaj", "atajosaj", "visitaaj"];
+      const nuevos = [];
       const l = scLeer(); nuevos.forEach(i => { if (!l.includes(i)) l.push(i); }); scGuardar(l);
       let ini = {}; try { ini = JSON.parse(localStorage.getItem(INI_K) || "{}") || {}; } catch (e) { ini = {}; }
       ini.rapido = false; localStorage.setItem(INI_K, JSON.stringify(ini));
@@ -2940,7 +2933,7 @@
   /* 45 · V27654 · Gestor de etiquetas · tendencia de 12 meses · novedades · aviso de espacio */
   /* --- Gestor de etiquetas (Ajustes › Datos) --- */
   const EG_OK = /^[\p{L}\p{N}_-]{2,24}$/u;
-  function egCrear() {
+  function egCrear() { return; /* V27682: función quitada (ya no crea nada) */
     const v = $("vista-ajustes"); if (!v || $("etiquetasAjV27654")) return;
     const d = document.createElement("details"); d.id = "etiquetasAjV27654"; d.className = "ajustes-acordeon-v179 etq-aj-v27654";
     d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">#</span><span class="ajustes-acordeon-titulo">Etiquetas</span><small class="aj-resumen-v27629"></small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="etq-cuerpo-v27654"><p class="etq-ayuda-v27654">Las etiquetas son las palabras con # que escribes en las notas. Aquí puedes renombrarlas, fusionarlas o quitarles la almohadilla en todos los registros a la vez. «Quitar» deja la palabra en la nota.</p><div id="listaEtiquetasV27654" role="list"></div></div>';
@@ -3455,7 +3448,7 @@
       QR.raf = requestAnimationFrame(bucle); wlPedir();
     } catch (e) { const p = o.querySelector(".qt-prog"); if (p) p.textContent = "No se pudo abrir la cámara. Revisa el permiso de la cámara para esta página en los ajustes del dispositivo."; }
   }
-  function qrCrearAjustes() {
+  function qrCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
     const v = $("vista-ajustes"); if (!v || $("transferenciaAjV27655")) return;
     const d = document.createElement("details"); d.id = "transferenciaAjV27655"; d.className = "ajustes-acordeon-v179 qt-aj-v27655";
     d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">📲</span><span class="ajustes-acordeon-titulo">Pasar datos a otro dispositivo</span><small class="aj-resumen-v27629">sin nube</small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="qt-cuerpo"><p class="ayuda-fondo-clima-v260">Pasa tus registros de iPhone a iPad (o al revés) con la cámara, sin internet ni cuentas. El dispositivo que recibe te enseñará un resumen antes de cambiar nada y guardará antes una copia de lo que tenía.</p><div class="qt-botones"><button type="button" id="qrEnviarV27655" class="boton-secundario">📤 Enviar</button><button type="button" id="qrRecibirV27655" class="boton-secundario">📥 Recibir</button></div></div>';
@@ -3518,7 +3511,7 @@
     atIr("registrar");
     setTimeout(() => { if (r.guardar) atHoja(r); else frRellenar(r); }, 450); return true;
   }
-  function atCrearAjustes() {
+  function atCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
     const v = $("vista-ajustes"); if (!v || $("atajosAjV27657")) return;
     const base = AT_BASE(), ej = [["Registrar 1 hora de ministerio (pide confirmar)", base + "?accion=registrar&tipo=ministerio&min=60&guardar=1"], ["Registrar con una frase", base + "?accion=frase&guardar=1&texto=ayer%201%20h%2030%20ministerio"], ["Empezar el cronómetro a pantalla completa", base + "?accion=cronometro&pantalla=1"]];
     const d = document.createElement("details"); d.id = "atajosAjV27657"; d.className = "ajustes-acordeon-v179 at-aj-v27657";
@@ -3663,7 +3656,7 @@
     VS.t = setInterval(() => { if (!document.hidden) vsPintar(); }, 30000);
     setTimeout(() => { const b = o.querySelector(".vs-cerrar"); if (b) b.focus(); }, 60);
   }
-  function vsCrearAjustes() {
+  function vsCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
     const v = $("vista-ajustes"); if (!v || $("visitaAjV27659")) return;
     const base = AT_BASE(), ej = [["Abrir el modo Visita", base + "?accion=visita"], ["Abrir la vista rápida de hoy", base + "?accion=widget"]];
     const d = document.createElement("details"); d.id = "visitaAjV27659"; d.className = "ajustes-acordeon-v179 at-aj-v27657";
@@ -4532,7 +4525,7 @@
     if (/cuantas horas|cuanto tiempo|cuantos minutos|horas|tiempo|minutos|total|llevo|he hecho|hice|acumul/.test(q)) return { ok: true, msg: L.length ? v8Hm(tot) + " en " + dias.size + (dias.size === 1 ? " día." : " días.") : "0 min: no hay registros con esas condiciones.", extra: entendido };
     return { ok: false, msg: "No he entendido esa pregunta. Puedo contestar sobre horas, días con actividad, número de registros, medias, mejor mes/día/semana, con quién sales más y primer o último registro, con periodos como «este mes», «el año pasado» u «octubre», y filtros por actividad, compañero o día de la semana." };
   }
-  function pqPintar() {
+  function pqPintar() { return; /* V27682: función quitada (ya no crea nada) */
     const vista = $("vista-estadisticas"); if (!vista) return;
     let d = $("preguntaV27668"); if (d) return;
     const ref = $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
@@ -4717,7 +4710,7 @@
     czRango(rango || "ano"); if (!movReducido()) CZ.raf = requestAnimationFrame(czBucle); try { o.querySelector(".cz-x").focus({ preventScroll: true }); } catch (e) {}
     isPintar();
   }
-  function czAcceso() {
+  function czAcceso() { return; /* V27682: función quitada (ya no crea nada) */
     if (!$("vista-estadisticas") || $("cieloAccesoV27669")) return;
     const ref = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
     const b = document.createElement("button"); b.type = "button"; b.id = "cieloAccesoV27669"; b.className = "cz-acceso";
@@ -4878,7 +4871,7 @@
     document.addEventListener("keydown", rhTecla);
     document.body.appendChild(o); document.body.classList.add("rh-abierto-v27671"); try { o.querySelector(".rh-x").focus({ preventScroll: true }); } catch (e) {}
   }
-  function rhAcceso() {
+  function rhAcceso() { return; /* V27682: función quitada (ya no crea nada) */
     if (!$("vista-estadisticas") || $("relojAccesoV27671")) return;
     const ref = $("cieloAccesoV27669"); let donde, pos;
     if (ref) { donde = ref; pos = "afterend"; } else { const r2 = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!r2) return; donde = r2; pos = "beforebegin"; }
@@ -5092,7 +5085,7 @@
     const b = $("cronIniciarV264"); if (b) b.click();
     setTimeout(() => { vvPintarBarra(); if (ciEstado()) ciAbrir(); }, 250);
   }
-  function vvBarra() {
+  function vvBarra() { return; /* V27682: función quitada (ya no crea nada) */
     const pie = document.querySelector(".inicio-pie-v260"); if (!pie) return;
     let b = $("rapidoV27675");
     if (!b) {

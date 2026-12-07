@@ -15874,3 +15874,6 @@ html body:not(#bta):not(#btb) #seguridadDatosV260.aj-abierto-v27649>h2:not(#btc)
 html body:not(#bta):not(#btb) #seguridadDatosV260.aj-datos-v27679:not(.aj-abierto-v27649)>p:not(:first-of-type){display:none!important}
 html body:not(#bta):not(#btb) #oneDriveSeccionV260.aj-compacto-v27649:not(.aj-abierto-v27649) #onedrivePanel>*:not(.onedrive-cabecera):not(#btc){display:none!important}
 html[data-ini-sin-frase-v27636] body:not(#bta):not(#btb) #vista-inicio .inicio-resumen-grid>.seccion-frase-animo:not(#btc){display:none!important}
+
+/* V27682 · sin barra rápida: el pie de Inicio no ocupa sitio */
+html body:not(#bta):not(#btb) .inicio-pie-v260:not(#btc){display:none!important}
