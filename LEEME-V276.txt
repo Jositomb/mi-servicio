@@ -500,3 +500,12 @@ V276-27684 · Fecha y lema
   hay que volver a escribirlo entero en Ajustes (lo guardado quedó cortado y no se puede recuperar).
 - La tarjeta de la fecha/lema de Inicio es solo informativa: al tocarla no hace nada (sin flecha). El calendario
   sigue en la pestaña Plan.
+
+V276-27685 · Registrar, Plan e Historial más sencillos
+- Registrar: «Escríbelo o díctalo» empieza plegado (un toque lo abre y pone el cursor); «Igual que ayer» más compacto.
+- Plan: el calendario muestra por defecto solo la semana de hoy. «Ver mes completo ›» abre el mes con su navegación y la
+  vista Agenda; «Ver solo esta semana» vuelve. La elección se recuerda (miServicio.planMesCompletoV27685, solo una
+  preferencia de pantalla, no va en datos). El buscador del calendario se ha ocultado (sigue el de Historial).
+- Historial: filtros en una fila deslizable; sin la etiqueta «Buscar en Historial».
+- Ajustes y Datos: sin cambios (ya estaban en 4 grupos y 3 bloques).
+- Datos, claves y copias: sin cambios.

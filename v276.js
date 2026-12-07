@@ -3464,8 +3464,8 @@
   function navMedir() { const n = document.querySelector("nav.barra-navegacion"); if (n) { const h = Math.round(n.getBoundingClientRect().height); if (h > 30) document.documentElement.style.setProperty("--nav-real-v27656", h + "px"); } }
   function wowInstalar() {
     escInstalar(); atCrearAjustes(); caInstalar(); esgInstalar(); setTimeout(atEjecutar, 900); navMedir(); window.addEventListener("resize", navMedir); window.addEventListener("orientationchange", () => setTimeout(navMedir, 300));
-    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar();
-    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar(); };
+    frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); vsCrearAjustes(); mdInstalar(); mcInstalar(); edInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar(); s85Instalar();
+    const re = () => { frInstalar(); ciInstalar(); cuInstalarCuriosidad(); qrCrearAjustes(); atCrearAjustes(); caInstalar(); vsCrearAjustes(); mcInstalar(); v64Instalar(); v65Instalar(); v66Instalar(); v67Instalar(); v68Instalar(); v69Instalar(); v70Instalar(); v71Instalar(); v72Instalar(); v73Instalar(); v74Instalar(); s85Instalar(); };
     let pend = false; new MutationObserver(l => { if (l.every(m => { const n = m.target.nodeType === 3 ? m.target.parentNode : m.target; return n && n.closest && n.closest("#rapidoV27675"); })) return; if (!pend) { pend = true; setTimeout(() => { pend = false; re(); }, 200); } }).observe(document.body, { childList: true, subtree: true });
   }
   window.MiServicioV27655 = { atAnalizar, atEjecutar, caDatos, caSvg, esgPintar, frAnalizar, qrFramesDe, qrRecibirTexto, qrTerminarRecepcion, crc32, cuObservaciones, ciAbrir, ciCerrar, qrEnviar, qrRecibir, qtCerrar };
@@ -5282,6 +5282,46 @@
     const vp = $("vista-plan");
     if (vp) new MutationObserver(() => { if (vp.classList.contains("activa")) setTimeout(() => { try { if (typeof actualizarCalendarioInicio === "function") actualizarCalendarioInicio(); } catch (e) {} }, 30); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
   }
+  /* 61 · V27685 · Simplificar: frases plegadas (Registrar) y calendario por semana (Plan) */
+  const S85_K = "miServicio.planMesCompletoV27685";
+  function s85Frases() {
+    const f = $("frasesV27655"); if (!f) return;
+    if (!f.hasAttribute("data-s85")) {
+      f.setAttribute("data-s85", "1"); f.setAttribute("data-plegado-s85", "1");
+      f.addEventListener("click", (e) => {
+        if (!f.hasAttribute("data-plegado-s85")) return;
+        e.preventDefault(); f.removeAttribute("data-plegado-s85");
+        const i = $("fraseCampoV27655"); if (i) setTimeout(() => { try { i.focus(); } catch (x) {} }, 30);
+      });
+    }
+  }
+  function s85Calendario() {
+    const art = document.querySelector("#panelCalendarioInicio .tarjeta-calendario-inicio"), cal = $("calendarioInicio"); if (!art || !cal) return;
+    let b = $("semanaMesV27685");
+    if (!b) {
+      b = document.createElement("button"); b.type = "button"; b.id = "semanaMesV27685"; b.className = "sm-boton-v27685";
+      b.addEventListener("click", () => {
+        const completo = ls(S85_K) === "1";
+        if (completo) { lsDel(S85_K); const a = $("mesActualCalendarioV260"); if (a) a.click(); }
+        else lsSet(S85_K, "1");
+        s85Calendario();
+      });
+      const ref = art.querySelector(".calendario-cabecera"); if (ref) ref.insertAdjacentElement("afterend", b); else art.insertBefore(b, art.firstChild);
+    }
+    const completo = ls(S85_K) === "1";
+    const kids = [...cal.children], hoy = kids.findIndex(e => e.classList.contains("hoy") && !e.classList.contains("calendario-otro-mes-v260"));
+    const semana = !completo && hoy >= 0, fila = Math.floor(hoy / 7);
+    if (semana) { if (art.getAttribute("data-sem-v27685") !== "1") art.setAttribute("data-sem-v27685", "1"); } else if (art.hasAttribute("data-sem-v27685")) art.removeAttribute("data-sem-v27685");
+    kids.forEach((e, i) => { const ocultar = semana && Math.floor(i / 7) !== fila; if (e.classList.contains("fila-oc-v27685") !== ocultar) e.classList.toggle("fila-oc-v27685", ocultar); });
+    const txt = completo ? "Ver solo esta semana" : "Ver mes completo ›";
+    if (b.textContent !== txt) b.textContent = txt;
+    if (!cal.hasAttribute("data-obs-s85")) {
+      cal.setAttribute("data-obs-s85", "1");
+      new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
+    }
+  }
+  function s85Instalar() { s85Frases(); s85Calendario(); }
+
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
   function omClave(d) { return fechaISO(d || new Date()).slice(0, 7); }

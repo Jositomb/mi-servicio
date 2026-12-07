@@ -93,3 +93,6 @@ V276-27683: en Inicio mira que la fecha lleva debajo tu lema entero, que el 20 %
 que «Ver plan» y «Probar escenarios» caben en una línea y que el personaje se ve grande. En Plan, la frase arriba de todo.
 
 V276-27684: reescribe tu lema entero en Ajustes y comprueba que sale completo bajo la fecha, y que tocar la fecha no hace nada.
+
+V276-27685: Registrar: toca «Escríbelo o díctalo» y comprueba que se abre y puedes dictar; guarda un registro de prueba.
+Plan: comprueba «Ver mes completo ›» y volver; Historial: desliza los filtros de lado a lado.

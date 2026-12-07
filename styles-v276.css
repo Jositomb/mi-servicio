@@ -15916,3 +15916,26 @@ html body.inicio-encajado-v260:has(#vista-inicio.activa) #planObjetivoV27668:not
 /* V27684 · la tarjeta de la fecha es solo informativa: no hace nada al tocarla */
 html body:not(#bta):not(#btb) #botonCalendarioInicio:not(#btc){pointer-events:none!important;cursor:default!important}
 html body:not(#bta):not(#btb) #iconoCalendarioInicio:not(#btc){display:none!important}
+
+/* V27685 · Simplificar Registrar, Plan e Historial */
+/* Registrar: «Escríbelo o díctalo» plegado (se abre al tocarlo) */
+html body:not(#bta):not(#btb) #frasesV27655[data-plegado-s85]:not(#btc){padding:10px 14px!important;cursor:pointer}
+html body:not(#bta):not(#btb) #frasesV27655[data-plegado-s85]>:not(label):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #frasesV27655[data-plegado-s85] label:not(#btc){margin:0!important;display:flex!important;align-items:center;justify-content:space-between}
+html body:not(#bta):not(#btb) #frasesV27655[data-plegado-s85] label:not(#btc)::after{content:"›";font-size:22px;opacity:.5}
+/* Registrar: «Igual que ayer» más compacto */
+html body:not(#bta):not(#btb) #igualAyerV27664 .ay-boton:not(#btc){min-height:0!important;padding:7px 12px!important;gap:10px!important}
+html body:not(#bta):not(#btb) #igualAyerV27664 .ay-boton b:not(#btc){font-size:15px!important}
+html body:not(#bta):not(#btb) #igualAyerV27664 .ay-boton small:not(#btc){font-size:12px!important}
+html body:not(#bta):not(#btb) #igualAyerV27664 .ay-boton>span:first-child:not(#btc){transform:scale(.8);transform-origin:left center}
+/* Plan: calendario de una semana (con botón para ver el mes) */
+html body:not(#bta):not(#btb) .fila-oc-v27685:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) .buscar-calendario-v260:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio[data-sem-v27685] :is(.calendario-nav-v260,.calendario-vistas-v260):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio[data-sem-v27685] #calendarioInicio:not(#btc){grid-auto-rows:auto}
+.sm-boton-v27685{display:block;margin:0 0 10px auto;padding:6px 2px;border:0;background:none;color:var(--primary,#2f6fed);font:600 14px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
+/* Historial: más compacto */
+html body:not(#bta):not(#btb) .buscar-historial-v260>label:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-historial .filtros-historial:not(#btc){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding:2px 0!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html body:not(#bta):not(#btb) #vista-historial .filtros-historial::-webkit-scrollbar{display:none}
+html body:not(#bta):not(#btb) #vista-historial .filtro-historial:not(#btc){flex:0 0 auto!important;min-height:0!important;height:38px!important;padding:0 14px!important}
