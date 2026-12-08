@@ -1369,7 +1369,7 @@
   const V9_CLAVES = ["Ministerio", "LDC", "Asambleas", "Otras"];
   function v9Min(r) { try { return typeof minutosRegistroV143 === "function" ? minutosRegistroV143(r) : (Number(r.minutos) || 0); } catch (e) { return 0; } }
   function v9Tipo(r) { const raw = String((r && (r.tipo || r.actividad)) || "ministerio").toLowerCase(); return raw === "asamblea" ? "asambleas" : (raw === "ministerio" || raw === "ldc" || raw === "asambleas") ? raw : "otras"; }
-  function v9Pon(el, prop, val) { if (el && el.style.getPropertyValue(prop) !== String(val)) el.style.setProperty(prop, String(val)); }
+  
   function v9Txt(el, t) { if (el && el.textContent !== t) el.textContent = t; }
   function v9Corto(min) { min = Math.round(min || 0); const h = Math.floor(min / 60), m = min % 60; return h && m ? h + " h " + m : h ? h + " h" : m + " min"; }
 
@@ -2933,72 +2933,12 @@
   /* 45 · V27654 · Gestor de etiquetas · tendencia de 12 meses · novedades · aviso de espacio */
   /* --- Gestor de etiquetas (Ajustes › Datos) --- */
   const EG_OK = /^[\p{L}\p{N}_-]{2,24}$/u;
-  function egCrear() { return; /* V27682: función quitada (ya no crea nada) */
-    const v = $("vista-ajustes"); if (!v || $("etiquetasAjV27654")) return;
-    const d = document.createElement("details"); d.id = "etiquetasAjV27654"; d.className = "ajustes-acordeon-v179 etq-aj-v27654";
-    d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">#</span><span class="ajustes-acordeon-titulo">Etiquetas</span><small class="aj-resumen-v27629"></small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="etq-cuerpo-v27654"><p class="etq-ayuda-v27654">Las etiquetas son las palabras con # que escribes en las notas. Aquí puedes renombrarlas, fusionarlas o quitarles la almohadilla en todos los registros a la vez. «Quitar» deja la palabra en la nota.</p><div id="listaEtiquetasV27654" role="list"></div></div>';
-    v.appendChild(d);
-    d.addEventListener("toggle", () => { if (d.open) egPintar(); });
-    d.addEventListener("click", egClic);
-    d.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".eg-campo")) { e.preventDefault(); const f = e.target.closest("[data-eg-fila]"); if (f) egGuardar(f); } else if (e.key === "Escape" && e.target.matches(".eg-campo")) { egPintar(); } });
-    egResumen();
-  }
-  function egResumen() { const s = document.querySelector("#etiquetasAjV27654 .aj-resumen-v27629"); if (!s) return; const n = etTop(999).length; s.textContent = n === 0 ? "ninguna" : n === 1 ? "1 etiqueta" : n + " etiquetas"; }
-  function egPintar(msg) {
-    const l = $("listaEtiquetasV27654"); if (!l) return;
-    const t = etTop(999); l.textContent = "";
-    if (!t.length) { const p = document.createElement("p"); p.className = "etq-vacio-v27654"; p.textContent = "Todavía no hay etiquetas. Escribe #palabra en una nota para crear una."; l.appendChild(p); }
-    t.forEach((x) => {
-      const f = document.createElement("div"); f.className = "eg-fila-v27654"; f.setAttribute("role", "listitem"); f.dataset.egFila = etNorm(x.t); f.dataset.tag = x.t;
-      f.innerHTML = '<span class="eg-nombre"></span><small class="eg-n"></small><button type="button" data-eg="ren">Renombrar</button><button type="button" data-eg="quit">Quitar</button>';
-      f.querySelector(".eg-nombre").textContent = "#" + x.t; f.querySelector(".eg-n").textContent = x.n + (x.n === 1 ? " vez" : " veces");
-      l.appendChild(f);
-    });
-    if (msg) { const p = document.createElement("p"); p.className = "etq-msg-v27654"; p.setAttribute("role", "status"); p.textContent = msg; l.appendChild(p); }
-    egResumen();
-  }
-  function egClic(e) {
-    const b = e.target.closest("[data-eg]"); if (!b) return;
-    const f = b.closest("[data-eg-fila]"); if (!f) return;
-    const a = b.dataset.eg;
-    if (a === "ren") {
-      f.innerHTML = '<input class="eg-campo campo" type="text" maxlength="25" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nuevo nombre de la etiqueta"><button type="button" data-eg="ok">Guardar</button><button type="button" data-eg="no">Cancelar</button><small class="eg-error" role="alert"></small>';
-      const i = f.querySelector("input"); i.value = "#" + f.dataset.tag; i.focus(); i.select();
-    } else if (a === "no") egPintar();
-    else if (a === "ok") egGuardar(f);
-    else if (a === "quit") egAplicar(f.dataset.egFila, null, f.dataset.tag);
-  }
-  function egGuardar(f) {
-    const i = f.querySelector(".eg-campo"), er = f.querySelector(".eg-error");
-    const nuevo = String(i.value || "").trim().replace(/^#/, "");
-    if (!EG_OK.test(nuevo)) { er.textContent = "Usa de 2 a 24 letras, números, - o _, sin espacios."; i.focus(); return; }
-    if (etNorm(nuevo) === f.dataset.egFila && nuevo === f.dataset.tag) { egPintar(); return; }
-    egAplicar(f.dataset.egFila, nuevo, f.dataset.tag);
-  }
-  function egAplicar(viejaNorm, nuevo, nombreViejo) {
-    const antes = estado.registros, ahora = new Date().toISOString();
-    const destinoExiste = nuevo && etTop(999).some((x) => etNorm(x.t) === etNorm(nuevo) && etNorm(x.t) !== viejaNorm);
-    let n = 0;
-    estado.registros = antes.map((r) => {
-      const nt = String((r && r.notas) || ""); if (nt.indexOf("#") < 0) return r;
-      let cambio = false;
-      const out = nt.replace(ET_RE, (m, t) => { if (etNorm(t) !== viejaNorm) return m; cambio = true; return nuevo ? "#" + nuevo : t; });
-      if (!cambio || out === nt) return r;
-      n++; return { ...r, notas: out, modificadoEn: ahora, sincronizacion: { estado: "pendiente", ultimaSincronizacion: (r.sincronizacion && r.sincronizacion.ultimaSincronizacion) || null } };
-    });
-    if (!n) { estado.registros = antes; egPintar("No había nada que cambiar."); return; }
-    let ok = false; try { ok = guardarRegistros(); } catch (er) {}
-    if (!ok) { estado.registros = antes; egPintar("No se pudo guardar. Tus notas se conservan."); return; }
-    try { actualizarTodaLaInterfaz(); } catch (er) {}
-    const txt = nuevo ? (destinoExiste ? "#" + nombreViejo + " fusionada con #" + nuevo : "#" + nombreViejo + " renombrada a #" + nuevo) + " en " + n + (n === 1 ? " nota" : " notas") : "Quitada la almohadilla de #" + nombreViejo + " en " + n + (n === 1 ? " nota" : " notas");
-    egPintar(txt);
-    avisoV202(txt, () => {
-      const act = estado.registros; estado.registros = antes;
-      let ok2 = false; try { ok2 = guardarRegistros(); } catch (er) {}
-      if (!ok2) { estado.registros = act; avisoV202("No se pudo deshacer."); return; }
-      try { actualizarTodaLaInterfaz(); } catch (er) {} egPintar("Cambio deshecho"); avisoV202("Cambio deshecho");
-    });
-  }
+  function egCrear() { return; /* V27682: función quitada */ }
+  
+  
+  
+  
+  
 
   /* --- Tendencia de 12 meses (Estadísticas › Más) --- */
   const TD_M = ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -3448,13 +3388,7 @@
       QR.raf = requestAnimationFrame(bucle); wlPedir();
     } catch (e) { const p = o.querySelector(".qt-prog"); if (p) p.textContent = "No se pudo abrir la cámara. Revisa el permiso de la cámara para esta página en los ajustes del dispositivo."; }
   }
-  function qrCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
-    const v = $("vista-ajustes"); if (!v || $("transferenciaAjV27655")) return;
-    const d = document.createElement("details"); d.id = "transferenciaAjV27655"; d.className = "ajustes-acordeon-v179 qt-aj-v27655";
-    d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">📲</span><span class="ajustes-acordeon-titulo">Pasar datos a otro dispositivo</span><small class="aj-resumen-v27629">sin nube</small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="qt-cuerpo"><p class="ayuda-fondo-clima-v260">Pasa tus registros de iPhone a iPad (o al revés) con la cámara, sin internet ni cuentas. El dispositivo que recibe te enseñará un resumen antes de cambiar nada y guardará antes una copia de lo que tenía.</p><div class="qt-botones"><button type="button" id="qrEnviarV27655" class="boton-secundario">📤 Enviar</button><button type="button" id="qrRecibirV27655" class="boton-secundario">📥 Recibir</button></div></div>';
-    v.appendChild(d);
-    $("qrEnviarV27655").addEventListener("click", qrEnviar); $("qrRecibirV27655").addEventListener("click", qrRecibir);
-  }
+  function qrCrearAjustes() { return; /* V27682: función quitada */ }
 
   function escInstalar() {
     const K = "miServicio.escenaTamanoV27656", sel = $("escenaTamanoV27656"); let v = "fondo"; try { v = localStorage.getItem(K) === "pequena" ? "pequena" : "fondo"; } catch (e) {}
@@ -3511,15 +3445,7 @@
     atIr("registrar");
     setTimeout(() => { if (r.guardar) atHoja(r); else frRellenar(r); }, 450); return true;
   }
-  function atCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
-    const v = $("vista-ajustes"); if (!v || $("atajosAjV27657")) return;
-    const base = AT_BASE(), ej = [["Registrar 1 hora de ministerio (pide confirmar)", base + "?accion=registrar&tipo=ministerio&min=60&guardar=1"], ["Registrar con una frase", base + "?accion=frase&guardar=1&texto=ayer%201%20h%2030%20ministerio"], ["Empezar el cronómetro a pantalla completa", base + "?accion=cronometro&pantalla=1"]];
-    const d = document.createElement("details"); d.id = "atajosAjV27657"; d.className = "ajustes-acordeon-v179 at-aj-v27657";
-    d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">⚡️</span><span class="ajustes-acordeon-titulo">Atajos de iPhone y Siri</span><small class="aj-resumen-v27629">enlaces</small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="at-cuerpo"><p class="ayuda-fondo-clima-v260">Con la app Atajos puedes crear un botón (o una orden para Siri) que abra Mi Servicio con un registro preparado. Siempre te pide confirmar o lo deja listo para revisar: nunca guarda sin que lo veas.</p><ol class="at-pasos"><li>Abre la app <b>Atajos</b> y crea un atajo nuevo.</li><li>Añade la acción <b>Abrir URL</b> y pega uno de estos enlaces.</li><li>Ponle un nombre (por ejemplo «Registrar una hora»): ese será lo que digas a Siri.</li></ol><div class="at-lista"></div><p class="ayuda-fondo-clima-v260 at-aviso"><b>Importante:</b> iOS puede abrir estos enlaces en Safari en vez de en el icono de la pantalla de inicio. Como Safari guarda sus datos aparte, tus registros no estarían ahí. Prueba el atajo una vez antes de fiarte; si abre Safari, no lo uses.</p></div>';
-    const L = d.querySelector(".at-lista");
-    ej.forEach(([t, u]) => { const f = document.createElement("div"); f.className = "at-item"; f.innerHTML = "<b></b><code></code><button type=\"button\" class=\"boton-secundario\">Copiar enlace</button>"; f.querySelector("b").textContent = t; f.querySelector("code").textContent = u; f.querySelector("button").addEventListener("click", async (ev) => { try { await navigator.clipboard.writeText(u); ev.target.textContent = "✓ Copiado"; } catch (e) { ev.target.textContent = "Mantén pulsado el enlace para copiarlo"; } setTimeout(() => { ev.target.textContent = "Copiar enlace"; }, 2500); }); L.appendChild(f); });
-    v.appendChild(d);
-  }
+  function atCrearAjustes() { return; /* V27682: función quitada */ }
 
   /* --- Camino del año de servicio --- */
   const CA_X = [60, 170, 280];
@@ -3656,16 +3582,7 @@
     VS.t = setInterval(() => { if (!document.hidden) vsPintar(); }, 30000);
     setTimeout(() => { const b = o.querySelector(".vs-cerrar"); if (b) b.focus(); }, 60);
   }
-  function vsCrearAjustes() { return; /* V27682: función quitada (ya no crea nada) */
-    const v = $("vista-ajustes"); if (!v || $("visitaAjV27659")) return;
-    const base = AT_BASE(), ej = [["Abrir el modo Visita", base + "?accion=visita"], ["Abrir la vista rápida de hoy", base + "?accion=widget"]];
-    const d = document.createElement("details"); d.id = "visitaAjV27659"; d.className = "ajustes-acordeon-v179 at-aj-v27657";
-    d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">🖥️</span><span class="ajustes-acordeon-titulo">Modo visita y vista rápida</span><small class="aj-resumen-v27629">pantallas</small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary><div class="at-cuerpo"><p class="ayuda-fondo-clima-v260"><b>Modo visita</b>: pantalla grande y limpia con tu actividad de hoy, globos y racha; mantiene la pantalla encendida. Ideal para dejar el iPad en la mesa. <b>Vista rápida</b>: una tarjeta compacta con lo esencial. Se cierra con ✕ o con doble toque.</p><div class="at-fila"><button type="button" class="boton-guardar" data-vs="visita">Abrir modo visita</button><button type="button" class="boton-secundario" data-vs="widget">Abrir vista rápida</button></div><div class="at-lista"></div><p class="ayuda-fondo-clima-v260">Los enlaces sirven para la app Atajos. Igual que con los demás atajos, si iOS los abre en Safari verás los datos de Safari, no los de la app instalada.</p></div>';
-    d.querySelectorAll("[data-vs]").forEach((b) => b.addEventListener("click", () => vsAbrir(b.dataset.vs)));
-    const L = d.querySelector(".at-lista");
-    ej.forEach(([t, u]) => { const f = document.createElement("div"); f.className = "at-item"; f.innerHTML = "<b></b><code></code><button type=\"button\" class=\"boton-secundario\">Copiar enlace</button>"; f.querySelector("b").textContent = t; f.querySelector("code").textContent = u; f.querySelector("button").addEventListener("click", async (ev) => { try { await navigator.clipboard.writeText(u); ev.target.textContent = "Copiado ✓"; } catch (e) { ev.target.textContent = "Mantén pulsado el enlace"; } setTimeout(() => { ev.target.textContent = "Copiar enlace"; }, 1800); }); L.appendChild(f); });
-    v.appendChild(d);
-  }
+  function vsCrearAjustes() { return; /* V27682: función quitada */ }
 
   /* Medallas con volumen: se inclinan con el dedo o el cursor, giran al tocarlas y brillan al ganar una nueva */
   function mdInstalar() {
@@ -4525,19 +4442,7 @@
     if (/cuantas horas|cuanto tiempo|cuantos minutos|horas|tiempo|minutos|total|llevo|he hecho|hice|acumul/.test(q)) return { ok: true, msg: L.length ? v8Hm(tot) + " en " + dias.size + (dias.size === 1 ? " día." : " días.") : "0 min: no hay registros con esas condiciones.", extra: entendido };
     return { ok: false, msg: "No he entendido esa pregunta. Puedo contestar sobre horas, días con actividad, número de registros, medias, mejor mes/día/semana, con quién sales más y primer o último registro, con periodos como «este mes», «el año pasado» u «octubre», y filtros por actividad, compañero o día de la semana." };
   }
-  function pqPintar() { return; /* V27682: función quitada (ya no crea nada) */
-    const vista = $("vista-estadisticas"); if (!vista) return;
-    let d = $("preguntaV27668"); if (d) return;
-    const ref = $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
-    d = document.createElement("details"); d.id = "preguntaV27668"; d.className = "stats-accordion-v183";
-    d.innerHTML = '<summary><span class="stats-accordion-icono-v183">💬</span><span>Pregúntale a tu app</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><p class="pq-ayuda">Pregunta con tus palabras. Contesto con tus registros, en este dispositivo y sin internet.</p><form class="pq-form" id="formPreguntaV27668"><input type="search" id="textoPreguntaV27668" class="campo" placeholder="¿Cuántas horas llevo este año?" aria-label="Tu pregunta" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><button type="submit" class="boton-guardar">Preguntar</button></form><div class="pq-chips" id="chipsPreguntaV27668"></div><div id="respuestaPreguntaV27668" class="pq-respuesta" role="status" aria-live="polite" hidden><p class="pq-msg"></p><small class="pq-extra"></small></div></div>';
-    ref.parentNode.insertBefore(d, ref.nextSibling);
-    const inp = $("textoPreguntaV27668"), resp = $("respuestaPreguntaV27668");
-    const preguntar = t => { const r = pqResponder(t); resp.hidden = false; resp.dataset.ok = r.ok ? "1" : "0"; resp.querySelector(".pq-msg").textContent = r.msg; const ex = resp.querySelector(".pq-extra"); ex.textContent = r.extra || ""; ex.hidden = !r.extra; };
-    $("formPreguntaV27668").addEventListener("submit", e => { e.preventDefault(); preguntar(inp.value); });
-    const chips = ["¿Cuántas horas llevo este mes?", "¿Cuál fue mi mejor mes?", "¿Cuántos días salí este año?", "¿Con quién salgo más?", "¿Cuál fue mi mejor día?"], cont = $("chipsPreguntaV27668");
-    chips.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "pq-chip"; b.textContent = c; b.addEventListener("click", () => { inp.value = c; preguntar(c); }); cont.appendChild(b); });
-  }
+  function pqPintar() { return; /* V27682: función quitada */ }
   function v68Instalar() { try { paPintar(); pqPintar(); } catch (e) { console.warn("[V27668]", e); } }
   window.MiServicioV27668 = { paCalcular, paAbrir, pqResponder };
 
@@ -4710,13 +4615,7 @@
     czRango(rango || "ano"); if (!movReducido()) CZ.raf = requestAnimationFrame(czBucle); try { o.querySelector(".cz-x").focus({ preventScroll: true }); } catch (e) {}
     isPintar();
   }
-  function czAcceso() { return; /* V27682: función quitada (ya no crea nada) */
-    if (!$("vista-estadisticas") || $("cieloAccesoV27669")) return;
-    const ref = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
-    const b = document.createElement("button"); b.type = "button"; b.id = "cieloAccesoV27669"; b.className = "cz-acceso";
-    b.innerHTML = '<span class="cz-acceso-ico" aria-hidden="true">✨</span><span class="cz-acceso-tx"><b>Mi cielo</b><small>Tus días de servicio convertidos en estrellas</small></span><span aria-hidden="true">›</span>';
-    b.addEventListener("click", () => czAbrir("ano")); ref.parentNode.insertBefore(b, ref);
-  }
+  function czAcceso() { return; /* V27682: función quitada */ }
   function v69Instalar() { try { isInstalar(); czAcceso(); } catch (e) { console.warn("[V27669]", e); } }
   window.MiServicioV27669 = { czDatos, czAbrir, czCerrar, isAvisar, isCron, isFmt };
 
@@ -4871,14 +4770,7 @@
     document.addEventListener("keydown", rhTecla);
     document.body.appendChild(o); document.body.classList.add("rh-abierto-v27671"); try { o.querySelector(".rh-x").focus({ preventScroll: true }); } catch (e) {}
   }
-  function rhAcceso() { return; /* V27682: función quitada (ya no crea nada) */
-    if (!$("vista-estadisticas") || $("relojAccesoV27671")) return;
-    const ref = $("cieloAccesoV27669"); let donde, pos;
-    if (ref) { donde = ref; pos = "afterend"; } else { const r2 = $("preguntaV27668") || $("diasFuertesV27644") || $("statsPeriodoV183"); if (!r2) return; donde = r2; pos = "beforebegin"; }
-    const b = document.createElement("button"); b.type = "button"; b.id = "relojAccesoV27671"; b.className = "rh-acceso";
-    b.innerHTML = '<span class="rh-acceso-ico" aria-hidden="true">🕒</span><span class="rh-acceso-tx"><b>Reloj de tus horas</b><small>A qué hora del día sirves más</small></span><span aria-hidden="true">›</span>';
-    b.addEventListener("click", rhAbrir); donde.insertAdjacentElement(pos, b);
-  }
+  function rhAcceso() { return; /* V27682: función quitada */ }
 
   /* Agitar para deshacer: el aviso con «Deshacer» o, si ya pasó, el último registro borrado hace menos de 5 minutos */
   const SK_K = "miServicio.agitarV27671", SK_UMBRAL = 15, SK_GOLPES = 4, SK = { on: false, golpes: [], ultGolpe: 0, ultAccion: 0, pedido: false };
@@ -5087,7 +4979,7 @@
     vvResumen();
   }
   /* --- barra de acciones rápidas (ocupa el sitio del pie) --- */
-  function vvTiempoCron(e) { const s = Math.floor(Math.max(0, (e.pausado || Date.now()) - e.inicio - (Number(e.pausas) || 0)) / 1000), p = n => String(n).padStart(2, "0"); return Math.floor(s / 3600) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60); }
+  
   function vvPintarBarra() {
     const b = $("rapidoV27675"); if (!b) return; const t = vvTipo();
     vvSet(b.querySelector(".rp-tipo .rp-ic"), VV_IC[t]); vvSet(b.querySelector(".rp-tipo b"), V8_NOMBRE[t]);
@@ -5100,21 +4992,7 @@
     const b = $("cronIniciarV264"); if (b) b.click();
     setTimeout(() => { vvPintarBarra(); if (ciEstado()) ciAbrir(); }, 250);
   }
-  function vvBarra() { return; /* V27682: función quitada (ya no crea nada) */
-    const pie = document.querySelector(".inicio-pie-v260"); if (!pie) return;
-    let b = $("rapidoV27675");
-    if (!b) {
-      b = document.createElement("div"); b.id = "rapidoV27675"; b.className = "rapido-v27675"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Acciones rápidas");
-      b.innerHTML = '<button type="button" class="rp-tipo"><span class="rp-ic" aria-hidden="true"></span><b></b></button><div class="rp-chips" role="group" aria-label="Registrar tiempo"><button type="button" class="rp-min" data-min="15" aria-label="Registrar 15 minutos">+15 min</button><button type="button" class="rp-min" data-min="30" aria-label="Registrar 30 minutos">+30 min</button><button type="button" class="rp-min" data-min="45" aria-label="Registrar 45 minutos">+45 min</button><button type="button" class="rp-min" data-min="60" aria-label="Registrar 1 hora">+1 h</button><button type="button" class="rp-min" data-min="90" aria-label="Registrar 1 hora y 30 minutos">+1 h 30</button><button type="button" class="rp-min" data-min="120" aria-label="Registrar 2 horas">+2 h</button><button type="button" class="rp-min" data-min="180" aria-label="Registrar 3 horas">+3 h</button><button type="button" class="rp-min" data-min="240" aria-label="Registrar 4 horas">+4 h</button></div>';
-      b.addEventListener("click", ev => {
-        const x = ev.target.closest("button"); if (!x) return;
-        if (x.classList.contains("rp-tipo")) { const ks = V8_TIPOS.map(q => q[0]), n = ks[(ks.indexOf(vvTipo()) + 1) % ks.length]; lsSet(VV_K, n); vvPintarBarra(); }
-        else if (x.classList.contains("rp-min")) vvConfirmar(vvTipo(), Number(x.dataset.min));
-      });
-      pie.appendChild(b);
-    }
-    vvPintarBarra();
-  }
+  function vvBarra() { return; /* V27682: función quitada */ }
   /* --- confirmar antes de registrar desde la barra rápida (evita registros sin querer) --- */
   function vvCerrarConf() { const o = $("confV27676"); if (!o) return; o.classList.remove("qr-entra"); setTimeout(() => { if (o.parentNode) o.remove(); }, movReducido() ? 0 : 200); }
   function vvConfirmar(tipo, min) {
@@ -5320,7 +5198,44 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} }
+
+  /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
+  function s89Textos() {
+    const regs = registros().filter(r => Number(r.minutos) > 0), out = [];
+    if (!regs.length) return out;
+    const hoy = new Date(), mes = fechaISO(hoy).slice(0, 7), dia = hoy.getDate(), dm = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+    const mm = regs.filter(r => String(r.fecha).startsWith(mes)).reduce((a, r) => a + Number(r.minutos), 0), ob = objetivo();
+    if (ob > 0) {
+      const dif = mm - ob * dia / dm;
+      out.push(["🎯", Math.abs(dif) < 15 ? "Vas justo al ritmo del mes" : dif > 0 ? "Vas " + fmt(dif) + " por encima del ritmo del mes" : "Te faltan " + fmt(-dif) + " para ir al ritmo del mes"]);
+    } else out.push(["🎯", "Este mes llevas " + fmt(mm)]);
+    const desde = new Date(hoy.getTime() - 90 * 864e5), dsd = fechaISO(desde), porDia = {}, fechas = {};
+    regs.forEach(r => { const f = String(r.fecha).slice(0, 10); if (f < dsd) return; porDia[f] = (porDia[f] || 0) + Number(r.minutos); });
+    const acum = [0, 0, 0, 0, 0, 0, 0], cont = [0, 0, 0, 0, 0, 0, 0];
+    Object.keys(porDia).forEach(f => { const d = new Date(f + "T12:00:00").getDay(); acum[d] += porDia[f]; cont[d]++; });
+    const total = cont.reduce((a, b) => a + b, 0);
+    if (total >= 6) {
+      let mejor = -1, med = 0;
+      for (let d = 0; d < 7; d++) if (cont[d] >= 2 && acum[d] / cont[d] > med) { med = acum[d] / cont[d]; mejor = d; }
+      if (mejor >= 0) out.push(["📅", "Tu día más fuerte: " + ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][mejor] + " (media " + fmt(med) + ")"]);
+    }
+    let n = 0, d = new Date(hoy.getTime()); if (!porDia[fechaISO(d)]) d = new Date(d.getTime() - 864e5);
+    const todas = {}; regs.forEach(r => { todas[String(r.fecha).slice(0, 10)] = 1; });
+    while (todas[fechaISO(d)]) { n++; d = new Date(d.getTime() - 864e5); }
+    if (n >= 2) out.push(["🔥", "Racha de " + n + " días seguidos registrando"]);
+    return out;
+  }
+  function s89Insights() {
+    const ancla = $("segmentoStatsV264"); if (!ancla) return;
+    let c = $("insightsV27689");
+    if (!c) { c = document.createElement("section"); c.id = "insightsV27689"; c.className = "tarjeta insights-v27689"; c.innerHTML = '<h2 class="titulo-bloque-v267">Lo que dicen tus datos</h2><ul></ul>'; ancla.insertAdjacentElement("afterend", c); }
+    const t = s89Textos(), firma = t.map(x => x[1]).join("|");
+    if (c.getAttribute("data-f") === firma) return;
+    c.setAttribute("data-f", firma); c.hidden = !t.length;
+    const ul = c.querySelector("ul"); ul.textContent = "";
+    t.forEach(x => { const li = document.createElement("li"); const i = document.createElement("span"); i.setAttribute("aria-hidden", "true"); i.textContent = x[0]; li.appendChild(i); li.appendChild(document.createTextNode(" " + x[1])); ul.appendChild(li); });
+  }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

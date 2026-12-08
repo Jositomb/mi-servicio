@@ -15996,3 +15996,11 @@ html body:not(#bta):not(#btb) #libretaV276:not(#btc){width:44px!important;height
 html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc) .guardar-registro-v203 .guardado-discreto-v260:not(#bte){position:fixed!important;right:64px!important;bottom:calc(var(--registro-nav-alto,84px) + 8px + 44px + 20px)!important;margin:0!important;white-space:nowrap}
 html body:not(#bta):not(#btb):not(#btd) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) button#guardarRegistroV203.boton-guardar:not(#bte){min-width:0!important;max-width:44px!important;box-sizing:border-box!important;flex:none!important}
 html[data-lado-fab-v27653=izq] body:not(#bta):not(#btb):not(#btd) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) button#guardarRegistroV203.boton-guardar:not(#bte){left:23px!important}
+
+/* V27689 · Datos: «Lo que dicen tus datos» */
+#vista-estadisticas:not([data-seg-v264="resumen"]) #insightsV27689{display:none!important}
+html body:not(#bta):not(#btb) #insightsV27689:not(#btc){padding:12px 14px!important;margin:0 0 12px!important}
+html body:not(#bta):not(#btb) #insightsV27689 h2:not(#btc){font-size:15px!important;margin:0 0 6px!important}
+#insightsV27689 ul{list-style:none;margin:0;padding:0}
+#insightsV27689 li{display:flex;gap:8px;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.3;border-top:1px solid rgba(128,128,128,.18)}
+#insightsV27689 li:first-child{border-top:0}

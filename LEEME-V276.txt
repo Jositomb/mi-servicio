@@ -529,3 +529,13 @@ V276-27688 · Guardar redondo sobre la libreta
 - «Guardar» vuelve a ser un botón redondo, del mismo tamaño que la libreta (44 px), alineado con ella y justo encima
   (10 px de separación), abajo a la derecha (a la izquierda si tienes ese ajuste). Sin texto, con el check de siempre.
 - El resto de V27687 (formulario compacto, escena entera) sigue igual.
+
+V276-27689 · Datos con frases útiles + limpieza interna
+- Datos > Resumen: nueva tarjeta «Lo que dicen tus datos» con hasta 3 líneas calculadas de tus registros:
+  ritmo del mes frente al objetivo (o lo que llevas si no hay objetivo), día de la semana más fuerte (últimos 90 días,
+  con al menos 2 días y 6 días con actividad en total) y racha de días seguidos. Se oculta en Año/Más y si no hay registros.
+  No guarda nada: se calcula al vuelo.
+- Limpieza: eliminado el cuerpo inalcanzable de las 8 funciones anuladas en V27682 y 7 funciones sin ninguna referencia
+  en ningún fichero (herramienta: /home/claude/herr/podar.js; criterio conservador: el nombre aparece 1 sola vez).
+  v276.js pasa de 504,7 KB a 487,8 KB. No se ha tocado nada más.
+- Historial ya agrupa por semana (botón «Semana») y Ajustes ya está en grupos plegados: sin cambios.
