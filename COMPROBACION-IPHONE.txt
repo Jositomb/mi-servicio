@@ -106,3 +106,5 @@ V276-27688: Guardar redondo encima de la libreta; comprueba que guarda y que «G
 
 V276-27689: abre Datos y mira «Lo que dicen tus datos». Recorre las 6 pestañas y Ajustes por si la limpieza interna
 hubiera dejado algo sin funcionar.
+
+V276-27690: Ajustes sin Cápsula del tiempo; Meta con el símbolo 🎯 en lugar del personaje.

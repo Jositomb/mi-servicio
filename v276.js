@@ -4275,6 +4275,7 @@
     });
   }
   function tcAjustes() {
+    return; /* V27690: la Cápsula del tiempo ya no aparece en Ajustes (las ya selladas siguen abriéndose en su fecha) */
     const v = $("vista-ajustes"); if (!v || $("capsulaAjV27667")) return;
     const d = document.createElement("details"); d.id = "capsulaAjV27667"; d.className = "ajustes-acordeon-v179 tc-aj";
     d.innerHTML = '<summary><span class="ajustes-acordeon-icono" aria-hidden="true">⏳</span><span class="ajustes-acordeon-titulo">Cápsula del tiempo</span><small class="aj-resumen-v27629"></small><span class="ajustes-acordeon-flecha" aria-hidden="true">›</span></summary>' +

@@ -539,3 +539,9 @@ V276-27689 · Datos con frases útiles + limpieza interna
   en ningún fichero (herramienta: /home/claude/herr/podar.js; criterio conservador: el nombre aparece 1 sola vez).
   v276.js pasa de 504,7 KB a 487,8 KB. No se ha tocado nada más.
 - Historial ya agrupa por semana (botón «Semana») y Ajustes ya está en grupos plegados: sin cambios.
+
+V276-27690 · Sin Cápsula del tiempo en Ajustes; Meta con símbolo
+- Ajustes ya no muestra «Cápsula del tiempo» (no se puede sellar una nueva). Las cápsulas ya selladas siguen guardadas
+  y, si alguna llega a su fecha, se abre como siempre; datos y copias sin cambios.
+- Meta: en «Cómo vas ahora» el personaje se sustituye por un símbolo 🎯 en una pastilla suave. El resto de pestañas no
+  tenía imágenes grandes. Registrar y el personaje que camina en Inicio se mantienen.
