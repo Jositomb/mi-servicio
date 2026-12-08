@@ -564,3 +564,9 @@ V276-27692 · Toque especial
 - No toca datos ni claves de almacenamiento.
 
 V27692 (corrección): el símbolo del título no se veía en Safari (el relleno transparente del degradado también lo ocultaba) -> relleno propio. Registrar tiene ahora su color (verde) en título y pestaña activa.
+
+V276-27693 · Pulido y solidez
+- Los títulos de Plan, Meta, Historial y Datos usan iconos dibujados (SVG) con el degradado de su color, en lugar de emojis (que Safari pintaba mal).
+- Modo oscuro: la etiqueta de la pestaña activa es clara y legible (antes, naranja o violeta sobre gris).
+- Medición con 2 años simulados (704 registros): la interfaz está lista a ~80 ms y cada cambio de pestaña tarda 40-190 ms en Chromium de escritorio. No se ha optimizado nada porque no hacía falta. En iPhone será más lento: pendiente de medir.
+- Ya existían (no se tocan): deshacer al borrar/editar, vibración al guardar (si el navegador la permite; iPhone suele ignorarla) y celebración al cumplir el objetivo.

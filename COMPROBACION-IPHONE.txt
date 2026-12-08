@@ -117,3 +117,8 @@ V276-27692 · Comprobar en iPhone/iPad
 2. Cada pestaña (Plan, Meta, Historial, Datos) tiene su color en título y pestaña activa; Inicio y Registrar no cambian.
 3. Las cifras grandes se ven redondeadas y las tarjetas entran suavemente.
 4. Modo oscuro: colores legibles. Con "reducir movimiento" no hay animaciones.
+
+V276-27693
+1. Títulos: icono dibujado con color en Plan, Meta, Historial y Datos (modo claro y oscuro).
+2. Modo oscuro: etiqueta de la pestaña activa legible en las 6 pestañas.
+3. Sensación de velocidad al abrir la app y cambiar de pestaña.
