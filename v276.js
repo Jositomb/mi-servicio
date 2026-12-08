@@ -3669,6 +3669,8 @@
   function edPintar() {
     let e = $("escenaDatosV27660"); const v = edVista(), p = estado.preferencias && estado.preferencias.personajeProgreso, T = ESG[p] || ED_EXTRA[p], src = T ? esgSrc(p) : "";
     const foto = ftModo();
+    /* V27691: sin escena del personaje en Historial/Datos (solo la foto de fondo, si el usuario la eligió) */
+    if (!foto) { if (e) e.hidden = true; document.documentElement.removeAttribute("data-escena-datos-v27660"); document.documentElement.removeAttribute("data-escena-datos-tam"); document.documentElement.removeAttribute("data-escena-foto-v27665"); return; }
     if (!edActiva() || !v || (!foto && (!T || !src))) { if (e) e.hidden = true; document.documentElement.removeAttribute("data-escena-datos-v27660"); document.documentElement.removeAttribute("data-escena-datos-tam"); document.documentElement.removeAttribute("data-escena-foto-v27665"); return; }
     if (!e) { e = document.createElement("div"); e.id = "escenaDatosV27660"; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); }
     e.dataset.tam = edTam();
@@ -5199,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5236,6 +5238,40 @@
     c.setAttribute("data-f", firma); c.hidden = !t.length;
     const ul = c.querySelector("ul"); ul.textContent = "";
     t.forEach(x => { const li = document.createElement("li"); const i = document.createElement("span"); i.setAttribute("aria-hidden", "true"); i.textContent = x[0]; li.appendChild(i); li.appendChild(document.createTextNode(" " + x[1])); ul.appendChild(li); });
+  }
+
+  /* 63 · V27691 · Ajustes organizado: menú de 4 secciones (Apariencia, Mis datos, Sincronización, Ayuda) que abren su pantalla */
+  const AJ91 = [
+    { id: "apariencia", ico: "🎨", tit: "Apariencia", els: ["aparienciaV201"], sub: () => { const e = document.querySelector("#aparienciaV201 .aj-resumen-v27629"); return e ? e.textContent.trim() : "Modo, tema y qué se ve"; } },
+    { id: "datos", ico: "💾", tit: "Mis datos", els: ["copiaFilaV27633", "seguridadDatosV260"], sub: () => { const c = document.querySelector("#copiaFilaV27633 .cp-txt"); const t = c && c.lastElementChild ? c.lastElementChild.textContent.trim() : ""; return t || "Copia de seguridad y registros"; } },
+    { id: "sync", ico: "☁️", tit: "Sincronización y copias", els: ["sincronizacionDetalleV260", "oneDriveSeccionV260"], sub: () => { const e = document.querySelector("#sincronizacionDetalleV260 .aj-resumen-v27629, #sincronizacionDetalleV260 summary small"); return e && e.textContent.trim() ? e.textContent.trim() : "OneDrive y calendario"; } },
+    { id: "ayuda", ico: "❓", tit: "Ayuda y versión", els: ["ayudaBreveV260", "acercaV27649"], sub: () => { const e = document.querySelector("#acercaV27649 summary small, #acercaV27649 .aj-resumen-v27629"); return "Guía rápida · " + (e && e.textContent.trim() ? e.textContent.trim() : "versión"); } }
+  ];
+  function aj91Poner(id) {
+    const v = $("vista-ajustes"); if (!v) return;
+    if (!id) { v.removeAttribute("data-aj-sub"); } else {
+      v.setAttribute("data-aj-sub", id);
+      AJ91.find(g => g.id === id).els.forEach(i => { const d = $(i); if (d && d.tagName === "DETAILS" && (id !== "ayuda") && !d.open) d.open = true; });
+      const t = $("ajSubTitV27691"); if (t) t.textContent = AJ91.find(g => g.id === id).ico + " " + AJ91.find(g => g.id === id).tit;
+    }
+    try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
+  }
+  function aj91Instalar() {
+    const v = $("vista-ajustes"); if (!v) return;
+    AJ91.forEach(g => g.els.forEach(i => { const e = $(i); if (e && e.getAttribute("data-ajg") !== g.id) e.setAttribute("data-ajg", g.id); }));
+    let m = $("ajMenuV27691");
+    if (!m) {
+      m = document.createElement("nav"); m.id = "ajMenuV27691"; m.className = "aj-menu-v27691"; m.setAttribute("aria-label", "Secciones de Ajustes");
+      AJ91.forEach(g => { const b = document.createElement("button"); b.type = "button"; b.className = "aj-fila-v27691"; b.setAttribute("data-g", g.id); b.innerHTML = '<span class="aj-ico-v27691" aria-hidden="true"></span><span class="aj-tx-v27691"><b></b><small></small></span><span class="aj-fl-v27691" aria-hidden="true">›</span>'; b.querySelector(".aj-ico-v27691").textContent = g.ico; b.querySelector("b").textContent = g.tit; b.addEventListener("click", () => aj91Poner(g.id)); m.appendChild(b); });
+      const cab = document.createElement("div"); cab.id = "ajSubCabV27691"; cab.className = "aj-subcab-v27691";
+      cab.innerHTML = '<button type="button" class="aj-atras-v27691">‹ Ajustes</button><h2 id="ajSubTitV27691"></h2>'; cab.querySelector("button").addEventListener("click", () => aj91Poner(""));
+      v.insertBefore(cab, v.firstChild);
+      const bu = $("buscarAjustesV27649"); bu && bu.addEventListener("input", () => { if (bu.value.trim() && v.hasAttribute("data-aj-sub")) v.removeAttribute("data-aj-sub"); });
+      new MutationObserver(() => { const a = v.classList.contains("activa"); if (a !== !!v.__aj91a) { v.__aj91a = a; if (a) v.removeAttribute("data-aj-sub"); } }).observe(v, { attributes: true, attributeFilter: ["class"] });
+    }
+    const ref = ($("perfilCabV27629") && (typeof ajxPerfilDet === "function" && ajxPerfilDet() || $("perfilCabV27629")));
+    if (ref && m.previousElementSibling !== ref) ref.insertAdjacentElement("afterend", m);
+    AJ91.forEach(g => { const b = m.querySelector('[data-g="' + g.id + '"] small'); if (b) { const t = g.sub(); if (b.textContent !== t) b.textContent = t; } });
   }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */

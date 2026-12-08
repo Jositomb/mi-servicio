@@ -108,3 +108,6 @@ V276-27689: abre Datos y mira «Lo que dicen tus datos». Recorre las 6 pestaña
 hubiera dejado algo sin funcionar.
 
 V276-27690: Ajustes sin Cápsula del tiempo; Meta con el símbolo 🎯 en lugar del personaje.
+
+V276-27691: Ajustes: entra en cada una de las 4 filas y vuelve con «‹ Ajustes»; prueba el buscador; en Mis datos
+comprueba «Guardar ahora»; en Sincronización y copias, OneDrive y el calendario. Mira Historial y Datos sin la escena.

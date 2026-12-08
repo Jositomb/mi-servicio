@@ -16009,3 +16009,36 @@ html body:not(#bta):not(#btb) #insightsV27689 h2:not(#btc){font-size:15px!import
 html body:not(#bta):not(#btb) #vista-meta .meta-v152-personaje:not(#btc){display:grid!important;place-items:center;width:64px!important;height:64px!important;min-width:64px;border-radius:18px;background:linear-gradient(145deg,rgba(94,156,255,.22),rgba(124,92,230,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 html body:not(#bta):not(#btb) #vista-meta .meta-v152-personaje:not(#btc)::before{content:"🎯";font-size:34px;line-height:1}
 html body:not(#bta):not(#btb) #vista-meta .meta-v152-personaje:not(#btc) img{display:none!important}
+
+/* V27691 · Pestañas homogéneas: símbolo de la pestaña junto al título (Plan, Meta, Historial, Datos) */
+html body:not(#bta):not(#btb) #tituloVista::before{display:none}
+html body:has(#vista-plan.activa) #tituloVista::before,html body:has(#vista-metaanual.activa) #tituloVista::before,html body:has(#vista-historial.activa) #tituloVista::before,html body:has(#vista-estadisticas.activa) #tituloVista::before{display:inline-block!important;margin-right:.32em;font-size:.82em;vertical-align:.03em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+html body:has(#vista-plan.activa) #tituloVista::before{content:"🗓️"}
+html body:has(#vista-metaanual.activa) #tituloVista::before{content:"🎯"}
+html body:has(#vista-historial.activa) #tituloVista::before{content:"🕘"}
+html body:has(#vista-estadisticas.activa) #tituloVista::before{content:"📊"}
+
+/* V27691 · Ajustes organizado en secciones */
+.aj-subcab-v27691{display:none}
+html body:not(#bta):not(#btb) #vista-ajustes:not(.aj-buscando-v27649):not([data-aj-sub]) > :is([data-ajg],.aj-grupo-v27649):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-ajustes.aj-buscando-v27649 #ajMenuV27691:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub] > :not([data-ajg]):not(#ajSubCabV27691):not(#btc){display:none!important}
+#vista-ajustes[data-aj-sub] > #ajSubCabV27691{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+#vista-ajustes[data-aj-sub] > #ajSubCabV27691 h2{margin:0;font-size:20px}
+.aj-atras-v27691{border:0;border-radius:999px;padding:7px 12px;background:rgba(120,120,128,.16);color:var(--primary,#2f6fed);font:600 15px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
+#vista-ajustes[data-aj-sub="apariencia"] > #aparienciaV201 > summary,#vista-ajustes[data-aj-sub="sync"] > #sincronizacionDetalleV260 > summary{display:none!important}
+#vista-ajustes[data-aj-sub] > [data-ajg]{margin-bottom:12px}
+.aj-menu-v27691{display:flex;flex-direction:column;margin:10px 0 14px;border-radius:18px;overflow:hidden;background:var(--tarjeta,rgba(255,255,255,.82));box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 22px rgba(0,0,0,.06)}
+.aj-fila-v27691{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;border-top:1px solid rgba(128,128,128,.16);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:64px}
+.aj-fila-v27691:first-child{border-top:0}
+.aj-fila-v27691:active{background:rgba(120,120,128,.12)}
+.aj-ico-v27691{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,rgba(94,156,255,.22),rgba(124,92,230,.18))}
+.aj-tx-v27691{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.aj-tx-v27691 b{font-size:16px}
+.aj-tx-v27691 small{font-size:13px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aj-fl-v27691{flex:none;font-size:22px;opacity:.4}
+
+html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="apariencia"] > [data-ajg]:not([data-ajg="apariencia"]):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="datos"] > [data-ajg]:not([data-ajg="datos"]):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="sync"] > [data-ajg]:not([data-ajg="sync"]):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="ayuda"] > [data-ajg]:not([data-ajg="ayuda"]):not(#btc){display:none!important}

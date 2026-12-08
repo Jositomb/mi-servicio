@@ -545,3 +545,13 @@ V276-27690 · Sin Cápsula del tiempo en Ajustes; Meta con símbolo
   y, si alguna llega a su fecha, se abre como siempre; datos y copias sin cambios.
 - Meta: en «Cómo vas ahora» el personaje se sustituye por un símbolo 🎯 en una pastilla suave. El resto de pestañas no
   tenía imágenes grandes. Registrar y el personaje que camina en Inicio se mantienen.
+
+V276-27691 · Pestañas homogéneas y Ajustes por secciones
+- Se quita la escena de fondo con el personaje en Historial y Datos (y su casilla/tamaño en Personalizar). Si hay una
+  foto de fondo elegida por el usuario, esa se mantiene. Inicio y Registrar quedan igual.
+- Plan, Meta, Historial y Datos llevan un símbolo junto al título: 🗓️ 🎯 🕘 📊.
+- Ajustes: pantalla principal = buscador + perfil + menú de 4 filas (Apariencia, Mis datos, Sincronización y copias,
+  Ayuda y versión). Cada fila abre su pantalla con «‹ Ajustes» para volver. Los bloques son los mismos de antes
+  (mismos ids y funciones), solo se muestran por secciones. Al buscar se ven resultados de cualquier sección. Al
+  reabrir Ajustes se vuelve al menú.
+- Datos, claves y copias sin cambios.
