@@ -514,3 +514,13 @@ V276-27686 · Tiempos de 1 a 6 h
 - Pulsación larga en los globos de Inicio: opciones 1, 2, 3, 4, 5 y 6 h (antes 30 min, 1 h, 1 h 30, 2 h), en 2 filas de 3.
 - Registrar: atajos +1 h … +6 h (antes +30 min … +4 h), en 2 filas de 3. Se sigue pudiendo escribir minutos exactos.
 - La pantalla de edición de un registro (Historial) conserva sus atajos de siempre.
+
+V276-27687 · Registrar compacto y bonito
+- Actividad y Fecha forman una sola tarjeta (sin los rótulos «Actividad»/«Fecha»); iconos y botones más pequeños.
+- Tiempo: tarjeta baja con − 0 min +, la sugerencia en una línea y los atajos 1–6 h en UNA fila.
+- «Guardar» es ahora un botón ancho bajo el formulario (antes flotaba sobre la imagen), con el azul de los botones activos.
+  El modo de edición de un registro conserva su aspecto anterior.
+- La escena (pantera en la banca u otro personaje) queda entera debajo del formulario, sin que nada la tape, con
+  degradado suave arriba. En pantallas de menos de 700 px de alto la escena se oculta para que todo quepa.
+- La libreta (notas) pasa a ser pequeña y queda en la esquina inferior derecha.
+- Mismos campos, ids y funciones; datos y copias sin cambios.

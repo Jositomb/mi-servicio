@@ -15943,3 +15943,45 @@ html body:not(#bta):not(#btb) #vista-historial .filtro-historial:not(#btc){flex:
 /* V27686 · pulsación larga y atajos de Registrar: de 1 a 6 h */
 html body:not(#bta):not(#btb) .qr-chips:not(#btc){grid-template-columns:repeat(3,1fr)!important}
 html body:not(#bta):not(#btb) #vista-registrar .atajos-tiempo:not(#btc){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+
+/* ===== V27687 · Registrar compacto: la escena se ve entera, Guardar ancho ===== */
+/* Actividad y Fecha forman una sola tarjeta */
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .grupo-actividad{margin:0!important;padding:10px 12px 6px!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-bottom:0!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .grupo-fecha{margin:0 0 10px!important;padding:2px 12px 10px!important;border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:0!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) :is(.grupo-actividad,.grupo-fecha,.grupo-tiempo)>:is(.titulo-campo):not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .selector-actividad{gap:8px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .actividad-boton{min-height:0!important;height:auto!important;padding:7px 4px 6px!important;gap:3px!important;font-size:12.5px!important;border-radius:14px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .actividad-boton :is(.bt-v276,.actividad-icono){width:34px!important;height:34px!important;font-size:22px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .fecha-opciones-v203 button{min-height:0!important;height:36px!important;font-size:14px!important;padding:0 6px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #fechaTextoV203{font-size:12px!important;margin:5px 0 0!important;opacity:.75}
+/* Tiempo: una tarjeta baja, atajos 1–6 h en una sola fila */
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .grupo-tiempo{margin:0 0 8px!important;padding:10px 12px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .tiempo-total-v203{min-height:0!important;margin:0 0 6px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .tiempo-total-v203 :is(button,.boton-ajuste-v203){width:40px!important;height:40px!important;min-height:0!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #sugeridaV27664{min-height:0!important;padding:6px 10px!important;font-size:13px!important;margin:0 0 6px!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .atajos-tiempo{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin:0!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .atajos-tiempo>button{min-height:0!important;height:36px!important;padding:0!important;font-size:13px!important;border-radius:11px!important;white-space:nowrap}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .atajos-tiempo>button>.bt-v276{display:none!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #tiempoExactoV27635{min-height:0!important;height:28px!important;padding:0!important;margin:4px 0 0!important;font-size:13px!important}
+/* Detalles opcionales: fila fina */
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .detalles-registro-v203:not([open])>summary{min-height:0!important;padding:6px 12px!important}
+/* Guardar: botón ancho bajo el formulario (ya no flota sobre la imagen) */
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .guardar-registro-v203{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important;padding:8px 0 0!important;background:none!important;box-shadow:none!important;border:0!important;z-index:2}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #guardarRegistroV203{position:static!important;display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;height:52px!important;border-radius:16px!important;padding:0 16px!important;font-size:17px!important;font-weight:700!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #guardarRegistroV203>.bt-v276{width:30px!important;height:30px!important;position:static!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #guardarRegistroV203::after{content:"Guardar";color:inherit}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .guardar-registro-v203 .guardar-etiqueta-v260{display:none!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .guardar-registro-v203 .guardado-discreto-v260{position:static!important;display:block;text-align:center;margin-top:4px;font-size:13px}
+/* Escena entera, fundida con las tarjetas; la libreta, pequeña en una esquina */
+html:not([data-escena-tam-v27656=pequena]) body:has(#vista-registrar.activa):not(.registro-editando-v260) #vista-registrar #formRegistro.registro-v203 > .escena-registrar-v260:not([hidden]) img:not(#btc){left:50%!important;transform:translateX(-50%);max-width:100%!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%);animation:none!important}
+html body:not(#bta):not(#btb) #libretaV276:not(#btc){width:40px!important;height:40px!important}
+html body:not(#bta):not(#btb) #vista-registrar.activa ~ #libretaV276:not(#btc),html body:not(#bta):not(#btb):has(#vista-registrar.activa) #libretaV276:not(#btc){bottom:calc(var(--registro-nav-alto,84px) + 8px)!important;right:12px!important;top:auto!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #guardarRegistroV203{background:var(--primary,#2f6fed)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(0,0,0,.22)!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) #guardarRegistroV203::after{color:#fff!important}
+html body:not(#bta):not(#btb):not(#btd) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) button#guardarRegistroV203.boton-guardar:not(#bte){border-radius:16px!important;height:52px!important;min-height:0!important;max-height:52px!important;width:100%!important;padding:0 16px!important;box-sizing:border-box!important}
+html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) .grupo-fecha{margin-top:-1px!important}
+@media (max-height:700px){html body:not(#bta):not(#btb):has(#vista-registrar.activa) #vista-registrar #formRegistro.registro-v203 > #escenaRegistrarV260:not(#btc){display:none!important}}
+@media (max-width:359px){html body:not(#bta):not(#btb) #vista-registrar #formRegistro:not(#btc) .fecha-opciones-v203 button{font-size:12.5px!important;white-space:nowrap}}
+html:not([data-escena-tam-v27656=pequena]) body:has(#vista-registrar.activa):not(.registro-editando-v260) #vista-registrar #formRegistro.registro-v203:not(:has(#detallesRegistroV203[open])) > .escena-registrar-v260:not([hidden]):not(#btc){bottom:calc(var(--nav-real-v27656,66px) + env(safe-area-inset-bottom,0px) + 2px)!important}
+html body:not(#bta):not(#btb):not(#btd) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) button#guardarRegistroV203.boton-guardar:not(#bte){background:var(--ios-azul-fuerte,#2864d7)!important;background-image:none!important;color:#fff!important}
+html body:not(#bta):not(#btb):not(#btd) #vista-registrar #formRegistro:not(#btc):not(.registro-editando-v260) button#guardarRegistroV203.boton-guardar:not(#bte)::after{color:#fff!important}
