@@ -555,3 +555,10 @@ V276-27691 · Pestañas homogéneas y Ajustes por secciones
   (mismos ids y funciones), solo se muestran por secciones. Al buscar se ven resultados de cualquier sección. Al
   reabrir Ajustes se vuelve al menú.
 - Datos, claves y copias sin cambios.
+
+V276-27692 · Toque especial
+- Color propio por pestaña (Plan naranja, Meta violeta, Historial ámbar, Datos azul-violeta): título, pestaña activa y sombra de las tarjetas. Solo CSS.
+- Cifras grandes con tipografía redondeada de Apple (si el equipo no la tiene, queda la de siempre).
+- Las tarjetas entran escalonadas al abrir una pestaña y las cifras clave dan un pequeño latido. Se desactiva con "reducir movimiento" y con ahorro de batería. (Es un latido, no un contador que sube número a número.)
+- Pantalla de arranque con el icono desde el primer instante; se funde sola, no captura toques y tiene temporizador de seguridad.
+- No toca datos ni claves de almacenamiento.

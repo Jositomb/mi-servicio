@@ -111,3 +111,9 @@ V276-27690: Ajustes sin Cápsula del tiempo; Meta con el símbolo 🎯 en lugar 
 
 V276-27691: Ajustes: entra en cada una de las 4 filas y vuelve con «‹ Ajustes»; prueba el buscador; en Mis datos
 comprueba «Guardar ahora»; en Sincronización y copias, OneDrive y el calendario. Mira Historial y Datos sin la escena.
+
+V276-27692 · Comprobar en iPhone/iPad
+1. Al abrir la app aparece el icono sobre fondo degradado y se funde en menos de 1 s.
+2. Cada pestaña (Plan, Meta, Historial, Datos) tiene su color en título y pestaña activa; Inicio y Registrar no cambian.
+3. Las cifras grandes se ven redondeadas y las tarjetas entran suavemente.
+4. Modo oscuro: colores legibles. Con "reducir movimiento" no hay animaciones.

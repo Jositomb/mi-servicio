@@ -16,6 +16,18 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
     <link rel="stylesheet" href="./styles-v276.css">
+<style id="splashV27692">
+html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
+html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
+html body div#cargaV201 strong{font:700 22px/1.1 ui-rounded,-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+html body div#cargaV201.fuera{opacity:0}
+html body div#cargaV201[hidden]{display:none!important}
+@keyframes splashSeguro27692{to{opacity:0;visibility:hidden}}
+@keyframes splashLatido27692{50%{transform:scale(1.06)}}
+@media (prefers-color-scheme:dark){html body div#cargaV201{color:#f2f2f7;background:linear-gradient(160deg,#0d1522 0%,#181230 58%,#26141f 100%)}}
+@media (prefers-reduced-motion:reduce){html body div#cargaV201,html body div#cargaV201 img{transition:none;animation:none}}
+</style>
+
 
 
 <style id="v91-layout-final">
@@ -105,7 +117,7 @@
 </style>
 
     <meta name="mi-servicio-version" content="V276">
-<meta name="mi-servicio-build" content="V276-27691">
+<meta name="mi-servicio-build" content="V276-27692">
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V276" data-ambiente="cristal" data-firma="oceano">
 <script>/* V27627: apariencia clara/oscura/automática. Fuerza o libera las reglas prefers-color-scheme por CSSOM. */
@@ -127,19 +139,20 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script>(function(){try{var K="miServicio.erroresV273";function a(k,m,s){try{var l=[];try{l=JSON.parse(localStorage.getItem(K)||"[]")||[]}catch(e){}if(/ResizeObserver loop/i.test(String(m)))return;l.unshift({t:new Date().toISOString(),k:k,m:String(m||"").slice(0,300),s:String(s||"").slice(0,160)});localStorage.setItem(K,JSON.stringify(l.slice(0,20)))}catch(e){}}window.addEventListener("error",function(e){a("error",e.message,String(e.filename||"").split("/").pop()+":"+e.lineno)});window.addEventListener("unhandledrejection",function(e){a("promesa",e.reason&&e.reason.message||e.reason,"")})}catch(e){}})()</script>
 <script>(function(){try{const b=document.body,p=localStorage.getItem("miServicio.firmaPersonalV269");if(/^#[0-9a-f]{6}$/i.test(p)){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};let c=[1,3,5].map(i=>parseInt(p.slice(i,i+2),16));while(.2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])>.34)c=c.map(v=>v*.88);const l=c.map(v=>v+(255-v)*.45),x=a=>"#"+a.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");b.dataset.firma="personal";b.style.setProperty("--firma-base",x(c));b.style.setProperty("--firma-luz",x(l));b.style.setProperty("--firma-rgb",c.map(Math.round).join(","))}if(localStorage.getItem("miServicio.tipografiaV269")==="redondeada")b.classList.add("tipo-redondeada-v269")}catch(e){}})();</script>
 <script>(function(){try{const a=localStorage.getItem("miServicio.ambienteVisual");if(["esencial","cristal","cielo","escena","autor","metal"].includes(a))document.body.dataset.ambiente=a;}catch(e){}})();</script>
-    <div id="cargaV201" hidden role="status" aria-live="polite">
-      <img src="./icon-apple.png" width="48" height="48" alt="">
+    <div id="cargaV201" role="status" aria-live="polite">
+      <img src="./icon-apple.png" width="88" height="88" alt="">
       <strong>Mi Servicio</strong><span class="carga-puntos-v201" aria-hidden="true">•••</span>
     </div>
     <script>
     (function(){
-      let lista=false;
+      /* V27692: pantalla de arranque visible desde el primer instante; se funde sola y nunca bloquea (pointer-events:none + temporizador CSS de seguridad) */
+      let lista=false;const t0=Date.now();
       const caja=document.getElementById("cargaV201");
-      const espera=setTimeout(()=>{if(!lista)caja.hidden=false},350);
-      function terminar(){lista=true;clearTimeout(espera);caja.hidden=true;}
+      function fuera(){if(!caja)return;caja.classList.add("fuera");setTimeout(function(){caja.hidden=true},500);}
+      function terminar(){if(lista)return;lista=true;const resto=Math.max(0,450-(Date.now()-t0));setTimeout(fuera,resto);}
       window.addEventListener("miServicio:interfazListaV201",terminar,{once:true});
       window.addEventListener("pageshow",terminar,{once:true});
-      setTimeout(terminar,5000);
+      setTimeout(terminar,4000);
     })();
     </script>
 <div class="app">
