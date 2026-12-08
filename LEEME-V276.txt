@@ -524,3 +524,8 @@ V276-27687 · Registrar compacto y bonito
   degradado suave arriba. En pantallas de menos de 700 px de alto la escena se oculta para que todo quepa.
 - La libreta (notas) pasa a ser pequeña y queda en la esquina inferior derecha.
 - Mismos campos, ids y funciones; datos y copias sin cambios.
+
+V276-27688 · Guardar redondo sobre la libreta
+- «Guardar» vuelve a ser un botón redondo, del mismo tamaño que la libreta (44 px), alineado con ella y justo encima
+  (10 px de separación), abajo a la derecha (a la izquierda si tienes ese ajuste). Sin texto, con el check de siempre.
+- El resto de V27687 (formulario compacto, escena entera) sigue igual.

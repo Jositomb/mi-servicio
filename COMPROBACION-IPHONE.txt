@@ -101,3 +101,5 @@ V276-27686: pulsación larga en un globo: deben salir 1 h a 6 h; en Registrar, a
 
 V276-27687: en Registrar comprueba que se ve la escena entera, que Guardar guarda y que los atajos 1–6 h caben en una fila.
 Prueba también con «Detalles opcionales» abierto y en modo oscuro.
+
+V276-27688: Guardar redondo encima de la libreta; comprueba que guarda y que «Guardado» aparece a su lado.
