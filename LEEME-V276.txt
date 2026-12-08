@@ -562,3 +562,5 @@ V276-27692 · Toque especial
 - Las tarjetas entran escalonadas al abrir una pestaña y las cifras clave dan un pequeño latido. Se desactiva con "reducir movimiento" y con ahorro de batería. (Es un latido, no un contador que sube número a número.)
 - Pantalla de arranque con el icono desde el primer instante; se funde sola, no captura toques y tiene temporizador de seguridad.
 - No toca datos ni claves de almacenamiento.
+
+V27692 (corrección): el símbolo del título no se veía en Safari (el relleno transparente del degradado también lo ocultaba) -> relleno propio. Registrar tiene ahora su color (verde) en título y pestaña activa.

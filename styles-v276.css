@@ -16042,18 +16042,18 @@ html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="apariencia"] > [data-a
 html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="datos"] > [data-ajg]:not([data-ajg="datos"]):not(#btc){display:none!important}
 html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="sync"] > [data-ajg]:not([data-ajg="sync"]):not(#btc){display:none!important}
 html body:not(#bta):not(#btb) #vista-ajustes[data-aj-sub="ayuda"] > [data-ajg]:not([data-ajg="ayuda"]):not(#btc){display:none!important}
-
 /* ===== V27692 · Color por pestaña, cifras redondeadas, entrada escalonada ===== */
 body:has(#vista-plan.activa){--acento-tab:#f0782c;--acento-tab-2:#ff5a5f}
 body:has(#vista-metaanual.activa){--acento-tab:#8b5cf6;--acento-tab-2:#5b7cf0}
 body:has(#vista-historial.activa){--acento-tab:#e9922a;--acento-tab-2:#f2b84b}
 body:has(#vista-estadisticas.activa){--acento-tab:#4f6bed;--acento-tab-2:#8a5cf0}
+body:has(#vista-registrar.activa){--acento-tab:#2fa94f;--acento-tab-2:#5bc873}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa)) #tituloVista:not(#btc){background:linear-gradient(100deg,var(--acento-tab),var(--acento-tab-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;filter:none}
-html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa)) #tituloVista::before{-webkit-text-fill-color:initial}
+html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa),:has(#vista-registrar.activa)) #tituloVista:not(#btc){background:linear-gradient(100deg,var(--acento-tab),var(--acento-tab-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;filter:none}
+html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa),:has(#vista-registrar.activa)) #tituloVista::before{display:inline-block;color:#1c1c1e;-webkit-text-fill-color:#1c1c1e;background:none;-webkit-background-clip:border-box;background-clip:border-box;text-shadow:none}
 }
-html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa)):not(#bta) .barra-navegacion .nav-item.activo:not(#btc){color:var(--acento-tab)!important}
-html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa)):not(#bta) :is(#vista-plan,#vista-metaanual,#vista-historial,#vista-estadisticas) .tarjeta:not(#btc){box-shadow:0 10px 26px color-mix(in srgb,var(--acento-tab) 13%,transparent),0 1px 0 rgba(255,255,255,.5) inset}
+html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa),:has(#vista-registrar.activa)):not(#bta) .barra-navegacion .nav-item.activo:not(#btc){color:var(--acento-tab)!important}
+html body:is(:has(#vista-plan.activa),:has(#vista-metaanual.activa),:has(#vista-historial.activa),:has(#vista-estadisticas.activa),:has(#vista-registrar.activa)):not(#bta) :is(#vista-plan,#vista-metaanual,#vista-historial,#vista-estadisticas) .tarjeta:not(#btc){box-shadow:0 10px 26px color-mix(in srgb,var(--acento-tab) 13%,transparent),0 1px 0 rgba(255,255,255,.5) inset}
 html body:not(#bta):not(#btb) :is(#vista-plan,#vista-metaanual,#vista-historial,#vista-estadisticas) :is(.titulo-bloque-v267,.sm-boton-v27685):not(#btc){color:var(--acento-tab)!important}
 /* Cifras grandes con tipografía redondeada (en equipos sin ella queda la de siempre) */
 html body:not(#bta):not(#btb) :is(#graficoInicio,#graficoInicio *,#porcentajeObjetivo,#tiempoTotalV203,#cronTiempoV264,.calendario-dia-numero,.centro-anillos,.centro-anillos *,.an-centro strong,#metaMesActividad,.meta-v152-mes-barra strong,#insightsV27689 li):not(#btc):not(.libro-sol){font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important}
@@ -16068,3 +16068,4 @@ html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) :is(#vista-registrar,#vi
 @keyframes cifraPop-v27692{0%{transform:scale(.86);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) :is(#vista-inicio,#vista-metaanual,#vista-estadisticas).activa :is(#porcentajeObjetivo,#metaMesActividad,.centro-anillos strong,.an-centro strong):not(#btc){animation:cifraPop-v27692 .6s .12s cubic-bezier(.2,.8,.2,1) backwards;display:inline-block}
 @media (prefers-reduced-motion:reduce){html body:not(#bta):not(#btb) :is(#vista-registrar,#vista-plan,#vista-metaanual,#vista-historial,#vista-estadisticas).activa > *,html body:not(#bta):not(#btb) :is(#porcentajeObjetivo,#metaMesActividad,.centro-anillos strong,.an-centro strong){animation:none!important}}
+html body:has(#vista-registrar.activa):not(#bta):not(#btb):not(#btc):not(#btd) .barra-navegacion button.nav-item.activo,html body:has(#vista-registrar.activa):not(#bta):not(#btb):not(#btc):not(#btd) .barra-navegacion button.nav-item.activo span{color:#2fa94f!important}
