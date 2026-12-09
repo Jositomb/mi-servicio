@@ -16176,3 +16176,28 @@ html body #vista-inicio .aurora-v297 circle.aurora-arco-v297{transform:rotate(-9
 html[data-ahorro-v27670] .gesto-v297{animation:none}
 .aurora-giro-v297{opacity:.4}.aurora-giro-v297.g2{opacity:.28}
 .aurora-pista-v297{stroke:rgba(10,20,50,.38)}
+
+/* ===== V27698 · Escena del objetivo: pastilla «Te faltan…», pantera grande y que duerme de noche ===== */
+html body:not(#bta):not(#btb) #vista-inicio #seccionObjetivoInicioV260 #estadoAnimal:not(#btc){display:none!important}
+html body:not(#bta):not(#btb) #vista-inicio #progresoPersonaje > #mensajeObjetivo:not(#btc){position:absolute;top:8px;right:8px;left:auto;z-index:5;margin:0!important;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.86);color:#1c2a44;font:700 10.5px/1.25 -apple-system,system-ui,sans-serif;white-space:nowrap;max-width:none;box-shadow:0 2px 8px rgba(20,40,90,.18)}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #progresoPersonaje:not(#btc):not(#btd){height:150px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso:not(#btc):not(#btd){width:150px!important;min-width:150px!important;height:122px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso img.personaje-cuerpo-img:not(#btc):not(#btd){max-width:122px!important;max-height:122px!important;width:122px!important;height:122px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso .personaje-sombra-suelo-v186:not(#btc):not(#btd){width:76px!important}
+@media (max-width:359px),(max-height:700px){
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #progresoPersonaje:not(#btc):not(#btd){height:118px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso:not(#btc):not(#btd){width:118px!important;min-width:118px!important;height:92px!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso img.personaje-cuerpo-img:not(#btc):not(#btd){max-width:92px!important;max-height:92px!important;width:92px!important;height:92px!important}
+}
+
+/* De noche: se tumba de lado (solo gira la imagen), con una manta y unas «z» */
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso.dormida-v298:not(#btc):not(#btd){animation:none!important}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso.dormida-v298 img.personaje-cuerpo-img:not(#btc):not(#btd){rotate:-90deg;translate:0 6px;transition:rotate .8s cubic-bezier(.3,.7,.3,1),translate .8s cubic-bezier(.3,.7,.3,1)}
+.manta-v298{position:absolute;left:44px;width:74px;top:100px;height:44px;border-radius:12px;pointer-events:none;z-index:3;background:repeating-linear-gradient(135deg,#7f6cf0 0 8px,#9b8cff 8px 16px);box-shadow:0 2px 6px rgba(40,30,110,.35)}
+.zzz-v298{position:absolute;left:8%;top:46%;pointer-events:none;z-index:4;font:800 14px/1 ui-rounded,-apple-system,system-ui,sans-serif;color:#fff;display:flex;gap:3px}
+.zzz-v298 i{font-style:normal;opacity:0;animation:zzz-v298 2.6s ease-in-out infinite;text-shadow:0 1px 4px rgba(20,30,90,.7)}
+.zzz-v298 i:nth-child(2){animation-delay:.5s;font-size:17px}.zzz-v298 i:nth-child(3){animation-delay:1s;font-size:21px}
+@keyframes zzz-v298{0%{opacity:0;translate:0 6px}25%{opacity:1}100%{opacity:0;translate:6px -16px}}
+@media (prefers-reduced-motion:reduce){.zzz-v298 i{animation:none;opacity:1}html body #vista-inicio #animalProgreso.dormida-v298 img{transition:none!important}}
+html[data-ahorro-v27670] .zzz-v298 i{animation:none;opacity:1}
+html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso.dormida-v298:not(#btc):not(#btd){left:36%!important;margin-left:0!important}

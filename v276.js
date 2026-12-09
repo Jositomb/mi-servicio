@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5383,6 +5383,22 @@
     } catch (e) {}
   }
   function ra97Instalar() { ra97Racha(); ge97Gesto(); }
+
+  /* 67 · V27698 · «Te faltan…» pasa a una pastilla dentro de la escena y la pantera se acuesta de noche */
+  function no98Instalar() {
+    try {
+      const pp = $("progresoPersonaje"), msg = $("mensajeObjetivo");
+      if (pp && msg && msg.parentNode !== pp) pp.appendChild(msg);
+      const an = $("animalProgreso"); if (!an) return;
+      const noche = franjaDia() === "noche";
+      if (an.classList.contains("dormida-v298") !== noche) an.classList.toggle("dormida-v298", noche);
+      let z = an.querySelector(":scope > .zzz-v298"), m = an.querySelector(":scope > .manta-v298");
+      if (noche && !z) {
+        z = document.createElement("span"); z.className = "zzz-v298"; z.setAttribute("aria-hidden", "true"); z.innerHTML = "<i>z</i><i>z</i><i>z</i>"; an.appendChild(z);
+        m = document.createElement("span"); m.className = "manta-v298"; m.setAttribute("aria-hidden", "true"); an.appendChild(m);
+      } else if (!noche && z) { z.remove(); if (m) m.remove(); }
+    } catch (e) {}
+  }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

@@ -597,3 +597,10 @@ V276-27697 · Aurora y más vida
 - Destellos al subir la racha (más grandes cada 7 días). La primera vez solo se anota la racha. Clave de interfaz: miServicio.rachaVistaV27697.
 - Accesorio de la pantera según hora y tiempo: paraguas si llueve, bufanda con frío o nieve, gafas con calor (>= 29º), «zzz» de noche, café por la mañana temprano. Sin tiempo disponible solo actúa la hora.
 - El pulso del globo central al registrar ya existía; ahora también vale para Aurora.
+
+V276-27698 · Escena del objetivo con más protagonismo de la pantera
+- Se oculta la fila de la frase de ritmo (la misma que sale en el globito al tocar a la pantera; el texto sigue en el DOM para el globito).
+- «Te faltan 39 h · unos X al día» pasa a una pastilla dentro de la escena (arriba a la derecha). En pantallas de poca altura (<700 px) sigue oculta, como antes.
+- La pantera es ~30 % más grande y la escena más alta (150 px; 118 px en pantallas pequeñas).
+- De noche (21:00-07:00) se acuesta: la imagen se gira de lado, con manta y «z» que suben, y se queda en un punto fijo. De día se levanta sola. Con «reducir movimiento» las «z» no se animan. Es la misma imagen girada (no hay pose nueva).
+- No se tocan datos ni claves.

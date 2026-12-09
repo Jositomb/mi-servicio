@@ -143,3 +143,8 @@ V276-27697
 3. Subir la racha (registrar el primer día tras un día seguido): destellos junto a la llama.
 4. Accesorio junto a la pantera (depende del tiempo y de la hora).
 5. Modo oscuro y pantalla pequeña con Aurora; fluidez.
+
+V276-27698
+1. Inicio: debajo de la escena ya no hay dos filas; arriba a la derecha de la escena, la pastilla «Te faltan…» completa, sin cortarse.
+2. Pantera más grande, bien apoyada en la barra y sin tapar la pastilla.
+3. De noche: tumbada con manta y «z»; al amanecer se levanta. Tocarla sigue mostrando el globito.
