@@ -591,3 +591,9 @@ V276-27696 · Arreglo del total del globo central y rendimiento
 - El globo central (total del mes y periodos hoy/semana/año) ya NO se anima al contar: la cuenta de V27695 interfería con el guardado/restauración de su texto. Además, la tarjeta de los globos queda fuera de la entrada en cascada (animaciones con translate sobre capas líquidas pueden dejar el texto tapado en Safari). Pendiente de confirmar en iPhone.
 - Rendimiento: se retiraron los filtros de sombra de los globos (bajaban los fotogramas por segundo en la medición: 41 -> 28) y el desenfoque (blur) de la tarjeta de semana/racha. El velo de fondo por hora ahora es un degradado en el propio Inicio, sin capa fija.
 - Pruebas nuevas: total del globo central visible tras ir y volver de cada pestaña a distintos intervalos, y tras ciclar sus periodos.
+
+V276-27697 · Aurora y más vida
+- Nuevo estilo de gráfico «Aurora» (Ajustes > Personalizar, junto a Burbujas, Anillos, etc.): un anillo por actividad con degradado, sobre un remolino de color que gira despacio; en el centro el total del mes. Misma información y funciones: tocar el centro cambia hoy/semana/año/mes, tocar un anillo o una fila de la leyenda abre los registros de esa actividad, porcentaje por actividad, estado vacío. Solo giros y opacidad (sin sombras filtradas): 57 fps medidos frente a 54 de los globos. Con «reducir movimiento» y ahorro no gira. Los globos siguen siendo el estilo por defecto; no se cambia ninguna clave ni dato.
+- Destellos al subir la racha (más grandes cada 7 días). La primera vez solo se anota la racha. Clave de interfaz: miServicio.rachaVistaV27697.
+- Accesorio de la pantera según hora y tiempo: paraguas si llueve, bufanda con frío o nieve, gafas con calor (>= 29º), «zzz» de noche, café por la mañana temprano. Sin tiempo disponible solo actúa la hora.
+- El pulso del globo central al registrar ya existía; ahora también vale para Aurora.

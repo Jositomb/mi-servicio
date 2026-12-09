@@ -5028,7 +5028,7 @@
   /* --- celebración al registrar (se reproduce al ver Inicio, una vez) --- */
   function vvAnimar(el, kf, ms) { try { if (el && el.animate) el.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.9,.3,1.2)" }); } catch (e) {} }
   function vvCelebrar(p) {
-    if (!vvInicio()) return; const quieto = movReducido(), c = document.querySelector(".orbita-centro");
+    if (!vvInicio()) return; const quieto = movReducido(), c = document.querySelector(".orbita-centro, .aurora-centro-v297");
     if (c) {
       const r = c.getBoundingClientRect(), s = document.createElement("div"); s.className = "vv-sube-v27675" + (quieto ? " vv-quieto" : ""); s.setAttribute("aria-hidden", "true");
       s.textContent = "+" + v8Hm(p.min) + (V8_NOMBRE[p.tipo] ? " · " + V8_NOMBRE[p.tipo] : ""); s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
@@ -5080,7 +5080,7 @@
   function vvDelta(x, corto) { const d = x.total - x.prev; if (!x.prev && !x.total) return ""; const t = !d ? "= que " + x.vs : (d > 0 ? "▲ " : "▼ ") + v8Hm(Math.abs(d)) + " vs " + x.vs; return corto && t.length > 17 ? t.split(" vs ")[0] : t; }
   /* Cambia el texto del propio globo (sin capas encima: más seguro en Safari). Guarda el original para volver al mes. */
   function vvAplicarPeriodo() {
-    const c = document.querySelector(".orbita-centro"); if (!c) return;
+    const c = document.querySelector(".orbita-centro, .aurora-centro-v297"); if (!c) return;
     const st = c.querySelector(":scope > strong"), sp = c.querySelector(":scope > span");
     if (VV.per === "mes") {
       if (c.hasAttribute("data-vv-per")) {
@@ -5128,7 +5128,7 @@
     } catch (e) { console.warn("[V27675]", e); }
     if (window.__v73) return; window.__v73 = 1;
     document.addEventListener("click", e => {
-      const c = e.target.closest && e.target.closest(".orbita-centro"); if (c && c.closest("#graficoInicio")) { vvCiclo(); return; }
+      const c = e.target.closest && e.target.closest(".orbita-centro, .aurora-centro-v297"); if (c && c.closest("#graficoInicio")) { vvCiclo(); return; }
       const d = e.target.closest && e.target.closest(".sr-dia[data-iso]"); if (d) { vvDia(d.dataset.iso); return; }
       const p = e.target.closest && e.target.closest("#progresoPersonaje"); if (p) vvHabla();
     });
@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5335,6 +5335,54 @@
       setTimeout(() => an.classList.remove("salto-v27695"), 900);
     });
   }
+
+  /* 66 · V27697 · Destellos al subir la racha y accesorio de la pantera según la hora y el tiempo */
+  const RA97_K = "miServicio.rachaVistaV27697";
+  function ra97Racha() {
+    try {
+      const ll = document.querySelector(".sr-llama b"); if (!ll) return;
+      const n = parseInt(ll.textContent, 10); if (!isFinite(n)) return;
+      const ant = ls(RA97_K); const previo = ant === null || ant === "" ? null : parseInt(ant, 10);
+      if (previo === n) return;
+      lsSet(RA97_K, String(n));
+      if (previo === null || n < previo) return;
+      if (!vvInicio() || document.hidden || movReducido() || document.documentElement.hasAttribute("data-ahorro-v27670")) return;
+      const caja = document.querySelector(".sr-llama"), ico = caja.querySelector(".sr-ico"); if (!caja || !ico) return;
+      vvAnimar(ico, [{ scale: "1", rotate: "0deg" }, { scale: "1.6", rotate: "-12deg" }, { scale: "1", rotate: "0deg" }], 900);
+      vvAnimar(ll, [{ scale: "1" }, { scale: "1.5" }, { scale: "1" }], 800);
+      const hito = n % 7 === 0, cuantos = hito ? 14 : 7, r0 = caja.getBoundingClientRect(), i0 = ico.getBoundingClientRect();
+      const cx = i0.left - r0.left + i0.width / 2, cy = i0.top - r0.top + i0.height / 2;
+      if (getComputedStyle(caja).position === "static") caja.style.position = "relative";
+      for (let k = 0; k < cuantos; k++) {
+        const e = document.createElement("i"); e.className = "chispa-racha-v297"; e.setAttribute("aria-hidden", "true");
+        e.textContent = k % 2 ? "✦" : "✧"; e.style.left = cx + "px"; e.style.top = cy + "px"; caja.appendChild(e);
+        const a = (k / cuantos) * Math.PI * 2, d = 22 + (k % 3) * 9;
+        if (e.animate) e.animate([{ translate: "0 0", opacity: 1, scale: ".6" }, { translate: Math.cos(a) * d + "px " + Math.sin(a) * d + "px", opacity: 0, scale: "1.3" }], { duration: 900 + (k % 3) * 120, easing: "cubic-bezier(.2,.8,.3,1)" });
+        setTimeout(() => { if (e.parentNode) e.remove(); }, 1200);
+      }
+    } catch (e) {}
+  }
+  function ge97Gesto() {
+    try {
+      const an = $("animalProgreso"); if (!an) return;
+      const T = $("tiempoTemperatura"), D = $("tiempoDescripcion");
+      const temp = T && /-?\d/.test(T.textContent) ? parseInt(T.textContent.replace("−", "-"), 10) : null;
+      const desc = D ? D.textContent.toLowerCase() : "", h = new Date().getHours();
+      const hayTiempo = temp !== null && !/no disponible|consultando|preparando/.test(desc);
+      let e = "";
+      if (hayTiempo && /lluv|llovizn|tormenta|chubasc/.test(desc)) e = "☂️";
+      else if (hayTiempo && (/nieve|nevad/.test(desc) || temp <= 3)) e = "🧣";
+      else if (h >= 22 || h < 6) e = "💤";
+      else if (hayTiempo && temp >= 29) e = "🕶️";
+      else if (hayTiempo && temp <= 8) e = "🧣";
+      else if (h >= 6 && h < 10) e = "☕";
+      let g = an.querySelector(":scope > .gesto-v297");
+      if (!e) { if (g) g.remove(); return; }
+      if (!g) { g = document.createElement("span"); g.className = "gesto-v297"; g.setAttribute("aria-hidden", "true"); an.appendChild(g); }
+      if (g.textContent !== e) g.textContent = e;
+    } catch (e) {}
+  }
+  function ra97Instalar() { ra97Racha(); ge97Gesto(); }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

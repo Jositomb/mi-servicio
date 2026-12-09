@@ -136,3 +136,10 @@ V276-27695
 V276-27696
 1. Entrar en la app: el total del globo central se ve. Ir a otra pestaña y volver a Inicio varias veces (rápido y despacio): el total sigue visible.
 2. Tocar el globo central: hoy / semana / año / mes, y que al volver al mes aparezca el total correcto.
+
+V276-27697
+1. Ajustes > Personalizar: elegir «Aurora». Ver Inicio: anillos, remolino girando, total en el centro. Tocar el centro (hoy/semana/año/mes), un anillo y una fila de la leyenda.
+2. Volver a «Burbujas 3D»: todo como antes.
+3. Subir la racha (registrar el primer día tras un día seguido): destellos junto a la llama.
+4. Accesorio junto a la pantera (depende del tiempo y de la hora).
+5. Modo oscuro y pantalla pequeña con Aurora; fluidez.

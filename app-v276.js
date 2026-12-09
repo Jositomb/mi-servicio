@@ -8631,11 +8631,12 @@ setInterval(saludoDinamicoV195,60000);
 
 // V260 · Preferencia visual local: no cambia registros, objetivos ni cómputos.
 var datosGraficoPersonalV260=null;
-const ESTILOS_GRAFICO_V260=["burbujas","anillos","donut","barras","corazones","arcos","quesitos"];
+const ESTILOS_GRAFICO_V260=["burbujas","aurora","anillos","donut","barras","corazones","arcos","quesitos"];
 function leerEstiloGraficoV260(){
     try{const estilo=localStorage.getItem("miServicio.estiloGraficoInicio");return ESTILOS_GRAFICO_V260.includes(estilo)?estilo:"burbujas";}catch(e){return "burbujas";}
 }
 function crearGraficoPersonalV260(estilo,actividades){
+    if(estilo==="aurora")return crearGraficoAuroraV297(actividades);
     if(estilo==="quesitos")return crearGraficoQuesitosV260(actividades);
     if(estilo==="arcos")return crearGraficoArcosV260(actividades);
     const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
@@ -8666,7 +8667,7 @@ function crearGraficoPersonalV260(estilo,actividades){
 }
 function instalarEstilosGraficoV260(){
     const host=document.getElementById("estilosGraficoInicioV260");if(!host)return;
-    const nombres={burbujas:"Burbujas 3D",anillos:"Anillos",donut:"Donut",barras:"Barras",corazones:"Corazones",arcos:"Arcos 3D",quesitos:"Quesitos 3D"};
+    const nombres={burbujas:"Burbujas 3D",aurora:"Aurora",anillos:"Anillos",donut:"Donut",barras:"Barras",corazones:"Corazones",arcos:"Arcos 3D",quesitos:"Quesitos 3D"};
     const ejemplos=[{tipo:"ministerio",nombre:"Ministerio",minutos:180},{tipo:"ldc",nombre:"LDC",minutos:120},{tipo:"asambleas",nombre:"Asambleas",minutos:60}];
     ESTILOS_GRAFICO_V260.forEach(estilo=>{
         const boton=document.createElement("button");boton.type="button";boton.dataset.estilo=estilo;
@@ -8987,6 +8988,29 @@ function crearGraficoArcosV260(actividades){
     });
     const totalTexto=textoArcosV260(formatearTiempo(total));
     return `<div class="grafico-arcos-v260"><svg class="arcos-svg-v260" viewBox="0 0 380 320" role="group" aria-label="Actividad mensual: ${totalTexto}"><defs>${defs}</defs><g aria-hidden="true">${arcos}<ellipse class="arcos-total-sombra-v260" cx="112" cy="160" rx="47" ry="47"/><ellipse class="arcos-total-v260" style="--total-perla:url(#${prefijo}-perla)" cx="112" cy="155" rx="47" ry="47"/><text class="arcos-total-etiqueta-v260" x="112" y="137">TOTAL</text><text class="arcos-total-horas-v260" x="112" y="159" style="font-size:${totalTexto.length>7?16:22}px">${totalTexto}</text><text class="arcos-total-etiqueta-v260" x="112" y="179">este mes</text></g>${llamadas}</svg></div>`;
+}
+
+/* V27697 · Estilo «Aurora»: anillos con degradados sobre un remolino de color. Mismos datos y mismos toques que los demás estilos. */
+var secuenciaAuroraV297=0;
+function crearGraficoAuroraV297(actividades){
+    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const total=actividades.reduce((s,a)=>s+a.minutos,0);
+    if(!total)return '<div class="grafico-personal-v260 grafico-vacio-v260"><div class="grafico-total-v260"><strong>0 min</strong><span>este mes</span></div><p>Tu actividad aparecerá aquí</p></div>';
+    const pre="aurora-v297-"+(++secuenciaAuroraV297);
+    const claro=c=>{const rgb=[1,3,5].map(n=>parseInt(c.slice(n,n+2),16));return "rgb("+rgb.map(v=>Math.round(v+(255-v)*.5)).join(",")+")";};
+    let defs="",anillos="",leyenda="";
+    const cs=actividades.map(a=>colores[a.tipo]||"#3478f6");
+    actividades.forEach((a,i)=>{
+        const color=cs[i],radio=102-i*21,circ=2*Math.PI*radio,parte=a.minutos/total,largo=parte*circ;
+        const ang=(-90+parte*360)*Math.PI/180,px=(120+Math.cos(ang)*radio).toFixed(2),py=(120+Math.sin(ang)*radio).toFixed(2);
+        const nombre=textoArcosV260(a.nombre),tiempo=textoArcosV260(formatearTiempo(a.minutos)),pct=Math.round(parte*100);
+        const siguiente=cs[(i+1)%cs.length];
+        defs+=`<linearGradient id="${pre}-${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${claro(color)}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${siguiente}"/></linearGradient>`;
+        anillos+=`<g class="aurora-anillo-v297" role="button" tabindex="0" data-actividad-inicio="${a.tipo}" aria-label="Ver registros de ${nombre}: ${tiempo}" style="--i:${i}"><circle class="aurora-pista-v297" cx="120" cy="120" r="${radio}"/><circle class="aurora-arco-v297" cx="120" cy="120" r="${radio}" stroke="url(#${pre}-${i})" stroke-dasharray="${largo.toFixed(2)} ${(circ-largo).toFixed(2)}" transform="rotate(-90 120 120)"/><circle class="aurora-punta-v297" cx="${px}" cy="${py}" r="3.4"/><circle class="aurora-toque-v297" cx="120" cy="120" r="${radio}"/></g>`;
+        leyenda+=`<li role="button" tabindex="0" data-actividad-inicio="${a.tipo}" aria-label="Ver registros de ${nombre}: ${tiempo}" style="--actividad:${color}"><i aria-hidden="true"></i><span>${nombre}</span><strong>${tiempo}</strong><small>${pct}%</small></li>`;
+    });
+    const cono=cs.concat(cs[0]).join(",");
+    return `<div class="grafico-personal-v260 aurora-v297" role="group" aria-label="Actividad del mes: ${textoArcosV260(formatearTiempo(total))}"><div class="aurora-disco-v297"><i class="aurora-giro-v297 g1" aria-hidden="true" style="background-image:conic-gradient(from 0deg,${cono})"></i><i class="aurora-giro-v297 g2" aria-hidden="true" style="background-image:conic-gradient(from 90deg,${cs.slice().reverse().concat(cs[cs.length-1]).join(",")})"></i><svg class="aurora-svg-v297" viewBox="0 0 240 240"><defs>${defs}</defs>${anillos}</svg><div class="aurora-centro-v297" role="group" aria-label="Total del mes"><strong>${textoArcosV260(formatearTiempo(total))}</strong><span>este mes</span></div></div><ul class="aurora-leyenda-v297">${leyenda}</ul></div>`;
 }
 
 /* V260 · Quesitos escalonados con total delantero, sin porcentajes. */
