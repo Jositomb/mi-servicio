@@ -578,3 +578,11 @@ V276-27694 · Inicio más bonito
 - Porcentaje del objetivo grande y con degradado; tarjetas de Objetivo y de semana/racha con más profundidad y efecto cristal.
 - Las tarjetas de Inicio entran en cascada. Todo se apaga con «reducir movimiento» y con ahorro de batería.
 - Probado: no se desborda en 402x874, 375x667 y 820x1180. Se descartó un destello al abrir porque agrandaba la tarjeta de los globos.
+
+V276-27695 · Detalles vivos
+- Las cifras clave cuentan desde 0 al abrir una pestaña o la app (globos, porcentaje del objetivo y números grandes de Plan, Meta y Datos). Al terminar el texto vuelve exactamente al original; si otro código cambia el texto durante la cuenta, no se pisa. Desactivado con «reducir movimiento» y ahorro de batería.
+- Saludo con icono dibujado (sol por la mañana, atardecer por la tarde, luna por la noche) en lugar del símbolo de texto.
+- Chispas flotando alrededor de los globos (puntos que ya existían). Los globos rebotan con efecto muelle al tocarlos.
+- La pantera salta al tocarla.
+- Ya existían y no se tocan: colores distintos por tipo de actividad, estrellas de noche, nombre en el saludo (si se configura).
+- Corrección: en la V27694 una llave sin cerrar dejaba un bloque de CSS dentro de «reducir movimiento»; arreglado y se comprueba con una prueba nueva.

@@ -16124,5 +16124,19 @@ html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > s
 html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(4):not(#btc){animation-delay:.18s}
 html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(n+5):not(#btc){animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){
-html body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#btc),html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}
+html body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#btc),html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}}
 html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}
+
+/* ===== V27695 · Inicio y todo: chispas, colores por actividad, saludo con icono, salto de la pantera ===== */
+#saludoDinamicoV195[data-contexto="normal"]::before{content:""!important;display:inline-block!important;width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:6px;font-size:1em!important;background:var(--ico-sal,#f5a524);-webkit-mask:var(--ico-sal-m) center/contain no-repeat;mask:var(--ico-sal-m) center/contain no-repeat}
+#saludoDinamicoV195[data-contexto="normal"][data-periodo="manana"]{--ico-sal:linear-gradient(135deg,#ffb020,#ff7a1a);--ico-sal-m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6%22/%3E%3C/svg%3E")}
+#saludoDinamicoV195[data-contexto="normal"][data-periodo="tarde"]{--ico-sal:linear-gradient(135deg,#ff8a3d,#ff5a7a);--ico-sal-m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.5 16a5.5 5.5 0 0 1 11 0M2.5 16h19M5 20h14M12 5v2.5M4.6 9.6l1.7 1.6M19.4 9.6l-1.7 1.6%22/%3E%3C/svg%3E")}
+#saludoDinamicoV195[data-contexto="normal"][data-periodo="noche"]{--ico-sal:linear-gradient(135deg,#8a7cff,#5b6cf0);--ico-sal-m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z%22/%3E%3C/svg%3E")}
+@keyframes chispa-v27695{0%,100%{translate:0 0;opacity:.55;scale:1}50%{translate:6px -9px;opacity:1;scale:1.5}}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-punto:not(#btc){animation:chispa-v27695 3.6s ease-in-out infinite}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-punto-b:not(#btc){animation-duration:4.6s;animation-delay:-1.8s}
+html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio :is(.orbita-actividad,.orbita-centro):not(#btc){transition:scale .5s cubic-bezier(.34,1.7,.64,1)}
+html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio :is(.orbita-actividad,.orbita-centro):active:not(#btc){scale:.93}
+@keyframes salto-v27695{0%{translate:0 0;rotate:0deg}30%{translate:0 -16px;rotate:-6deg}55%{translate:0 0;rotate:3deg}75%{translate:0 -6px;rotate:-2deg}100%{translate:0 0;rotate:0deg}}
+html body:not(#bta):not(#btb) #vista-inicio.activa #animalProgreso.salto-v27695:not(#btc){animation:salto-v27695 .8s cubic-bezier(.3,.7,.4,1)}
+@media (prefers-reduced-motion:reduce){html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-punto:not(#btc),html body:not(#bta):not(#btb) #vista-inicio.activa #animalProgreso.salto-v27695:not(#btc){animation:none!important}}

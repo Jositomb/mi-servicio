@@ -127,3 +127,8 @@ V276-27694 · Inicio
 1. Todo cabe sin que la barra inferior tape la semana/racha ni el aviso del plan.
 2. Halo de los globos suave (no marea); cifras de los globos sin cortarse con horas largas (p. ej. 12 h 45 min).
 3. Fondo con tinte según la hora; modo claro y oscuro.
+
+V276-27695
+1. Al abrir cada pestaña las cifras grandes suben desde 0 en medio segundo y acaban con el valor correcto (comprobar que ninguna se queda a medias).
+2. Icono del saludo (sol / atardecer / luna).
+3. Chispas, rebote al tocar un globo y salto de la pantera al tocarla.

@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5281,6 +5281,58 @@
     const r = document.documentElement;
     if (r.getAttribute("data-franja-v27694") !== f) r.setAttribute("data-franja-v27694", f);
     if (!window.__fr94T) window.__fr94T = setInterval(() => { try { fr94Instalar(); } catch (e) {} }, 600000);
+  }
+
+  /* 65 · V27695 · Las cifras clave cuentan desde 0 al abrir una pestaña, y la pantera responde al toque */
+  const CU95_RE = /^\d+(?:[.,]\d+)?(?:\s?(?:h|min|%))?(?:\s\d+(?:[.,]\d+)?\s?(?:min|h))?$/;
+  const CU95_SEL = ["#graficoInicio .orbita-actividad > span:not(.sector-icono)", "#graficoInicio .orbita-centro > strong", "#graficoInicio .orbita-actividad > b", "#porcentajeObjetivo",
+    "#vista-metaanual strong", "#vista-metaanual output", "#vista-estadisticas strong", "#vista-estadisticas output", "#vista-plan strong"];
+  let cu95Ult = 0;
+  function cu95Contar(el) {
+    if (!el || el.children.length || el.offsetHeight === 0) return;
+    const fin = el.textContent;
+    if (!/\d/.test(fin) || !/(h|min|%)/.test(fin) || !CU95_RE.test(fin.trim()) || fin.length > 16) return;
+    if (parseFloat(getComputedStyle(el).fontSize) < 13) return;
+    const partes = fin.split(/(\d+(?:[.,]\d+)?)/);
+    const t0 = performance.now(), dur = 650;
+    let ultimo = null;
+    function pinta(f) {
+      const txt = partes.map((p, i) => {
+        if (i % 2 === 0) return p;
+        const dec = (p.split(/[.,]/)[1] || "").length;
+        const v = parseFloat(p.replace(",", ".")) * f;
+        return (dec ? v.toFixed(dec) : String(Math.round(v))).replace(".", p.includes(",") ? "," : ".");
+      }).join("");
+      ultimo = txt; el.textContent = txt;
+    }
+    function paso(now) {
+      if (ultimo !== null && el.textContent !== ultimo) return; /* otro código ha cambiado el texto: no se pisa */
+      const x = Math.max(0, Math.min(1, (now - t0) / dur));
+      const f = 1 - Math.pow(1 - x, 3);
+      if (x >= 1) { el.textContent = fin; return; }
+      pinta(f); requestAnimationFrame(paso);
+    }
+    pinta(0); requestAnimationFrame(paso);
+  }
+  function cu95Vista() {
+    try {
+      if (movReducido() || document.documentElement.hasAttribute("data-ahorro-v27670")) return;
+      const ahora = Date.now(); if (ahora - cu95Ult < 700) return; cu95Ult = ahora;
+      const v = document.querySelector(".vista.activa"); if (!v) return;
+      CU95_SEL.forEach((sel) => document.querySelectorAll(sel).forEach((el) => { if (v.contains(el)) cu95Contar(el); }));
+    } catch (e) {}
+  }
+  function cu95Instalar() {
+    if (window.__cu95) return; window.__cu95 = true;
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".barra-navegacion .nav-item")) setTimeout(cu95Vista, 260); }, true);
+    window.addEventListener("miServicio:interfazListaV201", () => setTimeout(cu95Vista, 900), { once: true });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("#progresoPersonaje");
+      const an = a && document.getElementById("animalProgreso");
+      if (!an || movReducido()) return;
+      an.classList.remove("salto-v27695"); void an.offsetWidth; an.classList.add("salto-v27695");
+      setTimeout(() => an.classList.remove("salto-v27695"), 900);
+    });
   }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
