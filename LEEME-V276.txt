@@ -586,3 +586,8 @@ V276-27695 · Detalles vivos
 - La pantera salta al tocarla.
 - Ya existían y no se tocan: colores distintos por tipo de actividad, estrellas de noche, nombre en el saludo (si se configura).
 - Corrección: en la V27694 una llave sin cerrar dejaba un bloque de CSS dentro de «reducir movimiento»; arreglado y se comprueba con una prueba nueva.
+
+V276-27696 · Arreglo del total del globo central y rendimiento
+- El globo central (total del mes y periodos hoy/semana/año) ya NO se anima al contar: la cuenta de V27695 interfería con el guardado/restauración de su texto. Además, la tarjeta de los globos queda fuera de la entrada en cascada (animaciones con translate sobre capas líquidas pueden dejar el texto tapado en Safari). Pendiente de confirmar en iPhone.
+- Rendimiento: se retiraron los filtros de sombra de los globos (bajaban los fotogramas por segundo en la medición: 41 -> 28) y el desenfoque (blur) de la tarjeta de semana/racha. El velo de fondo por hora ahora es un degradado en el propio Inicio, sin capa fija.
+- Pruebas nuevas: total del globo central visible tras ir y volver de cada pestaña a distintos intervalos, y tras ciclar sus periodos.

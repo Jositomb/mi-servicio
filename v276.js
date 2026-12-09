@@ -5285,11 +5285,12 @@
 
   /* 65 · V27695 · Las cifras clave cuentan desde 0 al abrir una pestaña, y la pantera responde al toque */
   const CU95_RE = /^\d+(?:[.,]\d+)?(?:\s?(?:h|min|%))?(?:\s\d+(?:[.,]\d+)?\s?(?:min|h))?$/;
-  const CU95_SEL = ["#graficoInicio .orbita-actividad > span:not(.sector-icono)", "#graficoInicio .orbita-centro > strong", "#graficoInicio .orbita-actividad > b", "#porcentajeObjetivo",
+  const CU95_SEL = ["#graficoInicio .orbita-actividad > span:not(.sector-icono)", "#graficoInicio .orbita-actividad > b", "#porcentajeObjetivo",
     "#vista-metaanual strong", "#vista-metaanual output", "#vista-estadisticas strong", "#vista-estadisticas output", "#vista-plan strong"];
   let cu95Ult = 0;
   function cu95Contar(el) {
     if (!el || el.children.length || el.offsetHeight === 0) return;
+    if (el.closest && el.closest(".orbita-centro")) return; /* el globo central guarda y restaura su texto (periodos): no se anima */
     const fin = el.textContent;
     if (!/\d/.test(fin) || !/(h|min|%)/.test(fin) || !CU95_RE.test(fin.trim()) || fin.length > 16) return;
     if (parseFloat(getComputedStyle(el).fontSize) < 13) return;

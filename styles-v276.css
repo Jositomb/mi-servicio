@@ -16092,24 +16092,21 @@ html body:not(#bta):not(#btb) #vista-inicio.activa #recordatorioCopiaInicio .rec
 html body:not(#bta):not(#btb) #vista-inicio.activa #recordatorioCopiaInicio #textoRecordatorioCopia:not(#btc){display:none!important}
 html body:not(#bta):not(#btb) #vista-inicio.activa #recordatorioCopiaInicio .boton-recordatorio-copia:not(#btc){min-height:30px!important;height:30px!important;padding:0 12px!important;font-size:13px!important}
 html body:not(#bta):not(#btb) #vista-inicio.activa #botonCalendarioInicio:not(#btc){background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-/* 2 · Globos: halo que respira */
+/* 2 · (halo de los globos retirado: los filtros de sombra bajaban los fotogramas) */
 @keyframes halo-v27694{0%,100%{filter:drop-shadow(0 0 10px rgba(70,140,255,.40))}50%{filter:drop-shadow(0 0 24px rgba(90,170,255,.72))}}
-html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:halo-v27694 4.2s ease-in-out infinite}
-html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orb-anillo-v276 .orb-arco:not(#btc){filter:drop-shadow(0 0 5px rgba(120,190,255,.9))}
 /* 3 · Cifras de los globos más grandes y redondeadas */
 html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad > span:not(.sector-icono):not(#btc){font-size:21px!important;font-weight:800!important;letter-spacing:-.02em;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;white-space:nowrap}
 html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-centro > strong:not(#btc){font-size:14px!important;font-weight:800!important;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;white-space:nowrap}
 /* 4 · Fondo que cambia con la hora del día (suave) */
-html body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .6s}
-html[data-franja-v27694="manana"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc)::before{background:radial-gradient(120% 55% at 50% 0%,rgba(255,196,120,.30),transparent 70%)}
-html[data-franja-v27694="tarde"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc)::before{background:radial-gradient(120% 55% at 50% 0%,rgba(110,170,255,.28),transparent 70%)}
-html[data-franja-v27694="noche"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc)::before{background:radial-gradient(120% 55% at 50% 0%,rgba(120,90,230,.30),transparent 70%)}
+html[data-franja-v27694="manana"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc){background-image:linear-gradient(180deg,transparent 0,rgba(255,196,120,.30) 38%,transparent 80%)}
+html[data-franja-v27694="tarde"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc){background-image:linear-gradient(180deg,transparent 0,rgba(110,170,255,.28) 38%,transparent 80%)}
+html[data-franja-v27694="noche"] body:not(#bta):not(#btb) #vista-inicio.activa:not(#btc){background-image:linear-gradient(180deg,transparent 0,rgba(120,90,230,.30) 38%,transparent 80%)}
 /* 5 · Objetivo: porcentaje en degradado y tarjeta con profundidad */
 html body:not(#bta):not(#btb) #vista-inicio.activa #porcentajeObjetivo:not(#btc){text-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important;font-size:26px!important;font-weight:800!important;line-height:1;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){html body:not(#bta):not(#btb) #vista-inicio.activa #porcentajeObjetivo:not(#btc){background:linear-gradient(100deg,#2f7bff,#8a5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
 html body:not(#bta):not(#btb) #vista-inicio.activa #seccionObjetivoInicioV260 > .tarjeta:not(#btc){border-radius:24px!important;box-shadow:0 14px 34px rgba(40,80,160,.16),0 1px 0 rgba(255,255,255,.6) inset!important}
 /* 6 · Semana y racha: una sola tarjeta de cristal */
-html body:not(#bta):not(#btb) #vista-inicio.activa #semanaRachaV27631 .sr-tarjeta:not(#btc){border-radius:24px!important;background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 12px 28px rgba(40,80,160,.14)!important}
+html body:not(#bta):not(#btb) #vista-inicio.activa #semanaRachaV27631 .sr-tarjeta:not(#btc){border-radius:24px!important;background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 12px 28px rgba(40,80,160,.14)!important}
 html body:not(#bta):not(#btb) #vista-inicio.activa #semanaRachaV27631 .sr-llama:not(#btc){border-left:1px solid rgba(120,130,150,.22);padding-left:10px}
 @media (prefers-color-scheme:dark){
 html body:not(#bta):not(#btb) #vista-inicio.activa #semanaRachaV27631 .sr-tarjeta:not(#btc){background:rgba(44,48,62,.62)!important;border-color:rgba(255,255,255,.10)!important;box-shadow:0 12px 28px rgba(0,0,0,.35)!important}
@@ -16118,14 +16115,15 @@ html body:not(#bta):not(#btb) #vista-inicio.activa #porcentajeObjetivo:not(#btc)
 }
 /* 7 · Entrada en cascada de Inicio */
 @keyframes inicioEntra-v27694{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#btc){animation:inicioEntra-v27694 .45s cubic-bezier(.2,.8,.2,1) backwards}
-html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(2):not(#btc){animation-delay:.06s}
-html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(3):not(#btc){animation-delay:.12s}
-html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(4):not(#btc){animation-delay:.18s}
-html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:nth-of-type(n+5):not(#btc){animation-delay:.24s}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):not(#btc){animation:inicioEntra-v27694 .45s cubic-bezier(.2,.8,.2,1) backwards}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):nth-of-type(2):not(#btc){animation-delay:.06s}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):nth-of-type(3):not(#btc){animation-delay:.12s}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):nth-of-type(4):not(#btc){animation-delay:.18s}
+html:not([data-ahorro-v27670]) body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):nth-of-type(n+5):not(#btc){animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){
-html body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#btc),html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}}
+html body:not(#bta):not(#btb) #vista-inicio.activa > section:not(#seccionGraficoInicio):not(#btc),html body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}}
 html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio.activa #graficoInicio .orbita-actividad:not(#btc){animation:none!important}
+
 
 /* ===== V27695 · Inicio y todo: chispas, colores por actividad, saludo con icono, salto de la pantera ===== */
 #saludoDinamicoV195[data-contexto="normal"]::before{content:""!important;display:inline-block!important;width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:6px;font-size:1em!important;background:var(--ico-sal,#f5a524);-webkit-mask:var(--ico-sal-m) center/contain no-repeat;mask:var(--ico-sal-m) center/contain no-repeat}

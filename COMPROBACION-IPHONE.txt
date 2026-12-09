@@ -132,3 +132,7 @@ V276-27695
 1. Al abrir cada pestaña las cifras grandes suben desde 0 en medio segundo y acaban con el valor correcto (comprobar que ninguna se queda a medias).
 2. Icono del saludo (sol / atardecer / luna).
 3. Chispas, rebote al tocar un globo y salto de la pantera al tocarla.
+
+V276-27696
+1. Entrar en la app: el total del globo central se ve. Ir a otra pestaña y volver a Inicio varias veces (rápido y despacio): el total sigue visible.
+2. Tocar el globo central: hoy / semana / año / mes, y que al volver al mes aparezca el total correcto.
