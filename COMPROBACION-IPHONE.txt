@@ -122,3 +122,8 @@ V276-27693
 1. Títulos: icono dibujado con color en Plan, Meta, Historial y Datos (modo claro y oscuro).
 2. Modo oscuro: etiqueta de la pestaña activa legible en las 6 pestañas.
 3. Sensación de velocidad al abrir la app y cambiar de pestaña.
+
+V276-27694 · Inicio
+1. Todo cabe sin que la barra inferior tape la semana/racha ni el aviso del plan.
+2. Halo de los globos suave (no marea); cifras de los globos sin cortarse con horas largas (p. ej. 12 h 45 min).
+3. Fondo con tinte según la hora; modo claro y oscuro.

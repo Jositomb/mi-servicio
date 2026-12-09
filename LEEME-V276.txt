@@ -570,3 +570,11 @@ V276-27693 · Pulido y solidez
 - Modo oscuro: la etiqueta de la pestaña activa es clara y legible (antes, naranja o violeta sobre gris).
 - Medición con 2 años simulados (704 registros): la interfaz está lista a ~80 ms y cada cambio de pestaña tarda 40-190 ms en Chromium de escritorio. No se ha optimizado nada porque no hacía falta. En iPhone será más lento: pendiente de medir.
 - Ya existían (no se tocan): deshacer al borrar/editar, vibración al guardar (si el navegador la permite; iPhone suele ignorarla) y celebración al cumplir el objetivo.
+
+V276-27694 · Inicio más bonito
+- Aviso de copia como tira fina (se oculta solo su texto largo; el botón sigue). La fecha queda como encabezado limpio (sin tarjeta).
+- Globos con halo azul que respira y brillo en el arco. Cifras de los globos más grandes y redondeadas.
+- Fondo con un velo muy suave que cambia con la hora (mañana cálido, tarde azul, noche violeta).
+- Porcentaje del objetivo grande y con degradado; tarjetas de Objetivo y de semana/racha con más profundidad y efecto cristal.
+- Las tarjetas de Inicio entran en cascada. Todo se apaga con «reducir movimiento» y con ahorro de batería.
+- Probado: no se desborda en 402x874, 375x667 y 820x1180. Se descartó un destello al abrir porque agrandaba la tarjeta de los globos.

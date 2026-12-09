@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5272,6 +5272,15 @@
     const ref = ($("perfilCabV27629") && (typeof ajxPerfilDet === "function" && ajxPerfilDet() || $("perfilCabV27629")));
     if (ref && m.previousElementSibling !== ref) ref.insertAdjacentElement("afterend", m);
     AJ91.forEach(g => { const b = m.querySelector('[data-g="' + g.id + '"] small'); if (b) { const t = g.sub(); if (b.textContent !== t) b.textContent = t; } });
+  }
+
+  /* 64 · V27694 · Franja del día para el fondo de Inicio (solo un atributo; se escribe si cambia) */
+  function fr94Instalar() {
+    const h = new Date().getHours();
+    const f = h >= 6 && h < 12 ? "manana" : (h >= 12 && h < 20 ? "tarde" : "noche");
+    const r = document.documentElement;
+    if (r.getAttribute("data-franja-v27694") !== f) r.setAttribute("data-franja-v27694", f);
+    if (!window.__fr94T) window.__fr94T = setInterval(() => { try { fr94Instalar(); } catch (e) {} }, 600000);
   }
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
