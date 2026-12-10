@@ -2542,8 +2542,8 @@
     return new Promise((res, rej) => {
       try {
         if (!window.indexedDB) return rej(new Error("sin indexedDB"));
-        const r = indexedDB.open(RB_N, 1);
-        r.onupgradeneeded = () => { r.result.createObjectStore(RB_S); };
+        const r = indexedDB.open(RB_N, 2);
+        r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains(RB_S)) d.createObjectStore(RB_S); if (!d.objectStoreNames.contains("dias")) d.createObjectStore("dias"); };
         r.onsuccess = () => res(r.result);
         r.onerror = () => rej(r.error);
       } catch (e) { rej(e); }
@@ -2573,7 +2573,7 @@
     if (n < 1) return Promise.resolve(false); /* una copia vacía o ilegible nunca sustituye a la buena */
     const sig = (raw.registros || "") + "|" + (raw.preferencias || "") + "|" + (raw.agenda || "");
     if (sig === rbSig) return Promise.resolve(false);
-    return rbEscribir({ t: new Date().toISOString(), n: n, d: raw }).then(() => { rbSig = sig; rbEstado(); return true; }).catch(() => false);
+    return rbEscribir({ t: new Date().toISOString(), n: n, d: raw }).then(() => { rbSig = sig; rbEstado(); try { hd104Anotar(n, raw); } catch (e) {} return true; }).catch(() => false);
   }
   function rbFecha(t) { try { return new Date(t).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function rbEstado() {
@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5603,6 +5603,331 @@
   }
   window.MiServicioV27703 = { hz103, vz103Texto, pm103Proxima, pm103Datos, ol103Comprobar };
   ol103Instalar();
+
+  /* 71 · V27704 · Historial de 14 días (IndexedDB) y «Registrar varios días» */
+  const HD = { MAX: 14 };
+  function hd104Anotar(n, raw) {
+    const dia = fechaISO(new Date());
+    return rbAbrir().then((db) => new Promise((res) => {
+      try {
+        const tx = db.transaction("dias", "readwrite"), st = tx.objectStore("dias");
+        st.put({ t: new Date().toISOString(), n: n, d: raw }, dia);
+        const rq = st.getAllKeys();
+        rq.onsuccess = () => { const ks = (rq.result || []).slice().sort(); while (ks.length > HD.MAX) st.delete(ks.shift()); };
+        tx.oncomplete = () => { db.close(); res(true); }; tx.onerror = () => { db.close(); res(false); }; tx.onabort = () => { db.close(); res(false); };
+      } catch (e) { try { db.close(); } catch (x) {} res(false); }
+    })).catch(() => false);
+  }
+  function hd104Listar() {
+    return rbAbrir().then((db) => new Promise((res) => {
+      try {
+        const out = [], q = db.transaction("dias", "readonly").objectStore("dias").openCursor(null, "prev");
+        q.onsuccess = () => { const c = q.result; if (c) { out.push({ k: c.key, v: c.value }); c.continue(); } else { db.close(); res(out); } };
+        q.onerror = () => { db.close(); res([]); };
+      } catch (e) { try { db.close(); } catch (x) {} res([]); }
+    })).catch(() => []);
+  }
+  function hd104Fecha(k) { try { const p = k.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return k; } }
+  function hd104Pintar(det) {
+    const lista = det.querySelector(".hd-lista-v27704"); if (!lista) return;
+    hd104Listar().then((arr) => {
+      lista.textContent = "";
+      if (!arr.length) { const p = document.createElement("p"); p.className = "nota-v266"; p.textContent = "Todavía no hay días guardados. Se van creando solos mientras usas la app."; lista.appendChild(p); return; }
+      arr.forEach((it) => {
+        const f = document.createElement("div"); f.className = "fila-copia-v266";
+        const t = document.createElement("span"); t.textContent = hd104Fecha(it.k) + " · " + it.v.n + (it.v.n === 1 ? " registro" : " registros");
+        const b = document.createElement("button"); b.type = "button"; b.className = "boton-secundario"; b.textContent = "Restaurar"; b.dataset.k = it.k;
+        f.append(t, b); lista.appendChild(f);
+      });
+    });
+  }
+  function hd104Instalar() {
+    try {
+      const ref = $("idbEstadoV27651"); if (!ref || $("historia14V27704")) return;
+      const det = document.createElement("details"); det.id = "historia14V27704"; det.className = "copias-internas-v266";
+      det.innerHTML = '<summary>Historial de los últimos 14 días</summary><p class="nota-v266">Una imagen de tus datos por cada día de uso, guardada dentro de este dispositivo. Útil para «volver a como estaba el lunes». No sustituye a la copia JSON.</p><div class="hd-lista-v27704"></div>';
+      ref.insertAdjacentElement("afterend", det);
+      det.addEventListener("toggle", () => { if (det.open) hd104Pintar(det); });
+      det.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-k]"); if (!b) return;
+        hd104Listar().then((arr) => {
+          const it = arr.find((x) => x.k === b.dataset.k); if (!it) return;
+          if (!window.confirm("Se sustituirán tus datos actuales por cómo estaban el " + hd104Fecha(it.k) + " (" + it.v.n + " registros).\n\nTus datos actuales se guardan antes por seguridad. ¿Continuar?")) return;
+          try { const act = localStorage.getItem(RB_CLAVES.registros); if (act !== null && act.length < 2000000) localStorage.setItem("miServicio.respaldoPrevioV266", act); } catch (x) {}
+          rbRestaurar(it.v);
+        });
+      });
+    } catch (e) {}
+  }
+
+  const VD = { sel: new Set(), mes: null, tipo: "", min: 0 };
+  function vd104Cerrar() { const o = $("variosDiasV27704"); if (o) o.remove(); }
+  function vd104Resumen(o) {
+    const n = VD.sel.size, b = o.querySelector(".vd-ok"), r = o.querySelector(".vd-resumen");
+    const ok = n > 0 && VD.tipo && VD.min > 0;
+    b.disabled = !ok; b.textContent = n ? "Registrar " + n + (n === 1 ? " día" : " días") : "Registrar";
+    r.textContent = n && VD.min ? n + (n === 1 ? " día" : " días") + " × " + fmt(VD.min) + " = " + fmt(n * VD.min) : (n ? n + (n === 1 ? " día elegido" : " días elegidos") : "Toca los días en el calendario");
+  }
+  function vd104Pintar(o) {
+    const ym = VD.mes, g = o.querySelector(".vd-grid"), hoy = fechaISO(new Date());
+    o.querySelector(".vd-mes").textContent = new Date(ym[0], ym[1], 1, 12).toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+    const hay = new Set(); registros().forEach((r) => hay.add(String(r.fecha).slice(0, 10)));
+    g.textContent = "";
+    const prim = (new Date(ym[0], ym[1], 1, 12).getDay() + 6) % 7, nd = new Date(ym[0], ym[1] + 1, 0).getDate();
+    for (let i = 0; i < prim; i++) g.appendChild(document.createElement("i"));
+    for (let d = 1; d <= nd; d++) {
+      const f = ym[0] + "-" + String(ym[1] + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      const b = document.createElement("button"); b.type = "button"; b.textContent = String(d); b.dataset.f = f;
+      if (f > hoy) b.disabled = true;
+      if (f === hoy) b.classList.add("hoy");
+      if (hay.has(f)) b.classList.add("hay");
+      if (VD.sel.has(f)) b.classList.add("sel");
+      b.setAttribute("aria-pressed", VD.sel.has(f) ? "true" : "false");
+      g.appendChild(b);
+    }
+    const hm = new Date(), ahoraYM = hm.getFullYear() * 12 + hm.getMonth();
+    o.querySelector(".vd-sig").disabled = ym[0] * 12 + ym[1] >= ahoraYM;
+  }
+  function vd104Guardar(o) {
+    const fechas = Array.from(VD.sel).sort(), tipo = VD.tipo, min = VD.min;
+    if (!fechas.length || !V8_NOMBRE[tipo] || !(min > 0)) return;
+    const dup = fechas.filter((f) => typeof posibleDuplicadoV260 === "function" && posibleDuplicadoV260(estado.registros, { fecha: f, tipo, minutos: min, companero: "", notas: "", cursosBiblicos: 0 }));
+    if (dup.length && !window.confirm(dup.length + (dup.length === 1 ? " de esos días ya tiene" : " de esos días ya tienen") + " un registro idéntico de " + V8_NOMBRE[tipo] + " (" + fmt(min) + "). ¿Añadir igualmente?")) return;
+    const ahora = new Date().toISOString(), nuevos = fechas.map((fecha) => ({ id: crearID(), fecha, tipo, minutos: min, notas: "", companero: "", cursosBiblicos: 0, creadoEn: ahora, modificadoEn: ahora, sincronizacion: { estado: "pendiente", ultimaSincronizacion: null } }));
+    const antes = estado.registros.slice();
+    estado.registros.push(...nuevos);
+    if (!guardarRegistros()) { estado.registros = antes; avisoV202("No se pudo guardar. No se ha añadido nada."); return; }
+    vd104Cerrar();
+    try { nuevos.forEach((reg) => window.dispatchEvent(new CustomEvent("miServicio:registroGuardadoV188", { detail: { registro: reg, lote: true } }))); } catch (e) {}
+    actualizarTodaLaInterfaz();
+    const ids = new Set(nuevos.map((r) => r.id));
+    avisoV202("✓ " + nuevos.length + (nuevos.length === 1 ? " día" : " días") + " de " + V8_NOMBRE[tipo] + " · " + fmt(min * nuevos.length) + " en total", () => {
+      const ant = estado.registros;
+      estado.registros = ant.filter((r) => !ids.has(r.id));
+      if (!guardarRegistros()) { estado.registros = ant; avisoV202("No se pudo deshacer."); return; }
+      actualizarTodaLaInterfaz(); avisoV202("Registros deshechos");
+    });
+  }
+  function vd104Abrir() {
+    if ($("variosDiasV27704")) return;
+    const h = new Date(); VD.sel = new Set(); VD.mes = [h.getFullYear(), h.getMonth()]; VD.tipo = ""; VD.min = 0;
+    const tipos = V8_TIPOS.filter((t) => { try { return typeof actividadVisible !== "function" || actividadVisible(t[0]); } catch (e) { return true; } });
+    const o = document.createElement("div"); o.id = "variosDiasV27704"; o.className = "vd-fondo-v27704";
+    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Registrar varios días"><span class="qr-agarre" aria-hidden="true"></span><h3>Registrar varios días</h3>' +
+      '<div class="vd-cab"><button type="button" class="vd-ant" aria-label="Mes anterior">‹</button><strong class="vd-mes"></strong><button type="button" class="vd-sig" aria-label="Mes siguiente">›</button></div>' +
+      '<div class="vd-sem" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="vd-grid"></div>' +
+      '<div class="vd-atajos"><button type="button" class="vd-semana">Semana pasada</button><button type="button" class="vd-limpiar">Limpiar</button></div>' +
+      '<div class="vd-tipos">' + tipos.map((t) => '<button type="button" class="vd-tipo" data-t="' + t[0] + '">' + V8_NOMBRE[t[0]] + '</button>').join("") + '</div>' +
+      '<div class="vd-mins">' + [30, 60, 90, 120, 180, 240].map((m) => '<button type="button" class="vd-min" data-m="' + m + '">' + fmt(m) + '</button>').join("") + '</div>' +
+      '<p class="vd-resumen" aria-live="polite"></p><div class="vd-pie"><button type="button" class="vd-cancel">Cancelar</button><button type="button" class="vd-ok" disabled>Registrar</button></div></div>';
+    document.body.appendChild(o);
+    vd104Pintar(o); vd104Resumen(o);
+    o.addEventListener("click", (e) => {
+      if (e.target === o) return vd104Cerrar();
+      const t = e.target.closest("button"); if (!t || t.disabled) return;
+      if (t.dataset.f) { if (VD.sel.has(t.dataset.f)) VD.sel.delete(t.dataset.f); else VD.sel.add(t.dataset.f); t.classList.toggle("sel"); t.setAttribute("aria-pressed", VD.sel.has(t.dataset.f) ? "true" : "false"); vd104Resumen(o); }
+      else if (t.classList.contains("vd-ant")) { VD.mes = [new Date(VD.mes[0], VD.mes[1] - 1, 1).getFullYear(), new Date(VD.mes[0], VD.mes[1] - 1, 1).getMonth()]; vd104Pintar(o); }
+      else if (t.classList.contains("vd-sig")) { const n = new Date(VD.mes[0], VD.mes[1] + 1, 1); VD.mes = [n.getFullYear(), n.getMonth()]; vd104Pintar(o); }
+      else if (t.classList.contains("vd-limpiar")) { VD.sel = new Set(); vd104Pintar(o); vd104Resumen(o); }
+      else if (t.classList.contains("vd-semana")) {
+        const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); const hoy = fechaISO(new Date());
+        for (let i = 0; i < 7; i++) { const f = fechaISO(d); if (f <= hoy) VD.sel.add(f); d.setDate(d.getDate() + 1); }
+        const dd = new Date(); dd.setDate(dd.getDate() - ((dd.getDay() + 6) % 7) - 7); VD.mes = [dd.getFullYear(), dd.getMonth()]; vd104Pintar(o); vd104Resumen(o);
+      }
+      else if (t.classList.contains("vd-tipo")) { VD.tipo = t.dataset.t; o.querySelectorAll(".vd-tipo").forEach((b) => b.classList.toggle("sel", b === t)); vd104Resumen(o); }
+      else if (t.classList.contains("vd-min")) { VD.min = Number(t.dataset.m); o.querySelectorAll(".vd-min").forEach((b) => b.classList.toggle("sel", b === t)); vd104Resumen(o); }
+      else if (t.classList.contains("vd-cancel")) vd104Cerrar();
+      else if (t.classList.contains("vd-ok")) vd104Guardar(o);
+    });
+  }
+  function vd104Instalar() {
+    try {
+      const ref = $("fechaTextoV203"); if (!ref || $("variosDiasBtnV27704")) return;
+      const b = document.createElement("button"); b.type = "button"; b.id = "variosDiasBtnV27704"; b.className = "vd-enlace-v27704"; b.textContent = "📅 Registrar varios días a la vez";
+      b.addEventListener("click", vd104Abrir);
+      ref.insertAdjacentElement("afterend", b);
+    } catch (e) {}
+  }
+  window.MiServicioV27704 = { hd104Anotar, hd104Listar, vd104Abrir };
+
+  /* 72 · V27705 · Cómo te sentiste · Semana tipo · Búsqueda global */
+  const AN = { K: "miServicio.animoV27705", KA: "miServicio.animoActivoV27705", EMO: ["", "😟", "🙁", "😐", "🙂", "😄"], NOM: ["", "Muy mal", "Mal", "Normal", "Bien", "Muy bien"], t: 0 };
+  function an105Leer() { try { const a = JSON.parse(localStorage.getItem(AN.K) || "[]"); return Array.isArray(a) ? a.filter((x) => Array.isArray(x) && typeof x[0] === "string" && x[1] >= 1 && x[1] <= 5) : []; } catch (e) { return []; } }
+  function an105Anotar(id, n) { const a = an105Leer().filter((x) => x[0] !== id); a.push([id, n]); try { localStorage.setItem(AN.K, JSON.stringify(a.slice(-5000))); return true; } catch (e) { return false; } }
+  function an105Activo() { try { return localStorage.getItem(AN.KA) !== "0"; } catch (e) { return true; } }
+  function an105Cerrar() { clearTimeout(AN.t); const p = $("animoPreguntaV27705"); if (p) p.remove(); }
+  function an105Preguntar(id) {
+    an105Cerrar();
+    const p = document.createElement("div"); p.id = "animoPreguntaV27705"; p.className = "an-pill-v27705"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "¿Cómo te sentiste?");
+    p.innerHTML = '<span class="an-txt">¿Cómo te sentiste?</span>' + [1, 2, 3, 4, 5].map((n) => '<button type="button" data-n="' + n + '" aria-label="' + AN.NOM[n] + '">' + AN.EMO[n] + '</button>').join("") + '<button type="button" class="an-x" aria-label="Ahora no">✕</button>';
+    p.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("an-x")) return an105Cerrar();
+      const n = Number(b.dataset.n); if (!(n >= 1)) return;
+      const ok = an105Anotar(id, n); p.innerHTML = '<span class="an-txt">' + (ok ? AN.EMO[n] + " Anotado" : "No se pudo anotar") + '</span>'; clearTimeout(AN.t); AN.t = setTimeout(an105Cerrar, 1100);
+      try { an105Pintar(true); } catch (x) {}
+    });
+    document.body.appendChild(p); AN.t = setTimeout(an105Cerrar, 10000);
+  }
+  function an105Media(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0; }
+  function an105Num(x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); }
+  let an105Firma = "";
+  function an105Pintar(forzar) {
+    const vista = $("vista-estadisticas"); if (!vista || !vista.classList.contains("activa")) return;
+    let d = $("animoV27705");
+    if (!d) {
+      const ref = $("diasFuertesV27644") || $("statsPeriodoV183"); if (!ref) return;
+      d = document.createElement("details"); d.id = "animoV27705"; d.className = "stats-accordion-v183";
+      d.innerHTML = '<summary><span class="stats-accordion-icono-v183">🙂</span><span>Cómo te sientes</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><p class="an-resumen"></p><div class="an-barras"></div><p class="an-extra"></p><label class="an-pref"><input type="checkbox" class="an-chk"> Preguntarme cómo me sentí al guardar</label></div>';
+      ref.parentNode.insertBefore(d, ref.nextSibling);
+      const c = d.querySelector(".an-chk"); c.checked = an105Activo(); c.addEventListener("change", () => { try { localStorage.setItem(AN.KA, c.checked ? "1" : "0"); } catch (e) {} });
+    }
+    const regs = registros(), por = new Map(regs.map((r) => [r.id, r])), val = an105Leer().map((x) => [por.get(x[0]), x[1]]).filter((x) => x[0]);
+    const firma = val.length + "|" + val.map((x) => x[1]).join("");
+    if (!forzar && firma === an105Firma) return; an105Firma = firma;
+    const res = d.querySelector(".an-resumen"), bar = d.querySelector(".an-barras"), ex = d.querySelector(".an-extra"); bar.textContent = ""; ex.textContent = "";
+    if (val.length < 5) { res.textContent = "Valora al menos 5 salidas (llevas " + val.length + ") y verás aquí tus patrones. Te preguntaré con un toque al guardar."; return; }
+    const dias = Array.from({ length: 7 }, () => []), tipos = {}, comp = {};
+    val.forEach(([r, n]) => {
+      const p = String(r.fecha).slice(0, 10).split("-").map(Number); dias[(new Date(p[0], p[1] - 1, p[2], 12).getDay() + 6) % 7].push(n);
+      (tipos[r.tipo] = tipos[r.tipo] || []).push(n);
+      const c = String(r.companero || "").trim(); if (c) (comp[c.toLowerCase()] = comp[c.toLowerCase()] || { n: c, a: [] }).a.push(n);
+    });
+    const med = an105Media(val.map((x) => x[1])), emo = (m) => AN.EMO[Math.max(1, Math.min(5, Math.round(m)))];
+    let mejor = -1, mm = 0; dias.forEach((a, i) => { if (a.length >= 2 && an105Media(a) > mm) { mm = an105Media(a); mejor = i; } });
+    res.textContent = "Media: " + emo(med) + " " + an105Num(med) + " de 5 (" + val.length + " valoradas)" + (mejor >= 0 ? " · Tus mejores salidas: " + DF_DIAS[mejor].toLowerCase() + "s " + emo(mm) + " " + an105Num(mm) : "");
+    dias.forEach((a, i) => {
+      const f = document.createElement("div"); f.className = "df-fila" + (i === mejor ? " df-mejor" : "");
+      const l = document.createElement("span"); l.className = "df-dia"; l.textContent = DF_DIAS[i].slice(0, 3);
+      const pst = document.createElement("span"); pst.className = "df-pista"; const it = document.createElement("i"); it.style.width = a.length ? Math.max(6, Math.round(an105Media(a) / 5 * 100)) + "%" : "0%"; pst.appendChild(it);
+      const v = document.createElement("span"); v.className = "df-valor"; v.textContent = a.length ? emo(an105Media(a)) + " " + an105Num(an105Media(a)) : "—";
+      f.append(l, pst, v); bar.appendChild(f);
+    });
+    const partes = [];
+    let bt = "", bm = 0; Object.keys(tipos).forEach((t) => { if (tipos[t].length >= 2 && an105Media(tipos[t]) > bm) { bm = an105Media(tipos[t]); bt = t; } });
+    if (bt) partes.push("La actividad que más te anima: " + nombreTipo(bt) + " (" + an105Num(bm) + ").");
+    let bc = null; Object.values(comp).forEach((c) => { if (c.a.length >= 2 && (!bc || an105Media(c.a) > an105Media(bc.a))) bc = c; });
+    if (bc) partes.push("Con quien mejor te sientes: " + bc.n + " (" + an105Num(an105Media(bc.a)) + ").");
+    ex.textContent = partes.join(" ");
+  }
+  function an105Instalar() {
+    try {
+      if (!window.__an105) { window.__an105 = 1; window.addEventListener("miServicio:registroGuardadoV188", (ev) => { try { if (!an105Activo()) return; const d = ev.detail || {}; if (!d.registro || d.lote) return; const id = d.registro.id; setTimeout(() => an105Preguntar(id), 900); } catch (e) {} }); }
+      an105Pintar(false);
+    } catch (e) {}
+  }
+
+  /* Semana tipo */
+  const ST = { K: "miServicio.semanaTipoV27705" };
+  const ST_DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  function st105Leer() { try { const a = JSON.parse(localStorage.getItem(ST.K) || "[]"); return Array.isArray(a) ? a.filter((x) => x && Number.isInteger(x.d) && x.d >= 0 && x.d < 7 && V8_NOMBRE[x.t] && x.m > 0) : []; } catch (e) { return []; } }
+  function st105Cerrar() { const o = $("semanaTipoV27705"); if (o) o.remove(); }
+  function st105Recoger(o) {
+    const out = [];
+    o.querySelectorAll(".st-fila").forEach((f) => {
+      const t = f.querySelector(".st-act").value; if (!t) return;
+      const h = f.querySelector(".st-hora").value; out.push({ d: Number(f.dataset.d), t, m: Number(f.querySelector(".st-dur").value) || 60, h: /^([01]\d|2[0-3]):[0-5]\d$/.test(h) ? h : "" });
+    });
+    return out;
+  }
+  function st105Guardar(lista) { try { localStorage.setItem(ST.K, JSON.stringify(lista)); return true; } catch (e) { return false; } }
+  function st105Aplicar(lista, semana) {
+    const hoy = new Date(); hoy.setHours(12, 0, 0, 0); const lun = new Date(hoy); lun.setDate(lun.getDate() - ((lun.getDay() + 6) % 7) + (semana === "proxima" ? 7 : 0));
+    const anteriores = Object.assign({}, estado.agendaSalidas), nueva = Object.assign({}, estado.agendaSalidas); let puestos = 0, ocupados = 0;
+    const hoyIso = fechaISO(hoy);
+    lista.forEach((x) => {
+      const d = new Date(lun); d.setDate(d.getDate() + x.d); const f = fechaISO(d);
+      if (f < hoyIso) return; if (nueva[f]) { ocupados++; return; }
+      nueva[f] = { tipo: x.t, companero: "", minutosPrevistos: x.m, hora: x.h || "" }; puestos++;
+    });
+    if (!puestos) { avisoV202(ocupados ? "Esos días ya tienen plan: no he cambiado nada." : "No hay días por planificar en esa semana."); return false; }
+    estado.agendaSalidas = nueva;
+    if (!guardarAgendaSalidas()) { estado.agendaSalidas = anteriores; avisoV202("No se pudo guardar el plan."); return false; }
+    actualizarTodaLaInterfaz();
+    avisoV202("✓ " + puestos + (puestos === 1 ? " día planificado" : " días planificados") + (ocupados ? " · " + ocupados + " ya tenían plan" : ""), () => {
+      estado.agendaSalidas = anteriores; if (!guardarAgendaSalidas()) { avisoV202("No se pudo deshacer."); return; } actualizarTodaLaInterfaz(); avisoV202("Plan deshecho");
+    });
+    return true;
+  }
+  function st105Abrir() {
+    if ($("semanaTipoV27705")) return;
+    const ex = st105Leer(), o = document.createElement("div"); o.id = "semanaTipoV27705"; o.className = "vd-fondo-v27704 st-fondo-v27705";
+    const durs = [30, 60, 90, 120, 180, 240];
+    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Semana tipo"><span class="qr-agarre" aria-hidden="true"></span><h3>Semana tipo</h3><p class="st-sub">Cómo suele ser tu semana. Después la aplicas con un toque.</p>' +
+      ST_DIAS.map((n, i) => { const e = ex.find((x) => x.d === i); return '<div class="st-fila" data-d="' + i + '"><b>' + n.slice(0, 3) + '</b><select class="st-act" aria-label="Actividad del ' + n.toLowerCase() + '"><option value="">—</option>' + Object.keys(V8_NOMBRE).map((t) => '<option value="' + t + '"' + (e && e.t === t ? " selected" : "") + '>' + V8_NOMBRE[t] + '</option>').join("") + '</select><input class="st-hora" type="time" aria-label="Hora del ' + n.toLowerCase() + '" value="' + (e && e.h || "") + '"><select class="st-dur" aria-label="Duración del ' + n.toLowerCase() + '">' + durs.map((m) => '<option value="' + m + '"' + ((e ? e.m : 120) === m ? " selected" : "") + '>' + fmt(m) + '</option>').join("") + '</select></div>'; }).join("") +
+      '<div class="st-botones"><button type="button" class="st-esta">Guardar y aplicar a esta semana</button><button type="button" class="st-prox">Guardar y aplicar a la próxima</button><button type="button" class="st-solo">Solo guardar</button><button type="button" class="st-cerrar">Cerrar</button></div><p class="st-nota">Solo se planifican los días que aún no tienen plan. Se puede deshacer.</p></div>';
+    document.body.appendChild(o);
+    o.addEventListener("click", (e) => {
+      if (e.target === o) return st105Cerrar();
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("st-cerrar")) return st105Cerrar();
+      const lista = st105Recoger(o);
+      if (!st105Guardar(lista)) { avisoV202("No se pudo guardar la semana tipo."); return; }
+      st105Cerrar();
+      if (b.classList.contains("st-esta")) st105Aplicar(lista, "esta"); else if (b.classList.contains("st-prox")) st105Aplicar(lista, "proxima"); else avisoV202("✓ Semana tipo guardada");
+    });
+  }
+  function st105Instalar() {
+    try {
+      const ref = $("semanaMesV27685"); if (!ref || $("semanaTipoBtnV27705")) return;
+      const b = document.createElement("button"); b.type = "button"; b.id = "semanaTipoBtnV27705"; b.className = "sm-boton-v27685 st-boton-v27705"; b.textContent = "🗓️ Semana tipo";
+      b.addEventListener("click", st105Abrir); ref.insertAdjacentElement("afterend", b);
+    } catch (e) {}
+  }
+
+  /* Búsqueda global */
+  function bg105Norm(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function bg105Fecha(f) { try { const p = f.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { return f; } }
+  function bg105Buscar(q) {
+    const t = bg105Norm(q).split(/\s+/).filter(Boolean); if (!t.length) return null;
+    const ok = (h) => { const n = bg105Norm(h); return t.every((x) => n.includes(x)); };
+    const regs = registros().filter((r) => ok(bg105Fecha(String(r.fecha).slice(0, 10)) + " " + r.fecha + " " + nombreTipo(r.tipo) + " " + (r.companero || "") + " " + (r.notas || "") + " " + fmt(Number(r.minutos) || 0))).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    let ints = []; try { ints = JSON.parse(localStorage.getItem("miServicio.interesadosV276") || "[]"); if (!Array.isArray(ints)) ints = []; } catch (e) { ints = []; }
+    ints = ints.filter((p) => p && ok((p.nombre || "") + " " + (p.nota || "")));
+    let evs = []; try { evs = JSON.parse(localStorage.getItem("miServicio.eventosCalendarioV172") || "[]"); if (!Array.isArray(evs)) evs = []; } catch (e) { evs = []; }
+    evs = evs.filter((x) => x && /^\d{4}-\d{2}-\d{2}/.test(String(x.fecha)) && ok((x.titulo || x.title || "") + " " + bg105Fecha(String(x.fecha).slice(0, 10)))).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    const ag = estado.agendaSalidas || {}, planes = Object.keys(ag).filter((f) => /^\d{4}-\d{2}-\d{2}$/.test(f) && ag[f] && ok("plan " + bg105Fecha(f) + " " + (ag[f].companero || "") + " " + nombreTipo(ag[f].tipo) + " " + (ag[f].hora || ""))).sort().reverse();
+    return { regs, ints, evs, planes, ag };
+  }
+  function bg105Cerrar() { const o = $("busquedaV27705"); if (o) o.remove(); }
+  function bg105Ir(vista) { const n = document.querySelector('.nav-item[data-vista="' + vista + '"]'); if (n) n.click(); }
+  function bg105Pintar(o, q) {
+    const cont = o.querySelector(".bg-res"), r = bg105Buscar(q); cont.textContent = "";
+    if (!r) { const p = document.createElement("p"); p.className = "bg-vacio"; p.textContent = "Busca por nombre, nota, actividad, fecha («octubre», «sábado»)…"; cont.appendChild(p); return; }
+    const total = r.regs.length + r.ints.length + r.evs.length + r.planes.length;
+    if (!total) { const p = document.createElement("p"); p.className = "bg-vacio"; p.textContent = "Nada encontrado para «" + q.trim() + "»."; cont.appendChild(p); return; }
+    const grupo = (titulo, items, fn) => {
+      if (!items.length) return;
+      const h = document.createElement("h4"); h.textContent = titulo + " (" + items.length + ")"; cont.appendChild(h);
+      items.slice(0, 20).forEach((it) => { const b = document.createElement("button"); b.type = "button"; b.className = "bg-item"; const x = fn(it); b.innerHTML = "<b></b><small></small>"; b.firstChild.textContent = x[0]; b.lastChild.textContent = x[1]; b.addEventListener("click", x[2]); cont.appendChild(b); });
+      if (items.length > 20) { const p = document.createElement("p"); p.className = "bg-mas"; p.textContent = "…y " + (items.length - 20) + " más. Afina la búsqueda."; cont.appendChild(p); }
+    };
+    grupo("Registros", r.regs, (x) => [nombreTipo(x.tipo) + " · " + fmt(Number(x.minutos) || 0), bg105Fecha(String(x.fecha).slice(0, 10)) + (x.companero ? " · con " + x.companero : "") + (x.notas ? " · " + String(x.notas).slice(0, 50) : ""), () => { bg105Cerrar(); bg105Ir("historial"); setTimeout(() => { const i = $("buscarHistorialV260"); if (i) { i.value = q.trim(); i.dispatchEvent(new Event("input", { bubbles: true })); } }, 450); }]);
+    grupo("Interesados", r.ints, (x) => [x.nombre || "(sin nombre)", x.nota || "", () => { bg105Cerrar(); bg105Ir("registrar"); setTimeout(() => { const b = $("libretaV276"); if (b) b.click(); }, 500); }]);
+    grupo("Planes", r.planes, (f) => [nombreTipo(r.ag[f].tipo) + (r.ag[f].hora ? " · " + r.ag[f].hora : "") + (r.ag[f].companero ? " · con " + r.ag[f].companero : ""), bg105Fecha(f), () => { bg105Cerrar(); bg105Ir("plan"); }]);
+    grupo("Eventos", r.evs, (x) => [x.titulo || x.title, bg105Fecha(String(x.fecha).slice(0, 10)), () => { bg105Cerrar(); bg105Ir("plan"); setTimeout(() => { const i = $("buscarCalendarioV260"); if (i) { i.value = q.trim(); i.dispatchEvent(new Event("input", { bubbles: true })); } }, 450); }]);
+  }
+  function bg105Abrir() {
+    if ($("busquedaV27705")) return;
+    const o = document.createElement("div"); o.id = "busquedaV27705"; o.className = "bg-fondo-v27705"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Buscar");
+    o.innerHTML = '<div class="bg-hoja"><div class="bg-cab"><input class="bg-q" type="search" placeholder="Buscar en toda la app" enterkeyhint="search" autocomplete="off" autocapitalize="off" aria-label="Buscar en toda la app"><button type="button" class="bg-cerrar">Cerrar</button></div><div class="bg-res" aria-live="polite"></div></div>';
+    document.body.appendChild(o);
+    const i = o.querySelector(".bg-q"); let t = 0;
+    i.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => bg105Pintar(o, i.value), 120); });
+    o.querySelector(".bg-cerrar").addEventListener("click", bg105Cerrar);
+    o.addEventListener("click", (e) => { if (e.target === o) bg105Cerrar(); });
+    o.addEventListener("keydown", (e) => { if (e.key === "Escape") bg105Cerrar(); });
+    bg105Pintar(o, ""); i.focus();
+  }
+  function bg105Instalar() {
+    try {
+      const av = $("abrirAjustesV260"); if (!av || $("buscarGlobalV27705")) return;
+      const b = document.createElement("button"); b.type = "button"; b.id = "buscarGlobalV27705"; b.className = "bg-boton-v27705"; b.setAttribute("aria-label", "Buscar en toda la app"); b.title = "Buscar";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+      b.addEventListener("click", bg105Abrir); av.parentNode.insertBefore(b, av);
+    } catch (e) {}
+  }
+  window.MiServicioV27705 = { an105Leer, an105Anotar, an105Pintar, st105Leer, st105Aplicar, bg105Buscar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

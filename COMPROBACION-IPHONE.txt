@@ -165,3 +165,7 @@ V276-27701 (detalle del día): en Plan, tocar un día con y sin actividad -> apa
 V276-27702: (1) Inicia el cronómetro en Registrar y vuelve a Inicio: la pantera debe mostrar la insignia de la actividad y moverse suavemente; al parar, volver a lo normal. (2) Con actividad registrada hoy: insignia ⭐. (3) Meta: si no eres precursor regular, tarjeta con la pantera.
 
 V276-27703: (1) Inicio > escena de la pantera: toca el altavoz y comprueba que habla en español (con el interruptor de silencio desactivado y volumen alto). (2) Fila "Próxima medalla" bajo la racha: tócala. (3) Inicia el cronómetro, déjalo >5 h (o simúlalo) y reabre la app: debe preguntar la hora de fin.
+
+V276-27704: (1) Registrar > «Registrar varios días a la vez»: elige 2-3 días, actividad y tiempo, registra y comprueba en Historial; prueba «Deshacer». (2) Ajustes > Mis datos > «Historial de los últimos 14 días» (aparecerá tras usar la app unos minutos): comprueba que lista el día de hoy. NO pulses Restaurar salvo que quieras volver a ese día.
+
+V276-27705: (1) Guarda un registro: debe salir la píldora de caritas; toca una. Mira Datos > Más > «Cómo te sientes». (2) Plan > «Semana tipo»: define 2-3 días y pulsa «Guardar y aplicar a la próxima»; comprueba el calendario y prueba «Deshacer». (3) Botón 🔍 de la cabecera: busca un nombre, un mes o una nota y toca un resultado. Comprueba que el título de cada pestaña no queda tapado en tu iPhone.
