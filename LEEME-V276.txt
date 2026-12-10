@@ -630,3 +630,10 @@ V276-27699 · Sin pastilla y manta más realista
 - Meta anual sin meta activa: tarjeta con degradado, tu personaje y una nota. Textos originales intactos.
 - Revisado y NO tocado: el mapa de calor del año ya existe en Datos > Año (bajo "Ver calendario"); los totales por día del Historial existen pero están ocultos a propósito (clase rp-oculto); las barras de la semana ya tienen degradado.
 - Sin cambios en datos, claves ni copias de seguridad.
+
+== V276-27703 · La pantera te habla · Próxima medalla · Cronómetro olvidado ==
+- La pantera te habla: botón de altavoz en la escena de Inicio. Lee en voz alta (voz del sistema, es-ES, sin conexión) saludo, horas de hoy/semana/mes, % del objetivo, racha y próxima medalla, y muestra el mismo texto en una burbuja. Se detiene al tocar otra vez o al salir de la app. La pantera se mueve suavemente mientras habla (sin animación con "reducir movimiento"/ahorro).
+- Próxima medalla: fila fina dentro de la tarjeta de racha (Inicio) con anillo de progreso: la medalla más cercana (racha 3/7/14, 50/100/250/500 h u objetivo del mes). Al tocarla abre Datos > Más (Logros). Solo se muestra en pantallas de 840 px de alto o más para no romper el ajuste sin desplazamiento de Inicio.
+- Cronómetro olvidado: si lleva 5 h o más en marcha, al abrir la app pregunta a qué hora terminaste; valida la hora (después del inicio y no futura); al confirmar, carga el tiempo en el formulario de Registrar para que lo revises y guardes (no guarda nada solo). "Sigo en marcha" no vuelve a preguntar durante 3 h.
+- Aurora: el disco se reduce un poco (54 %) para caber con la fila nueva.
+- Sin cambios en datos, claves de registros ni copias de seguridad. Clave nueva solo de sesión: miServicio.olvidoPosponeV27703 (sessionStorage).

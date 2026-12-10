@@ -16167,7 +16167,7 @@ html body:not(#bta):not(#btb) #vista-inicio.activa #animalProgreso.salto-v27695:
 @media (prefers-reduced-motion:reduce){.aurora-giro-v297,.aurora-punta-v297{animation:none!important}}
 html[data-ahorro-v27670] .aurora-giro-v297,html[data-ahorro-v27670] .aurora-punta-v297{animation:none!important}
 body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio .grafico-personal-v260.aurora-v297,html body #vista-inicio .grafico-personal-v260.aurora-v297{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px;height:100%;min-height:0;padding:8px 10px;box-sizing:border-box}
-html body #vista-inicio .aurora-v297 .aurora-disco-v297{flex:0 0 auto;width:min(58%,236px);height:auto;max-width:none;max-height:none;aspect-ratio:1/1}
+html body #vista-inicio .aurora-v297 .aurora-disco-v297{flex:0 0 auto;width:min(54%,236px);height:auto;max-width:none;max-height:none;aspect-ratio:1/1}
 html body #vista-inicio .aurora-v297 circle.aurora-arco-v297{transform:rotate(-90deg)!important;transform-origin:120px 120px!important;transform-box:view-box!important;transition:none!important}
 .chispa-racha-v297{position:absolute;pointer-events:none;font-style:normal;font-size:13px;line-height:1;color:#ffb020;z-index:5;margin:-6px 0 0 -6px}
 .gesto-v297{position:absolute;left:-6px;top:4px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(20,30,60,.25);pointer-events:none;z-index:4;animation:gestoBalanceo-v297 3.4s ease-in-out infinite}
@@ -16257,3 +16257,52 @@ html body #vista-metaanual .meta-sin-objetivo > span{font-size:0;line-height:0;d
 .msv-img-v27702{width:104px;height:104px;object-fit:contain;filter:none;opacity:.95}
 .msv-nota-v27702{display:block;color:var(--text-secondary);font-size:13px;margin-top:2px}
 html body #vista-inicio #animalProgreso > .gesto-v297{left:auto!important;right:-2px!important}
+
+/* ===== V27703 · Pantera que habla · Próxima medalla · Cronómetro olvidado ===== */
+#progresoPersonaje{position:relative}
+.voz-pantera-v27703{position:absolute;top:8px;right:8px;z-index:6;width:36px;height:36px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#2f5fd0;background:rgba(255,255,255,.82);box-shadow:0 4px 12px rgba(30,60,140,.25),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent;transition:scale .18s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.voz-pantera-v27703 svg{width:20px;height:20px}
+.voz-pantera-v27703:active{scale:.9}
+.voz-pantera-v27703.on{background:linear-gradient(135deg,#4f6bed,#8a5cf0);color:#fff}
+.habla-burbuja-v27703{position:absolute;left:10px;right:54px;top:8px;z-index:5;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.93);color:#1c2433;font-size:12.5px;line-height:1.35;font-weight:600;box-shadow:0 6px 18px rgba(30,60,140,.22);max-height:calc(100% - 16px);overflow:auto;animation:burbujaEntra-v27703 .25s ease-out both}
+.habla-burbuja-v27703[hidden]{display:none}
+@keyframes burbujaEntra-v27703{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes habla-v27703{0%,100%{translate:0 0}50%{translate:0 -4px}}
+html body:not(#bta):not(#btb) #vista-inicio #animalProgreso.habla-v27703:not(.dormida-v298) img:not(#btc){animation:habla-v27703 .5s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){html body:not(#bta):not(#btb) #vista-inicio #animalProgreso.habla-v27703:not(.dormida-v298) img:not(#btc){animation:none!important}.habla-burbuja-v27703{animation:none}}
+html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio #animalProgreso.habla-v27703:not(.dormida-v298) img:not(#btc){animation:none!important}
+@media (prefers-color-scheme:dark){.voz-pantera-v27703{background:rgba(40,46,66,.85);color:#a9c0ff}.habla-burbuja-v27703{background:rgba(32,36,52,.95);color:#eef2ff}}
+
+.pm-sec-v27703{margin-top:8px}
+.pm-v27703{width:100%;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;border:0;border-radius:18px;background:rgba(240,146,43,.13);color:inherit;text-align:left;font:inherit;-webkit-tap-highlight-color:transparent;transition:scale .18s cubic-bezier(.3,1.6,.5,1)}
+.pm-v27703:active{scale:.98}
+.pm-anillo-v27703{--p:0%;flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#f0922b var(--p),rgba(120,130,150,.25) 0)}
+.pm-ico-v27703{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.pm-txt-v27703{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;line-height:1.25}
+.pm-txt-v27703 small{flex:0 0 100%;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b3680f}
+.pm-txt-v27703 strong{font-size:14px;font-weight:800}
+.pm-txt-v27703 em{font-style:normal;font-size:12.5px;color:var(--text-secondary,#6b7280)}
+.pm-flecha-v27703{font-size:20px;color:var(--text-secondary,#9aa3b2)}
+@media (prefers-color-scheme:dark){.pm-v27703{background:rgba(240,146,43,.16)}.pm-ico-v27703{background:#2b3042}.pm-txt-v27703 small{color:#f5b45f}}
+:root[data-modo-v276=oscuro] .pm-v27703{background:rgba(240,146,43,.16)}
+:root[data-modo-v276=oscuro] .pm-txt-v27703 small{color:#f5b45f}
+:root[data-modo-v276=claro] .pm-v27703{background:rgba(240,146,43,.13)}
+:root[data-modo-v276=claro] .pm-txt-v27703 small{color:#b3680f}
+
+.olvido-v27703{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(10,14,28,.55);animation:olvidoFondo-v27703 .2s ease-out both}
+.olvido-hoja-v27703{width:min(100%,460px);padding:20px 18px 16px;border-radius:26px;background:#fff;color:#1c2433;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.olvido-hoja-v27703 h3{margin:0;font-size:20px}
+.olvido-hoja-v27703 p{margin:0;font-size:15px;line-height:1.4}
+.olvido-hoja-v27703 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.olvido-hoja-v27703 input{font:inherit;font-size:20px;padding:10px 12px;border-radius:14px;border:1px solid rgba(120,130,150,.4);background:#f4f6fb;color:#1c2433}
+.olvido-hoja-v27703 .ol-error{color:#c62828;font-weight:700;font-size:13px}
+.olvido-hoja-v27703 small{color:#6b7280;font-size:12px}
+.olvido-botones-v27703{display:flex;flex-direction:column;gap:8px}
+.olvido-botones-v27703 button{font:inherit;font-weight:800;font-size:16px;padding:13px;border-radius:16px;border:0}
+.olvido-botones-v27703 .ol-ok{background:linear-gradient(135deg,#4f6bed,#8a5cf0);color:#fff}
+.olvido-botones-v27703 .ol-sigo{background:#eef1f8;color:#1c2433}
+@keyframes olvidoFondo-v27703{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.olvido-v27703{animation:none}}
+@media (prefers-color-scheme:dark){.olvido-hoja-v27703{background:#232738;color:#eef2ff}.olvido-hoja-v27703 input{background:#2c3247;color:#eef2ff;border-color:rgba(255,255,255,.18)}.olvido-botones-v27703 .ol-sigo{background:#2f364d;color:#eef2ff}.olvido-hoja-v27703 small{color:#9aa3b2}}
+/* La tarjeta «Próxima medalla» solo aparece si hay altura de sobra (Inicio debe caber sin desplazarse) */
+@media (max-height:839px){.pm-sec-v27703{display:none!important}}

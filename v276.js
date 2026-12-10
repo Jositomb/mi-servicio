@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5451,6 +5451,158 @@
       const p = c.querySelector("p"); if (p && !c.querySelector(".msv-nota-v27702")) { const n = document.createElement("small"); n.className = "msv-nota-v27702"; n.textContent = "Mientras tanto, tu objetivo del mes sigue contando en Inicio."; p.insertAdjacentElement("afterend", n); }
     } catch (e) {}
   }
+
+  /* 70 · V27703 · La pantera te habla · Próxima medalla · Cronómetro olvidado */
+  function hz103(min) {
+    min = Math.round(Math.max(0, min)); const h = Math.floor(min / 60), m = min % 60;
+    const a = h ? h + (h === 1 ? " hora" : " horas") : "", b = m ? m + (m === 1 ? " minuto" : " minutos") : "";
+    return a && b ? a + " y " + b : (a || b || "cero minutos");
+  }
+  function pm103Datos() {
+    const regs = registros(), hoy = new Date(), hoyIso = fechaISO(hoy), clave = hoyIso.slice(0, 7);
+    let minHoy = 0, minSem = 0; const lun = new Date(hoy); lun.setDate(lun.getDate() - ((lun.getDay() + 6) % 7)); const lunIso = fechaISO(lun);
+    regs.forEach((r) => { const f = String(r.fecha).slice(0, 10), m = Math.max(0, Number(r.minutos) || 0); if (f === hoyIso) minHoy += m; if (f >= lunIso && f <= hoyIso) minSem += m; });
+    const mes = regs.filter((r) => String(r.fecha).startsWith(clave + "-"));
+    let cm = 0; try { cm = calcularComputoMesMeta(mes).computable; } catch (e) { cm = mes.reduce((a, r) => a + Math.max(0, Number(r.minutos) || 0), 0); }
+    let info = null; try { info = window.MiServicioV267.calcularLogros(regs); } catch (e) {}
+    return { minHoy, minSem, cm, obj: objetivo(), info };
+  }
+  function pm103Proxima(d) {
+    const info = d.info; if (!info) return null; const g = info.ganados || {}, c = [];
+    [[3, "racha3", "🔥", "En marcha"], [7, "racha7", "⚡", "Semana de constancia"], [14, "racha14", "🚀", "Imparable"]].forEach(([n, id, ic, nom]) => {
+      if (!g[id]) c.push({ id, ic, nom, frac: Math.min(0.999, info.rachaActual / n), falta: (n - info.rachaActual) + ((n - info.rachaActual) === 1 ? " día seguido" : " días seguidos"), habla: (n - info.rachaActual) + ((n - info.rachaActual) === 1 ? " día seguido" : " días seguidos") });
+    });
+    [[50, "h50", "⏳"], [100, "h100", "⌛"], [250, "h250", "💎"], [500, "h500", "👑"]].forEach(([h, id, ic]) => {
+      if (!g[id]) { const f = Math.max(0, h * 60 - info.horasTotales); c.push({ id, ic, nom: h + " horas", frac: Math.min(0.999, info.horasTotales / (h * 60)), falta: fmt(f), habla: hz103(f) }); }
+    });
+    if (!g.objetivo && d.obj > 0) { const f = Math.max(0, d.obj - d.cm); c.push({ id: "objetivo", ic: "🎯", nom: "Objetivo cumplido", frac: Math.min(0.999, d.cm / d.obj), falta: fmt(f), habla: hz103(f) }); }
+    c.sort((a, b) => b.frac - a.frac); return c[0] || null;
+  }
+  let pm103Clave = "";
+  function pm103Instalar() {
+    try {
+      const ref = $("semanaRachaV27631"); if (!ref) return;
+      const regs = registros(), ult = regs.length ? String(regs[regs.length - 1].fecha) : "", clave = regs.length + "|" + ult + "|" + fechaISO(new Date()) + "|" + objetivo();
+      let sec = $("proxMedallaV27703");
+      if (sec && clave === pm103Clave) return;
+      const d = pm103Datos(), p = pm103Proxima(d);
+      if (!p) { if (sec) sec.remove(); pm103Clave = clave; return; }
+      if (!sec) {
+        sec = document.createElement("div"); sec.id = "proxMedallaV27703"; sec.className = "pm-sec-v27703";
+        sec.innerHTML = '<button type="button" class="pm-v27703" aria-label="Ver tus medallas"><span class="pm-anillo-v27703"><b class="pm-ico-v27703"></b></span><span class="pm-txt-v27703"><small>Próxima medalla</small><strong class="pm-nom-v27703"></strong><em class="pm-falta-v27703"></em></span><span class="pm-flecha-v27703" aria-hidden="true">›</span></button>';
+        ref.appendChild(sec);
+        sec.querySelector("button").addEventListener("click", () => {
+          const n = document.querySelector('.nav-item[data-vista="estadisticas"]'); if (n) n.click();
+          setTimeout(() => { const t = [...document.querySelectorAll("#vista-estadisticas button")].find((b) => b.textContent.trim() === "Más" && b.offsetParent); if (t) t.click(); setTimeout(() => { const l = $("logrosV267"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start", behavior: movReducido() ? "auto" : "smooth" }); }, 350); }, 350);
+        });
+      }
+      const set = (sel, v) => { const e = sec.querySelector(sel); if (e && e.textContent !== v) e.textContent = v; };
+      set(".pm-ico-v27703", p.ic); set(".pm-nom-v27703", p.nom); set(".pm-falta-v27703", "Te faltan " + p.falta);
+      const pc = Math.round(p.frac * 100) + "%"; const an = sec.querySelector(".pm-anillo-v27703"); if (an.style.getPropertyValue("--p") !== pc) an.style.setProperty("--p", pc);
+      pm103Clave = clave;
+    } catch (e) {}
+  }
+
+  /* La pantera te habla (voz del sistema, sin conexión) */
+  const VZ = { hablando: false };
+  function vz103Texto() {
+    const d = pm103Datos(), h = new Date().getHours(), t = [];
+    t.push(h < 13 ? "Buenos días." : h < 21 ? "Buenas tardes." : "Buenas noches.");
+    t.push(d.minHoy > 0 ? "Hoy llevas " + hz103(d.minHoy) + "." : "Hoy todavía no has registrado actividad.");
+    if (d.minSem > 0) t.push("Esta semana llevas " + hz103(d.minSem) + ".");
+    let pc = 0;
+    if (d.obj > 0) {
+      pc = Math.round(d.cm * 100 / d.obj);
+      t.push("En el mes llevas " + hz103(d.cm) + " de " + hz103(d.obj) + ", el " + pc + " por ciento." + (d.cm >= d.obj ? " ¡Objetivo cumplido!" : " Te faltan " + hz103(d.obj - d.cm) + "."));
+    }
+    if (d.info && d.info.rachaActual >= 2) t.push("Llevas " + d.info.rachaActual + " días seguidos.");
+    const p = pm103Proxima(d); if (p) t.push("Tu próxima medalla es " + p.nom + ": te faltan " + p.habla + ".");
+    t.push(pc >= 100 ? "¡Enhorabuena, lo has conseguido!" : pc >= 60 ? "Vas a muy buen ritmo." : "Poco a poco, tú puedes.");
+    return t.join(" ");
+  }
+  function vz103Voz() {
+    try { const vs = window.speechSynthesis.getVoices() || []; return vs.find((v) => /^es[-_]ES/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null; } catch (e) { return null; }
+  }
+  function vz103Parar() {
+    VZ.hablando = false;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const an = $("animalProgreso"); if (an) an.classList.remove("habla-v27703");
+    const b = $("vozPanteraV27703"); if (b) { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); }
+    const bu = $("hablaBurbujaV27703"); if (bu) bu.hidden = true;
+  }
+  function vz103Hablar() {
+    if (VZ.hablando) { vz103Parar(); return; }
+    const texto = vz103Texto(), b = $("vozPanteraV27703"), an = $("animalProgreso");
+    let bu = $("hablaBurbujaV27703");
+    if (!bu) { bu = document.createElement("div"); bu.id = "hablaBurbujaV27703"; bu.className = "habla-burbuja-v27703"; bu.setAttribute("role", "status"); const pp = $("progresoPersonaje"); if (pp) pp.appendChild(bu); }
+    bu.textContent = texto; bu.hidden = false;
+    VZ.hablando = true; if (b) { b.classList.add("on"); b.setAttribute("aria-pressed", "true"); } if (an) an.classList.add("habla-v27703");
+    const fin = () => { if (VZ.hablando) vz103Parar(); };
+    try {
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") { setTimeout(fin, Math.min(15000, 3000 + texto.length * 45)); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(texto); u.lang = "es-ES"; u.rate = 1; u.pitch = 1.05;
+      const v = vz103Voz(); if (v) u.voice = v;
+      u.onend = fin; u.onerror = fin; window.speechSynthesis.speak(u);
+      setTimeout(fin, Math.min(60000, 6000 + texto.length * 90));
+    } catch (e) { setTimeout(fin, 4000); }
+  }
+  function vz103Instalar() {
+    try {
+      const pp = $("progresoPersonaje"); if (!pp || $("vozPanteraV27703")) return;
+      const b = document.createElement("button"); b.type = "button"; b.id = "vozPanteraV27703"; b.className = "voz-pantera-v27703";
+      b.setAttribute("aria-label", "Escuchar cómo vas"); b.setAttribute("aria-pressed", "false"); b.title = "Escuchar cómo vas";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5H4z" fill="currentColor"/><path d="M15.2 9a4 4 0 0 1 0 6M17.6 6.6a7.4 7.4 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      b.addEventListener("click", (ev) => { ev.stopPropagation(); vz103Hablar(); });
+      pp.appendChild(b);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible" && VZ.hablando) vz103Parar(); });
+    } catch (e) {}
+  }
+
+  /* Cronómetro olvidado: si lleva muchas horas en marcha, pregunta a qué hora terminaste */
+  const OL = { K: "miServicio.olvidoPosponeV27703", UMBRAL: 5 * 3600000 };
+  function ol103Cerrar() { const o = $("olvidoCronV27703"); if (o) o.remove(); }
+  function ol103Comprobar() {
+    try {
+      if ($("olvidoCronV27703")) return;
+      let e = null; try { e = JSON.parse(localStorage.getItem("miServicio.cronometroV264") || "null"); } catch (x) {}
+      if (!e || !(e.inicio > 0) || e.pausado) return;
+      const ahora = Date.now(), trans = ahora - e.inicio - (Number(e.pausas) || 0);
+      if (trans < OL.UMBRAL) return;
+      let pos = 0; try { pos = Number(sessionStorage.getItem(OL.K)) || 0; } catch (x) {}
+      if (pos > ahora) return;
+      const ini = new Date(e.inicio), hhmm = (d) => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      const sug = new Date(Math.min(ahora, e.inicio + 2 * 3600000));
+      const nombre = nombreTipo(e.tipo) || "actividad";
+      const ov = document.createElement("div"); ov.id = "olvidoCronV27703"; ov.className = "olvido-v27703"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Cronómetro olvidado");
+      ov.innerHTML = '<div class="olvido-hoja-v27703"><h3>¿Sigues con el cronómetro?</h3><p>Tu cronómetro de <b></b> lleva <b class="ol-dur"></b> en marcha, desde las <b class="ol-ini"></b>.</p><label>¿A qué hora terminaste?<input type="time" class="ol-hora" required></label><p class="ol-error" hidden></p><div class="olvido-botones-v27703"><button type="button" class="ol-ok">Terminar a esa hora</button><button type="button" class="ol-sigo">Sigo en marcha</button></div><small>Se cargará en el formulario para que lo revises antes de guardar.</small></div>';
+      const bs = ov.querySelectorAll("b"); bs[0].textContent = nombre; bs[1].textContent = fmt(trans / 60000); bs[2].textContent = hhmm(ini);
+      ov.querySelector(".ol-hora").value = hhmm(sug);
+      ov.querySelector(".ol-sigo").addEventListener("click", () => { try { sessionStorage.setItem(OL.K, String(Date.now() + 3 * 3600000)); } catch (x) {} ol103Cerrar(); });
+      ov.querySelector(".ol-ok").addEventListener("click", () => {
+        const v = ov.querySelector(".ol-hora").value, er = ov.querySelector(".ol-error"), m = /^(\d{2}):(\d{2})$/.exec(v);
+        const mal = (t) => { er.textContent = t; er.hidden = false; };
+        if (!m) return mal("Elige la hora a la que terminaste.");
+        const fin = new Date(e.inicio); fin.setHours(+m[1], +m[2], 0, 0); if (fin.getTime() <= e.inicio) fin.setDate(fin.getDate() + 1);
+        if (fin.getTime() <= e.inicio || fin.getTime() > Date.now() + 60000) return mal("Esa hora no es posible: debe ser después de las " + hhmm(ini) + " y no futura.");
+        let act = null; try { act = JSON.parse(localStorage.getItem("miServicio.cronometroV264") || "null"); } catch (x) {}
+        if (!act || act.inicio !== e.inicio) { ol103Cerrar(); return; }
+        act.pausado = Math.min(fin.getTime(), Date.now());
+        try { localStorage.setItem("miServicio.cronometroV264", JSON.stringify(act)); } catch (x) { return mal("No se pudo guardar (sin espacio)."); }
+        ol103Cerrar();
+        const n = document.querySelector('.nav-item[data-vista="registrar"]'); if (n) n.click();
+        setTimeout(() => { const t = $("cronTerminarV264"); if (t) t.click(); }, 400);
+      });
+      document.body.appendChild(ov);
+    } catch (x) {}
+  }
+  function ol103Instalar() {
+    setTimeout(ol103Comprobar, 2500);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(ol103Comprobar, 800); });
+    setInterval(ol103Comprobar, 300000);
+  }
+  window.MiServicioV27703 = { hz103, vz103Texto, pm103Proxima, pm103Datos, ol103Comprobar };
+  ol103Instalar();
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
