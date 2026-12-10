@@ -5395,8 +5395,10 @@
       let z = an.querySelector(":scope > .zzz-v298"), m = an.querySelector(":scope > .manta-v298");
       if (noche && !z) {
         z = document.createElement("span"); z.className = "zzz-v298"; z.setAttribute("aria-hidden", "true"); z.innerHTML = "<i>z</i><i>z</i><i>z</i>"; an.appendChild(z);
-        m = document.createElement("span"); m.className = "manta-v298"; m.setAttribute("aria-hidden", "true"); an.appendChild(m);
-      } else if (!noche && z) { z.remove(); if (m) m.remove(); }
+        m = document.createElement("span"); m.className = "manta-v298"; m.setAttribute("aria-hidden", "true");
+        m.innerHTML = '<svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="mantaG98" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#5f4cd0"/></linearGradient></defs><path d="M2 52C1 36 8 26 22 27C31 19 42 17 54 21C66 15 82 18 91 27C98 33 99 43 97 52Z" fill="url(#mantaG98)"/><path d="M10 31C20 28 26 36 24 52M38 24C46 30 46 40 42 52M62 23C70 29 72 40 68 52M82 27C88 33 90 42 88 52" fill="none" stroke="#3c2aa0" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/><path d="M14 30C26 24 40 21 54 24C68 20 80 22 90 29" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M84 28C92 34 94 42 93 52L98 52C99 43 98 33 91 27Z" fill="#fff" fill-opacity=".22"/></svg>'; an.appendChild(m);
+        const al = document.createElement("span"); al.className = "almohada-v298"; al.setAttribute("aria-hidden", "true"); an.appendChild(al);
+      } else if (!noche && z) { z.remove(); if (m) m.remove(); const al = an.querySelector(":scope > .almohada-v298"); if (al) al.remove(); }
     } catch (e) {}
   }
 

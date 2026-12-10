@@ -604,3 +604,7 @@ V276-27698 · Escena del objetivo con más protagonismo de la pantera
 - La pantera es ~30 % más grande y la escena más alta (150 px; 118 px en pantallas pequeñas).
 - De noche (21:00-07:00) se acuesta: la imagen se gira de lado, con manta y «z» que suben, y se queda en un punto fijo. De día se levanta sola. Con «reducir movimiento» las «z» no se animan. Es la misma imagen girada (no hay pose nueva).
 - No se tocan datos ni claves.
+
+V276-27699 · Sin pastilla y manta más realista
+- Se quita la pastilla «Te faltan…» (queda oculta). Su texto sigue saliendo en el globito al tocar a la pantera: cada toque muestra la siguiente frase (ritmo, desglose, «Te faltan…»), por lo que puede hacer falta tocar dos veces.
+- Manta dibujada en SVG con volumen: borde ondulado que sigue el cuerpo, pliegues, costura, dobladillo y sombra; almohada bajo la cabeza.

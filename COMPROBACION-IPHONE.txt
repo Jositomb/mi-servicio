@@ -148,3 +148,7 @@ V276-27698
 1. Inicio: debajo de la escena ya no hay dos filas; arriba a la derecha de la escena, la pastilla «Te faltan…» completa, sin cortarse.
 2. Pantera más grande, bien apoyada en la barra y sin tapar la pastilla.
 3. De noche: tumbada con manta y «z»; al amanecer se levanta. Tocarla sigue mostrando el globito.
+
+V276-27699
+1. Inicio: la escena sin pastilla. Tocar la pantera: sale la frase y, al volver a tocar, «Te faltan…».
+2. De noche: manta con pliegues y almohada junto a la cabeza.
