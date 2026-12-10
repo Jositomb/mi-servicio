@@ -1,5 +1,5 @@
-const BUILD = "V276-27700";
-const CACHE = "mi-servicio-v27700";
+const BUILD = "V276-27701";
+const CACHE = "mi-servicio-v27701";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./app-v276.js": "1c7c03cfab93848373aafc2ff419ee4c998ab6a6305f06acc313188ee6a6107c",
@@ -12,13 +12,13 @@ const CODIGO = {
   "./historial-v262.js": "74149a065f9546991970eb9f87e2ac44235405e2d82a8ebe46dbc799c2b0c7f0",
   "./legacy-bridge-v260.js": "7a9f294149fecaa1bc9941ae6d87a97d47955de70b3a53e90b2258be6618f9c0",
   "./mejoras-v260.js": "cde6be90bb0422b66bb3183c0638b8a22bd9817b65a3519e328b89a36b8c3319",
-  "./planificacion-v260.js": "3a88dd2e2036597e63529ff065e757c7a66f161daba0b897fcb6435c4088d7d0",
+  "./planificacion-v260.js": "d948052deaacaffbcbd7c4d3c2e07ddc6471bd6c1c3c08ed0f75e0364e3b815c",
   "./registrar-ui-v260.js": "c4b2ee8a2196d8ae063e4a5984a27cefb2c6e58fd77c617422fd2a61e4aa7205",
   "./registrar-v260.js": "d3b7fcc9c7fb5b62681ef154302ac084a8088ed7ccfe144f5eb78ab8d52aa667",
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v260.js": "84802105aac0a94f9d3636d20c41de8110bb25517e0e8e2e65ebd6519dbe0c7a",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "fb0bd02fbe66a0cb4a1a1ecfddbf9f708958c5deaf225f253af5a4224f5915e7",
+  "./styles-v276.css": "ae142dd66cc544dbd7a02f482af1c6ca7fafba0afae8dfaaaa5bb4b4f1b3702d",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v276.js": "10571a199a575d036e72631311861a67e8b9b3ea110cddd2615dfc03fead3444",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",

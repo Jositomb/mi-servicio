@@ -617,3 +617,8 @@ V276-27699 · Sin pastilla y manta más realista
 - Resumen de la semana: "Esta semana · X de Y" con barra de progreso (solo en vista de semana).
 - No se ha tocado ningún dato, clave de almacenamiento ni copia de seguridad.
 - No incluido a propósito: rachas unidas (idea 3).
+
+== V276-27701 · Arreglo: al tocar un día del calendario la app se bloqueaba ==
+- Causa: el diálogo "Detalle del día" estaba siempre dentro de la vista Inicio. Con el calendario en Plan, Inicio está oculta: el diálogo se abría como modal pero invisible (0x0) y bloqueaba todos los toques. (Ocurría también en V27699 y V27700.)
+- Arreglo (planificacion-v260.js): el diálogo se mueve a la vista activa antes de abrirse, y un seguro lo cierra si no llegara a verse. CSS: los estilos del diálogo valen en Inicio y en Plan.
+- Prueba nueva t_dia101: el detalle se ve, se cierra con la X, tras cerrar la app responde y las pestañas funcionan (402, 375 y 820 px).

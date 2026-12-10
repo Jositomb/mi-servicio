@@ -1092,12 +1092,17 @@ function instalarDetalleEmergenteV260(){
 }
 function abrirDetalleDiaV260(dia,mes,anio,registros){
     const dialogo=instalarDetalleEmergenteV260();if(!dialogo)return;
+    /* V27701 · El diálogo vive en la vista visible (Inicio o Plan); si no, quedaba oculto y bloqueaba toda la pantalla. */
+    try{const host=document.querySelector(".vista.activa");if(host&&dialogo.parentNode!==host&&!dialogo.open)host.appendChild(dialogo);}catch(e){}
     mostrarDetalleDiaCalendario(dia,mes,anio,registros);
     dialogo.setAttribute("aria-label",new Date(anio,mes,dia).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
     if(!dialogo.open){
         dialogo.showModal();
         desbordamientoAnteriorV260=document.documentElement.style.overflow;
         document.documentElement.style.overflow="hidden";
+        /* Seguro: si por lo que sea no se ve, se cierra para no dejar la app bloqueada. */
+        const r=dialogo.getBoundingClientRect();
+        if(r.width<2||r.height<2){dialogo.close();return;}
     }
     dialogo.querySelector(".detalle-emergente-contenido-v260").scrollTop=0;
 }

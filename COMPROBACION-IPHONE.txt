@@ -159,3 +159,5 @@ V276-27700 (calendario): comprobar en iPhone/iPad
 3. Título del mes con degradado, flechas redondas, botón "Ver mes completo".
 4. Barra "Esta semana" visible en semana y oculta en mes.
 5. Día de hoy destacado con aro.
+
+V276-27701 (detalle del día): en Plan, tocar un día con y sin actividad -> aparece la tarjeta "Detalle del día"; cerrar con la X o tocando fuera; comprobar que los botones y pestañas responden. Probar también "Planificar" y "Registrar este día" desde la tarjeta.
