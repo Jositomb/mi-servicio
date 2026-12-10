@@ -649,3 +649,12 @@ V276-27699 · Sin pastilla y manta más realista
 - Semana tipo: botón «🗓️ Semana tipo» en Plan. Hoja con los 7 días (actividad, hora, duración). Se guarda en miServicio.semanaTipoV27705 (lista; entra en la copia JSON). «Guardar y aplicar a esta semana / a la próxima» crea planes en la agenda (miServicio.agendaSalidas, misma estructura de siempre) solo en días futuros y SIN plan (nunca pisa los existentes); con «Deshacer».
 - Búsqueda global: botón 🔍 en la cabecera (junto al avatar). Busca sin distinguir tildes ni mayúsculas, varias palabras a la vez, en registros (fecha, actividad, compañero, notas, tiempo), interesados, planes y eventos. Al tocar un resultado abre Historial/Registrar (libreta)/Plan con la búsqueda aplicada. Solo lee.
 - Sin cambios en la estructura de los registros ni en claves existentes. Claves nuevas: animoV27705 y semanaTipoV27705 (en copia JSON), animoActivoV27705 (local).
+
+V276-27706 · Calendario de Plan
+- Deslizar el calendario a izquierda/derecha cambia de semana (de mes en la vista de mes), con transición suave. Botón «↩︎ Volver a hoy» cuando no estás en la semana actual. El gesto no cambia de pestaña.
+- Vista de mes: columna extra con el total de horas de cada semana y mini barra (frente a tu objetivo semanal).
+- Previsto vs hecho: el plan cumplido se rellena; el plan pasado sin cumplir se marca en ámbar.
+- Pulsación larga en un día: hoja para planificar (actividad, tiempo, hora, acompañante). En un plan pendiente: «Registrar lo planificado», «Pasar a hoy», «Quitar plan». Con deshacer.
+- Icono del tiempo por día (próximos 7 días, open-meteo; usa la localidad de Ajustes). Si no hay internet simplemente no aparece. Solo se guarda en el dispositivo; no entra en copias.
+- Datos: se sigue usando agendaSalidas con la misma estructura. Sin claves nuevas en copias JSON.
+- Subir todos: sw.js, index.html, styles-v276.css, v276.js.

@@ -16383,3 +16383,37 @@ html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio #animalProgreso.
 .bg-vacio,.bg-mas{margin:10px 4px;color:#6b7280;font-size:14px}
 @media (prefers-reduced-motion:reduce){.bg-fondo-v27705{animation:none}}
 @media (prefers-color-scheme:dark){.bg-hoja{background:#232738;color:#eef2ff}.bg-q{background:#2c3247;border-color:rgba(255,255,255,.18)}.bg-cerrar{color:#a9c0ff}.bg-item{background:#2c3247}.bg-item small,.bg-res h4,.bg-vacio,.bg-mas{color:#9aa3b2}}
+
+/* ===== V27706 · Calendario de Plan: semanas, total semanal, previsto/hecho, tiempo, plan con pulsación larga ===== */
+#vista-plan .con-semtot-v27706 #calendarioInicio{grid-template-columns:repeat(7,minmax(0,1fr)) 42px!important}
+#vista-plan .con-semtot-v27706 .calendario-semana{grid-template-columns:repeat(7,minmax(0,1fr)) 42px!important}
+.con-semtot-v27706 .calendario-dia:nth-child(8n+6) .calendario-dia-numero,.con-semtot-v27706 .calendario-dia:nth-child(8n+7) .calendario-dia-numero{color:inherit}
+.cal-semtot-v27706{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 1px;font-size:11px;line-height:1;color:var(--text-secondary,#6b7280)}
+.cal-semtot-v27706 b{font-weight:800;font-size:11px;letter-spacing:-.02em;color:color-mix(in srgb,var(--acento-tab,#f0782c) 80%,currentColor)}
+.cal-semtot-v27706 i{display:block;width:26px;height:4px;border-radius:2px;background:rgba(120,130,150,.22);overflow:hidden}
+.cal-semtot-v27706 u{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--acento-tab,#f0782c),var(--acento-tab-2,#ff5a5f));text-decoration:none}
+.cal-semtot-v27706.fila-oc-v27685{display:none}
+#calendarioInicio .calendario-dia{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cal-clima-v27706{position:absolute;top:1px;right:2px;font-size:11px;line-height:1;pointer-events:none}
+[data-sem-v27685="1"] .cal-clima-v27706{font-size:15px;top:2px;right:3px}
+.calendario-dia[data-plan-v27706="hecho"] .calendario-etiqueta-v260.es-prevista{background:currentColor!important;border-style:solid!important}
+.calendario-dia[data-plan-v27706="pendiente"]{box-shadow:inset 0 0 0 2px rgba(245,166,35,.75);border-radius:14px}
+.calendario-dia[data-plan-v27706="pendiente"] .calendario-etiqueta-v260.es-prevista{border-color:#f5a623!important;color:#f5a623!important}
+@keyframes semSig-v27706{from{opacity:.2;translate:28px 0}to{opacity:1;translate:0 0}}
+@keyframes semAnt-v27706{from{opacity:.2;translate:-28px 0}to{opacity:1;translate:0 0}}
+#calendarioInicio.sw-sig-v27706{animation:semSig-v27706 .26s ease-out both}
+#calendarioInicio.sw-ant-v27706{animation:semAnt-v27706 .26s ease-out both}
+@media (prefers-reduced-motion:reduce){#calendarioInicio.sw-sig-v27706,#calendarioInicio.sw-ant-v27706{animation:none}}
+.pd-pend{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(245,166,35,.16)}
+.pd-pend b{font-size:14px;color:#b3680f}
+.pd-pend-b{display:flex;gap:8px;flex-wrap:wrap}
+.pd-pend-b button{flex:1 1 auto;padding:10px 12px;border:0;border-radius:14px;background:#f5a623;color:#fff;font:inherit;font-size:14px;font-weight:800}
+.pd-campos{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.pd-campos label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#6b7280}
+.pd-campos input{font:inherit;font-size:15px;padding:9px 8px;border-radius:12px;border:1px solid rgba(120,130,150,.35);background:#f4f6fb;color:#1c2433;min-width:0;width:100%}
+.pd-quitar{border:0;background:none;color:#c62828;font:inherit;font-weight:800;font-size:14px;padding:6px}
+@media (prefers-color-scheme:dark){.pd-campos input{background:#2c3247;color:#eef2ff;border-color:rgba(255,255,255,.18)}.pd-pend b{color:#f5b45f}.pd-campos label{color:#9aa3b2}}
+.hoy-btn-v27706{display:block;margin:2px auto 6px;padding:7px 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--acento-tab,#f0782c) 16%,transparent);color:var(--acento-tab,#f0782c);font:inherit;font-size:13px;font-weight:800}
+.hoy-btn-v27706[hidden]{display:none}
+html body:not(#bta):not(#btb) #vista-plan #calendarioInicio .calendario-dia[data-plan-v27706="pendiente"] .calendario-dia-numero:not(#btc){box-shadow:0 0 0 2px #f5a623;border-radius:999px;color:#b3680f!important}
+html body:not(#bta):not(#btb) #vista-plan #calendarioInicio .calendario-dia[data-plan-v27706="pendiente"]{box-shadow:none}

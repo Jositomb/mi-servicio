@@ -1837,7 +1837,7 @@
     let s = null;
     const bloqueado = el => {
       if (!el || !el.closest) return true;
-      if (el.closest('input,textarea,select,[contenteditable="true"],.registro-card,[role="dialog"],[aria-modal="true"],.qr-fondo,#curiosidadV27655,#vista-ajustes,#segmentoStatsV264,.barra-navegacion,details[open] > .ajustes-cuerpo')) return true;
+      if (el.closest('input,textarea,select,[contenteditable="true"],.registro-card,[role="dialog"],[aria-modal="true"],.qr-fondo,#curiosidadV27655,#calendarioInicio,.calendario-semana,#semanaResumenV27700,#vista-ajustes,#segmentoStatsV264,.barra-navegacion,details[open] > .ajustes-cuerpo')) return true;
       for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 4) return true; if (cs.position === "fixed") return true; }
       return false;
     };
@@ -5183,15 +5183,17 @@
       b = document.createElement("button"); b.type = "button"; b.id = "semanaMesV27685"; b.className = "sm-boton-v27685";
       b.addEventListener("click", () => {
         const completo = ls(S85_K) === "1";
-        if (completo) { lsDel(S85_K); const a = $("mesActualCalendarioV260"); if (a) a.click(); }
+        if (completo) { lsDel(S85_K); CL.off = 0; const a = $("mesActualCalendarioV260"); if (a) a.click(); }
         else lsSet(S85_K, "1");
         s85Calendario();
       });
       const ref = art.querySelector(".calendario-cabecera"); if (ref) ref.insertAdjacentElement("afterend", b); else art.insertBefore(b, art.firstChild);
     }
     const completo = ls(S85_K) === "1";
-    const kids = [...cal.children], hoy = kids.findIndex(e => e.classList.contains("hoy") && !e.classList.contains("calendario-otro-mes-v260"));
-    const semana = !completo && hoy >= 0, fila = Math.floor(hoy / 7);
+    const kids = [...cal.children].filter(e => !e.classList.contains("cal-semtot-v27706")), hoy = kids.findIndex(e => e.classList.contains("hoy") && !e.classList.contains("calendario-otro-mes-v260"));
+    const semana = !completo && (hoy >= 0 || CL.off !== 0); let fila = hoy >= 0 ? Math.floor(hoy / 7) : 0;
+    if (semana && CL.off !== 0) { const r = cl106Fila(kids); if (r === -2) return; if (r >= 0) fila = r; }
+    if (!semana || CL.off === 0) CL.nav = 0;
     if (semana) { if (art.getAttribute("data-sem-v27685") !== "1") art.setAttribute("data-sem-v27685", "1"); } else if (art.hasAttribute("data-sem-v27685")) art.removeAttribute("data-sem-v27685");
     kids.forEach((e, i) => { const ocultar = semana && Math.floor(i / 7) !== fila; if (e.classList.contains("fila-oc-v27685") !== ocultar) e.classList.toggle("fila-oc-v27685", ocultar); });
     const txt = completo ? "Ver solo esta semana" : "Ver mes completo ›";
@@ -5201,7 +5203,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5433,7 +5435,7 @@
         const fila = document.querySelector(".tarjeta-calendario-inicio .calendario-semana"); if (!fila) return; fila.parentNode.insertBefore(r, fila);
       }
       if (r.hidden) r.hidden = false;
-      const txt = "Esta semana · " + fmt(tot) + (meta ? " de " + fmt(meta) : "");
+      const txt = (CL.off === 0 ? "Esta semana" : cl106Rango(f0, f1)) + " · " + fmt(tot) + (meta ? " de " + fmt(meta) : "");
       const t = r.querySelector(".srv-texto"); if (t.textContent !== txt) t.textContent = txt;
       const w = meta ? Math.min(100, Math.round(tot * 100 / meta)) : (tot ? 100 : 0);
       const i = r.querySelector(".srv-barra i"); if (i.style.width !== w + "%") i.style.width = w + "%";
@@ -5928,6 +5930,182 @@
     } catch (e) {}
   }
   window.MiServicioV27705 = { an105Leer, an105Anotar, an105Pintar, st105Leer, st105Aplicar, bg105Buscar };
+
+  /* 73 · V27706 · Calendario de Plan: semanas deslizables · total semanal · previsto/hecho · tiempo por día · plan con pulsación larga */
+  const CL = { off: 0, nav: 0, lp: 0, lpT: 0, K: "miServicio.previsionDiasV27706", cargando: false };
+  function cl106Lunes(d) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function cl106Iso(f) { const p = f.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+  function cl106Rango(f0, f1) {
+    const a = cl106Iso(f0), b = cl106Iso(f1), m = (d) => d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
+    return a.getMonth() === b.getMonth() ? a.getDate() + "–" + b.getDate() + " " + m(b) : a.getDate() + " " + m(a) + " – " + b.getDate() + " " + m(b);
+  }
+  function cl106Fila(kids) {
+    const lun = cl106Lunes(new Date()); lun.setDate(lun.getDate() + 7 * CL.off);
+    const f0 = fechaISO(lun), dom = new Date(lun); dom.setDate(dom.getDate() + 6); const f1 = fechaISO(dom);
+    const i = kids.findIndex((e) => { const f = e.dataset && e.dataset.fechaV260; return f && f >= f0 && f <= f1; });
+    if (i >= 0) return Math.floor(i / 7);
+    const vis = kids.find((e) => e.dataset && e.dataset.fechaV260); if (!vis || CL.nav >= 3) return -1;
+    const mostrado = vis.dataset.fechaV260.slice(0, 7), jue = new Date(lun); jue.setDate(jue.getDate() + 3); const obj = fechaISO(jue).slice(0, 7);
+    const b = $(obj > mostrado ? "mesSiguienteCalendarioV260" : "mesAnteriorCalendarioV260"); if (!b) return -1;
+    CL.nav++; b.click(); return -2;
+  }
+  function cl106Mover(dir) {
+    const art = document.querySelector("#panelCalendarioInicio .tarjeta-calendario-inicio"), cal = $("calendarioInicio"); if (!art || !cal) return;
+    if (art.getAttribute("data-sem-v27685") === "1") {
+      const n = Math.max(-52, Math.min(52, CL.off + dir)); if (n === CL.off) return; CL.off = n; CL.nav = 0;
+      if (!movReducido()) { cal.classList.remove("sw-sig-v27706", "sw-ant-v27706"); void cal.offsetWidth; cal.classList.add(dir > 0 ? "sw-sig-v27706" : "sw-ant-v27706"); clearTimeout(CL.lpT); CL.lpT = setTimeout(() => cal.classList.remove("sw-sig-v27706", "sw-ant-v27706"), 400); }
+      s85Calendario(); try { ca100Instalar(); cl106Instalar(); } catch (e) {}
+    } else { const b = $(dir > 0 ? "mesSiguienteCalendarioV260" : "mesAnteriorCalendarioV260"); if (b) b.click(); }
+  }
+  function cl106Previsiones() { try { const o = JSON.parse(localStorage.getItem(CL.K) || "null"); return o && o.d ? o : null; } catch (e) { return null; } }
+  function cl106Cargar() {
+    if (CL.cargando || !navigator.onLine || Date.now() < (CL.espera || 0)) return;
+    const c = cl106Previsiones(), loc = (function () { try { return localStorage.getItem("miServicio.localidadTiempo") || "Arteixo"; } catch (e) { return "Arteixo"; } })();
+    if (c && c.loc === loc && Date.now() - c.t < 3 * 3600000 && c.lat) return;
+    CL.cargando = true;
+    const fin = (fallo) => { CL.cargando = false; if (fallo !== undefined) CL.espera = Date.now() + 10 * 60000; };
+    const geo = (c && c.loc === loc && c.lat) ? Promise.resolve({ latitude: c.lat, longitude: c.lon })
+      : fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(loc) + "&count=1&language=es&format=json").then((r) => r.json()).then((g) => { if (!g.results || !g.results[0]) throw 0; return g.results[0]; });
+    geo.then((g) => fetch("https://api.open-meteo.com/v1/forecast?latitude=" + g.latitude + "&longitude=" + g.longitude + "&daily=weather_code,temperature_2m_max,precipitation_probability_max&forecast_days=7&timezone=auto").then((r) => r.json()).then((d) => {
+      if (!d.daily || !d.daily.time) throw 0; const m = {};
+      d.daily.time.forEach((f, i) => { m[f] = [d.daily.weather_code[i], Math.round(d.daily.temperature_2m_max[i]), Math.round(d.daily.precipitation_probability_max[i] || 0)]; });
+      try { localStorage.setItem(CL.K, JSON.stringify({ t: Date.now(), loc, lat: g.latitude, lon: g.longitude, d: m })); } catch (e) {}
+      fin(); try { cl106Instalar(); } catch (e) {}
+    })).catch(() => fin(1));
+  }
+  function cl106Emoji(code) { try { return window.MiServicioTiempo.describirCodigo(code); } catch (e) { return ["🌤️", "Tiempo variable"]; } }
+  function cl106Instalar() {
+    try {
+      const cal = $("calendarioInicio"); if (!cal) return;
+      const art = cal.closest(".tarjeta-calendario-inicio"); if (!art) return;
+      const dias = [...cal.querySelectorAll("button.calendario-dia[data-fecha-v260]")]; if (!dias.length) return;
+      const hoy = fechaISO(new Date()), ag = estado.agendaSalidas || {}, porDia = new Map();
+      registros().forEach((r) => { const f = String(r.fecha).slice(0, 10); porDia.set(f, (porDia.get(f) || 0) + Math.max(0, Number(r.minutos) || 0)); });
+      const prev = cl106Previsiones(), dd = prev ? prev.d : {};
+      dias.forEach((b) => {
+        const f = b.dataset.fechaV260, p = ag[f];
+        const st = p ? ((porDia.get(f) || 0) > 0 ? "hecho" : (f < hoy ? "pendiente" : "futuro")) : "";
+        if ((b.getAttribute("data-plan-v27706") || "") !== st) { if (st) b.setAttribute("data-plan-v27706", st); else b.removeAttribute("data-plan-v27706"); }
+        let w = b.querySelector(":scope > .cal-clima-v27706"); const c = dd[f];
+        if (!c) { if (w) w.remove(); }
+        else {
+          const [ic, desc] = cl106Emoji(c[0]), tit = desc + " · " + c[1] + "° · lluvia " + c[2] + "%";
+          if (!w) { w = document.createElement("span"); w.className = "cal-clima-v27706"; w.setAttribute("aria-hidden", "true"); b.appendChild(w); }
+          if (w.textContent !== ic) w.textContent = ic; if (w.title !== tit) w.title = tit;
+        }
+      });
+      const modoMes = art.getAttribute("data-sem-v27685") !== "1";
+      if (art.classList.contains("con-semtot-v27706") !== modoMes) art.classList.toggle("con-semtot-v27706", modoMes);
+      cl106Cargar();
+      let hb = $("hoyBtnV27706");
+      if (!hb) { hb = document.createElement("button"); hb.type = "button"; hb.id = "hoyBtnV27706"; hb.className = "hoy-btn-v27706"; hb.textContent = "↩︎ Volver a hoy"; hb.hidden = true;
+        hb.addEventListener("click", () => { CL.off = 0; CL.nav = 0; const a = $("mesActualCalendarioV260"); if (a) a.click(); s85Calendario(); try { cl106Instalar(); cl106Titulo(); } catch (e) {} });
+        const ref = $("semanaMesV27685"); if (ref) ref.insertAdjacentElement("afterend", hb); else art.insertBefore(hb, art.firstChild); }
+      const ver = art.getAttribute("data-sem-v27685") === "1" && CL.off !== 0; if (hb.hidden === ver) hb.hidden = !ver;
+      const kids = [...cal.children].filter((e) => !e.classList.contains("cal-semtot-v27706")), tots = [...cal.querySelectorAll(":scope > .cal-semtot-v27706")];
+      if (!modoMes || kids.length % 7 !== 0) { tots.forEach((t) => t.remove()); return; }
+      const filas = kids.length / 7, meta = Math.round(objetivo() * 7 / 30);
+      for (let i = 0; i < filas; i++) {
+        const ult = kids[i * 7 + 6]; let t = ult.nextElementSibling; if (!t || !t.classList.contains("cal-semtot-v27706")) { t = document.createElement("div"); t.className = "cal-semtot-v27706"; t.setAttribute("aria-hidden", "true"); t.innerHTML = "<b></b><i><u></u></i>"; ult.insertAdjacentElement("afterend", t); }
+        let lunes = null; for (let c = 0; c < 7; c++) { const f = kids[i * 7 + c].dataset && kids[i * 7 + c].dataset.fechaV260; if (f) { lunes = cl106Iso(f); lunes.setDate(lunes.getDate() - c); break; } }
+        let tot = 0, f0 = "", f1 = ""; if (lunes) { for (let c = 0; c < 7; c++) { const d = new Date(lunes); d.setDate(d.getDate() + c); const f = fechaISO(d); if (c === 0) f0 = f; if (c === 6) f1 = f; tot += porDia.get(f) || 0; } }
+        const h = Math.floor(tot / 60), m = tot % 60, txt = tot ? h + "h" + (m ? String(m).padStart(2, "0") : "") : "·";
+        const bt = t.querySelector("b"); if (bt.textContent !== txt) bt.textContent = txt;
+        const pc = meta ? Math.min(100, Math.round(tot * 100 / meta)) + "%" : (tot ? "100%" : "0%"), u = t.querySelector("u"); if (u.style.width !== pc) u.style.width = pc;
+        const ti = f0 ? "Semana " + cl106Rango(f0, f1) + ": " + fmt(tot) : ""; if (t.title !== ti) t.title = ti;
+        const oc = ult.classList.contains("fila-oc-v27685"); if (t.classList.contains("fila-oc-v27685") !== oc) t.classList.toggle("fila-oc-v27685", oc);
+      }
+      tots.forEach((t) => { if (t.previousElementSibling && t.previousElementSibling.classList.contains("cal-semtot-v27706")) t.remove(); });
+      const sem = art.querySelector(".calendario-nav-v260"); if (sem) { const sp = art.getAttribute("data-sem-v27685") === "1"; const a = $("mesAnteriorCalendarioV260"), n = $("mesSiguienteCalendarioV260"); if (a && n) { const la = sp ? "Semana anterior" : "Mes anterior", ln = sp ? "Semana siguiente" : "Mes siguiente"; if (a.getAttribute("aria-label") !== la) a.setAttribute("aria-label", la); if (n.getAttribute("aria-label") !== ln) n.setAttribute("aria-label", ln); } }
+    } catch (e) {}
+  }
+  function cl106Titulo() {
+    try {
+      const art = document.querySelector("#panelCalendarioInicio .tarjeta-calendario-inicio"), t = $("tituloCalendarioInicio"); if (!art || !t) return;
+      if (art.getAttribute("data-sem-v27685") === "1" && CL.off !== 0) { const vis = [...document.querySelectorAll("#calendarioInicio button.calendario-dia[data-fecha-v260]")].filter((b) => b.offsetParent !== null); if (vis.length) { const txt = cl106Rango(vis[0].dataset.fechaV260, vis[vis.length - 1].dataset.fechaV260); if (t.textContent !== txt) t.textContent = txt; } }
+    } catch (e) {}
+  }
+  /* Hoja de plan de un día (pulsación larga) */
+  function pd106Cerrar() { const o = $("planDiaV27706"); if (o) o.remove(); }
+  function pd106Fecha(f) { return cl106Iso(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); }
+  function pd106Guardar(fecha, plan, msg) {
+    const anteriores = Object.assign({}, estado.agendaSalidas), nueva = Object.assign({}, anteriores);
+    if (plan) nueva[fecha] = plan; else delete nueva[fecha];
+    estado.agendaSalidas = nueva;
+    if (!guardarAgendaSalidas()) { estado.agendaSalidas = anteriores; avisoV202("No se pudo guardar el plan."); return false; }
+    actualizarTodaLaInterfaz();
+    avisoV202(msg, () => { estado.agendaSalidas = anteriores; if (!guardarAgendaSalidas()) { avisoV202("No se pudo deshacer."); return; } actualizarTodaLaInterfaz(); avisoV202("Cambio deshecho"); });
+    return true;
+  }
+  function pd106Abrir(fecha) {
+    if ($("planDiaV27706")) return;
+    const hoy = fechaISO(new Date()), raw = (estado.agendaSalidas || {})[fecha], plan = raw ? normalizarAgendaDia(raw) : null;
+    const pendiente = !!plan && fecha < hoy && !registros().some((r) => String(r.fecha).slice(0, 10) === fecha && (Number(r.minutos) || 0) > 0);
+    const sel = { t: plan ? plan.tipo : "", m: plan && plan.minutosPrevistos ? plan.minutosPrevistos : 0 };
+    const tipos = V8_TIPOS.filter((t) => { try { return typeof actividadVisible !== "function" || actividadVisible(t[0]); } catch (e) { return true; } });
+    const o = document.createElement("div"); o.id = "planDiaV27706"; o.className = "vd-fondo-v27704 pd-fondo-v27706";
+    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Plan del día"><span class="qr-agarre" aria-hidden="true"></span><h3></h3>' +
+      (pendiente ? '<div class="pd-pend"><b>Este plan no se cumplió</b><div class="pd-pend-b"><button type="button" class="pd-reg">Registrar lo planificado</button>' + (!(estado.agendaSalidas || {})[hoy] && fecha !== hoy ? '<button type="button" class="pd-hoy">Pasar a hoy</button>' : "") + '</div></div>' : "") +
+      '<div class="vd-tipos">' + tipos.map((t) => '<button type="button" class="vd-tipo' + (sel.t === t[0] ? " sel" : "") + '" data-t="' + t[0] + '">' + V8_NOMBRE[t[0]] + '</button>').join("") + '</div>' +
+      '<div class="vd-mins">' + [30, 60, 90, 120, 180, 240].map((m) => '<button type="button" class="vd-min' + (sel.m === m ? " sel" : "") + '" data-m="' + m + '">' + fmt(m) + '</button>').join("") + '</div>' +
+      '<div class="pd-campos"><label>Hora<input class="pd-hora" type="time" value="' + (plan && plan.hora || "") + '"></label><label>Con<input class="pd-comp" type="text" maxlength="60" list="companerosV27644" autocomplete="off" placeholder="Compañero (opcional)"></label></div>' +
+      '<div class="vd-pie"><button type="button" class="vd-cancel">Cancelar</button><button type="button" class="vd-ok">Guardar plan</button></div>' + (plan ? '<button type="button" class="pd-quitar">Quitar plan</button>' : "") + '</div>';
+    o.querySelector("h3").textContent = pd106Fecha(fecha).replace(/^./, (c) => c.toUpperCase());
+    o.querySelector(".pd-comp").value = plan ? plan.companero : "";
+    document.body.appendChild(o);
+    const ok = o.querySelector(".vd-ok"), act = () => { ok.disabled = !(sel.t && sel.m > 0); }; act();
+    o.addEventListener("click", (e) => {
+      if (e.target === o) return pd106Cerrar();
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("vd-tipo")) { sel.t = b.dataset.t; o.querySelectorAll(".vd-tipo").forEach((x) => x.classList.toggle("sel", x === b)); act(); }
+      else if (b.classList.contains("vd-min")) { sel.m = Number(b.dataset.m); o.querySelectorAll(".vd-min").forEach((x) => x.classList.toggle("sel", x === b)); act(); }
+      else if (b.classList.contains("vd-cancel")) pd106Cerrar();
+      else if (b.classList.contains("pd-quitar")) { pd106Cerrar(); pd106Guardar(fecha, null, "Plan quitado"); }
+      else if (b.classList.contains("pd-hoy")) { const p = plan; pd106Cerrar(); const anteriores = Object.assign({}, estado.agendaSalidas), nueva = Object.assign({}, anteriores); delete nueva[fecha]; nueva[hoy] = { tipo: p.tipo, companero: p.companero, minutosPrevistos: p.minutosPrevistos, hora: p.hora || "" }; estado.agendaSalidas = nueva; if (!guardarAgendaSalidas()) { estado.agendaSalidas = anteriores; avisoV202("No se pudo mover el plan."); return; } actualizarTodaLaInterfaz(); avisoV202("✓ Plan pasado a hoy", () => { estado.agendaSalidas = anteriores; guardarAgendaSalidas(); actualizarTodaLaInterfaz(); avisoV202("Cambio deshecho"); }); }
+      else if (b.classList.contains("pd-reg")) { const p = plan; pd106Cerrar(); qrGuardar(p.tipo, p.minutosPrevistos > 0 ? p.minutosPrevistos : 60, p.companero || "", fecha); }
+      else if (b.classList.contains("vd-ok") && sel.t && sel.m > 0) {
+        const h = o.querySelector(".pd-hora").value, c = o.querySelector(".pd-comp").value.replace(/\s+/g, " ").trim().slice(0, 60);
+        pd106Cerrar(); pd106Guardar(fecha, { tipo: sel.t, companero: c, minutosPrevistos: sel.m, hora: /^([01]\d|2[0-3]):[0-5]\d$/.test(h) ? h : "" }, "✓ Plan guardado · " + pd106Fecha(fecha));
+      }
+    });
+  }
+  function cl106Gestos() {
+    if (window.__cl106) return; window.__cl106 = 1;
+    let x0 = 0, y0 = 0, tm = 0;
+    const cancelar = () => { if (tm) { clearTimeout(tm); tm = 0; } };
+    document.addEventListener("pointerdown", (e) => {
+      cancelar(); if (e.button > 0) return;
+      const b = e.target.closest && e.target.closest("#calendarioInicio button.calendario-dia[data-fecha-v260]"); if (!b) return;
+      const f = b.dataset.fechaV260, hoy = fechaISO(new Date()), hayPlan = !!(estado.agendaSalidas || {})[f];
+      if (f < hoy && !hayPlan) return;
+      x0 = e.clientX; y0 = e.clientY;
+      tm = setTimeout(() => { tm = 0; CL.lp = Date.now(); pd106Abrir(f); }, 520);
+    }, true);
+    document.addEventListener("pointermove", (e) => { if (tm && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) cancelar(); }, true);
+    ["pointerup", "pointercancel", "scroll"].forEach((n) => document.addEventListener(n, cancelar, true));
+    document.addEventListener("click", (e) => { if (Date.now() - CL.lp < 900 && e.target.closest && e.target.closest("#calendarioInicio .calendario-dia")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("#calendarioInicio .calendario-dia")) e.preventDefault(); }, true);
+    /* Deslizar para cambiar de semana (o de mes) */
+    let s = null;
+    const zona = (el) => el && el.closest && el.closest("#calendarioInicio,.calendario-semana,#semanaResumenV27700");
+    document.addEventListener("touchstart", (e) => { s = null; if (e.touches.length !== 1 || !zona(e.target)) return; const t = e.touches[0]; s = { x: t.clientX, y: t.clientY, t: Date.now() }; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (!s) return; const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y, dt = Date.now() - s.t; s = null;
+      if (dt > 700 || Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+      cl106Mover(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener("touchcancel", () => { s = null; }, { passive: true });
+    /* Flechas: en la vista de semana mueven de semana */
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("#mesAnteriorCalendarioV260,#mesSiguienteCalendarioV260,#mesActualCalendarioV260"); if (!b) return;
+      const art = document.querySelector("#panelCalendarioInicio .tarjeta-calendario-inicio"); if (!art || art.getAttribute("data-sem-v27685") !== "1") return;
+      if (b.id === "mesActualCalendarioV260") { CL.off = 0; CL.nav = 0; return; }
+      if (CL.nav > 0 && !e.isTrusted && !e.__cl) return;
+      e.stopImmediatePropagation(); e.preventDefault(); cl106Mover(b.id === "mesSiguienteCalendarioV260" ? 1 : -1);
+    }, true);
+    const cal = $("calendarioInicio"); if (cal) new MutationObserver(() => { clearTimeout(window.__cl106t); window.__cl106t = setTimeout(() => { cl106Instalar(); cl106Titulo(); }, 80); }).observe(cal, { childList: true });
+  }
+  window.MiServicioV27706 = { cl106Mover, cl106Instalar, pd106Abrir, CL };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
