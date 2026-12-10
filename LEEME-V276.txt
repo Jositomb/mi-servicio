@@ -622,3 +622,11 @@ V276-27699 · Sin pastilla y manta más realista
 - Causa: el diálogo "Detalle del día" estaba siempre dentro de la vista Inicio. Con el calendario en Plan, Inicio está oculta: el diálogo se abría como modal pero invisible (0x0) y bloqueaba todos los toques. (Ocurría también en V27699 y V27700.)
 - Arreglo (planificacion-v260.js): el diálogo se mueve a la vista activa antes de abrirse, y un seguro lo cierra si no llegara a verse. CSS: los estilos del diálogo valen en Inicio y en Plan.
 - Prueba nueva t_dia101: el detalle se ve, se cierra con la X, tras cerrar la app responde y las pestañas funcionan (402, 375 y 820 px).
+
+== V276-27702 · Pantera que interpreta la actividad + Meta vacía con personaje ==
+- Pantera (Inicio): con el cronómetro en marcha lleva una insignia según la actividad (📖 ministerio, 🎧 LDC, 🎤 asambleas, ✨ otras) y sube y baja suavemente (solo translate; sin animación con "reducir movimiento" ni en ahorro de batería; de noche sigue durmiendo).
+- Si hoy ya hay actividad registrada (y no hay cronómetro ni clima especial): insignia ⭐ de 6 a 22 h.
+- La insignia pasa al lado derecho de la pantera (a la izquierda quedaba recortada).
+- Meta anual sin meta activa: tarjeta con degradado, tu personaje y una nota. Textos originales intactos.
+- Revisado y NO tocado: el mapa de calor del año ya existe en Datos > Año (bajo "Ver calendario"); los totales por día del Historial existen pero están ocultos a propósito (clase rp-oculto); las barras de la semana ya tienen degradado.
+- Sin cambios en datos, claves ni copias de seguridad.

@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5370,11 +5370,19 @@
       const desc = D ? D.textContent.toLowerCase() : "", h = new Date().getHours();
       const hayTiempo = temp !== null && !/no disponible|consultando|preparando/.test(desc);
       let e = "";
-      if (hayTiempo && /lluv|llovizn|tormenta|chubasc/.test(desc)) e = "☂️";
+      /* V27702 · Si el cronómetro está en marcha, la pantera «hace» la actividad */
+      let cr = null; try { cr = ciEstado(); } catch (x) {}
+      const EMO_ACT = { ministerio: "📖", ldc: "🎧", asambleas: "🎤", otras: "✨" };
+      const hoyIso = fechaISO(new Date());
+      let minHoy = 0; try { registros().forEach((r) => { if (String(r.fecha).slice(0, 10) === hoyIso) minHoy += Math.max(0, Number(r.minutos) || 0); }); } catch (x) {}
+      if (an.classList.contains("activo-v27702") !== !!cr) an.classList.toggle("activo-v27702", !!cr);
+      if (cr) e = EMO_ACT[cr.tipo] || "⏱️";
+      else if (hayTiempo && /lluv|llovizn|tormenta|chubasc/.test(desc)) e = "☂️";
       else if (hayTiempo && (/nieve|nevad/.test(desc) || temp <= 3)) e = "🧣";
       else if (h >= 22 || h < 6) e = "💤";
       else if (hayTiempo && temp >= 29) e = "🕶️";
       else if (hayTiempo && temp <= 8) e = "🧣";
+      else if (minHoy > 0 && h >= 6 && h < 22) e = "⭐";
       else if (h >= 6 && h < 10) e = "☕";
       let g = an.querySelector(":scope > .gesto-v297");
       if (!e) { if (g) g.remove(); return; }
@@ -5429,6 +5437,18 @@
       const t = r.querySelector(".srv-texto"); if (t.textContent !== txt) t.textContent = txt;
       const w = meta ? Math.min(100, Math.round(tot * 100 / meta)) : (tot ? 100 : 0);
       const i = r.querySelector(".srv-barra i"); if (i.style.width !== w + "%") i.style.width = w + "%";
+    } catch (e) {}
+  }
+
+  /* 69 · V27702 · Meta anual vacía con tu personaje */
+  function me102Instalar() {
+    try {
+      const c = $("metaSinObjetivo"); if (!c || c.querySelector(".msv-img-v27702")) return;
+      const src = (document.querySelector("#animalProgreso img") || {}).src; if (!src) return;
+      const ic = c.querySelector(":scope > span"); if (!ic) return;
+      const im = document.createElement("img"); im.className = "msv-img-v27702"; im.alt = ""; im.setAttribute("aria-hidden", "true"); im.src = src;
+      ic.textContent = ""; ic.appendChild(im);
+      const p = c.querySelector("p"); if (p && !c.querySelector(".msv-nota-v27702")) { const n = document.createElement("small"); n.className = "msv-nota-v27702"; n.textContent = "Mientras tanto, tu objetivo del mes sigue contando en Inicio."; p.insertAdjacentElement("afterend", n); }
     } catch (e) {}
   }
 

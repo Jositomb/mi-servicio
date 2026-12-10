@@ -16245,3 +16245,15 @@ html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-d
 html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="2"] .calendario-dia-numero:not(#btc):not(#bte){background:color-mix(in srgb,var(--ac-cal) 48%,transparent)!important}
 html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="3"] .calendario-dia-numero:not(#btc):not(#bte){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2))!important;color:#fff!important}
 html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero:not(#btc):not(#bte){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2))!important;color:#fff!important;outline:2px solid var(--ac-cal);outline-offset:2px}
+
+/* ===== V27702 · Pantera que interpreta la actividad y Meta vacía con personaje ===== */
+@keyframes trabaja-v27702{0%,100%{translate:0 0}50%{translate:0 -3px}}
+html body:not(#bta):not(#btb) #vista-inicio #animalProgreso.activo-v27702:not(.dormida-v298) img:not(#btc){animation:trabaja-v27702 1.8s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){html body:not(#bta):not(#btb) #vista-inicio #animalProgreso.activo-v27702:not(.dormida-v298) img:not(#btc){animation:none!important}}
+html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio #animalProgreso.activo-v27702:not(.dormida-v298) img:not(#btc){animation:none!important}
+#animalProgreso.activo-v27702 .gesto-v297{background:linear-gradient(135deg,#fff,#e8f0ff);box-shadow:0 0 0 2px var(--acento-tab,#4f6bed),0 3px 8px rgba(0,0,0,.18)}
+html body #vista-metaanual .meta-sin-objetivo{background:linear-gradient(160deg,color-mix(in srgb,#8b5cf6 14%,var(--card,#fff)),var(--card,#fff) 70%);border-radius:24px;padding:26px 20px 24px;gap:8px}
+html body #vista-metaanual .meta-sin-objetivo > span{font-size:0;line-height:0;display:flex;justify-content:center}
+.msv-img-v27702{width:104px;height:104px;object-fit:contain;filter:none;opacity:.95}
+.msv-nota-v27702{display:block;color:var(--text-secondary);font-size:13px;margin-top:2px}
+html body #vista-inicio #animalProgreso > .gesto-v297{left:auto!important;right:-2px!important}

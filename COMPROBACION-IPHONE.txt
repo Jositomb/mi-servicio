@@ -161,3 +161,5 @@ V276-27700 (calendario): comprobar en iPhone/iPad
 5. Día de hoy destacado con aro.
 
 V276-27701 (detalle del día): en Plan, tocar un día con y sin actividad -> aparece la tarjeta "Detalle del día"; cerrar con la X o tocando fuera; comprobar que los botones y pestañas responden. Probar también "Planificar" y "Registrar este día" desde la tarjeta.
+
+V276-27702: (1) Inicia el cronómetro en Registrar y vuelve a Inicio: la pantera debe mostrar la insignia de la actividad y moverse suavemente; al parar, volver a lo normal. (2) Con actividad registrada hoy: insignia ⭐. (3) Meta: si no eres precursor regular, tarjeta con la pantera.
