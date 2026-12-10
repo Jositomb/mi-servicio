@@ -152,3 +152,10 @@ V276-27698
 V276-27699
 1. Inicio: la escena sin pastilla. Tocar la pantera: sale la frase y, al volver a tocar, «Te faltan…».
 2. De noche: manta con pliegues y almohada junto a la cabeza.
+
+V276-27700 (calendario): comprobar en iPhone/iPad
+1. Inicio/Plan: burbujas de color por nivel de actividad, claro y oscuro.
+2. Puntos de colores bajo cada día y horas en una sola línea.
+3. Título del mes con degradado, flechas redondas, botón "Ver mes completo".
+4. Barra "Esta semana" visible en semana y oculta en mes.
+5. Día de hoy destacado con aro.

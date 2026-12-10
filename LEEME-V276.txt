@@ -608,3 +608,12 @@ V276-27698 · Escena del objetivo con más protagonismo de la pantera
 V276-27699 · Sin pastilla y manta más realista
 - Se quita la pastilla «Te faltan…» (queda oculta). Su texto sigue saliendo en el globito al tocar a la pantera: cada toque muestra la siguiente frase (ritmo, desglose, «Te faltan…»), por lo que puede hacer falta tocar dos veces.
 - Manta dibujada en SVG con volumen: borde ondulado que sigue el cuerpo, pliegues, costura, dobladillo y sombra; almohada bajo la cabeza.
+
+== V276-27700 · Calendario más bonito y vistoso ==
+- Cada día con actividad lleva una burbuja de color según el nivel (poca / media / mucha); el día con mucha actividad va en degradado.
+- Hoy: burbuja en degradado con aro y un pequeño latido al cargar. Fines de semana con un tono suave.
+- Las etiquetas de actividad pasan a puntos de colores (el texto sigue en el documento para accesibilidad); las horas van en una sola línea.
+- Cabecera: título del mes con degradado, flechas redondas y botón "Ver mes completo" en cápsula.
+- Resumen de la semana: "Esta semana · X de Y" con barra de progreso (solo en vista de semana).
+- No se ha tocado ningún dato, clave de almacenamiento ni copia de seguridad.
+- No incluido a propósito: rachas unidas (idea 3).

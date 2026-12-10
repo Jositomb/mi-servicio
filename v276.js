@@ -5201,7 +5201,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5399,6 +5399,36 @@
         m.innerHTML = '<svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="mantaG98" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#5f4cd0"/></linearGradient></defs><path d="M2 52C1 36 8 26 22 27C31 19 42 17 54 21C66 15 82 18 91 27C98 33 99 43 97 52Z" fill="url(#mantaG98)"/><path d="M10 31C20 28 26 36 24 52M38 24C46 30 46 40 42 52M62 23C70 29 72 40 68 52M82 27C88 33 90 42 88 52" fill="none" stroke="#3c2aa0" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/><path d="M14 30C26 24 40 21 54 24C68 20 80 22 90 29" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M84 28C92 34 94 42 93 52L98 52C99 43 98 33 91 27Z" fill="#fff" fill-opacity=".22"/></svg>'; an.appendChild(m);
         const al = document.createElement("span"); al.className = "almohada-v298"; al.setAttribute("aria-hidden", "true"); an.appendChild(al);
       } else if (!noche && z) { z.remove(); if (m) m.remove(); const al = an.querySelector(":scope > .almohada-v298"); if (al) al.remove(); }
+    } catch (e) {}
+  }
+
+  /* 68 · V27700 · Calendario: nivel de color de cada día y resumen de la semana */
+  function ca100Instalar() {
+    try {
+      const mes = $("calendarioInicio"); if (!mes) return;
+      const dias = [...mes.querySelectorAll(".calendario-dia[data-fecha-v260]")]; if (!dias.length) return;
+      dias.forEach((b) => {
+        const m = /(?:(\d+) h)?\s*(?:(\d+) min)?\s+de actividad/.exec(b.getAttribute("aria-label") || "");
+        const min = m ? (parseInt(m[1] || "0", 10) * 60 + parseInt(m[2] || "0", 10)) : 0;
+        const n = !b.classList.contains("con-actividad") || !min ? "0" : (min < 60 ? "1" : (min < 150 ? "2" : "3"));
+        if (b.getAttribute("data-nivel-v27700") !== n) b.setAttribute("data-nivel-v27700", n);
+      });
+      const modoSemana = dias.filter((b) => b.offsetParent !== null).length <= 7;
+      let r = $("semanaResumenV27700");
+      const visibles = dias.filter((b) => b.offsetParent !== null);
+      if (!modoSemana || !visibles.length) { if (r) r.hidden = true; return; }
+      const f0 = visibles[0].getAttribute("data-fecha-v260"), f1 = visibles[visibles.length - 1].getAttribute("data-fecha-v260");
+      const tot = registros().filter((x) => String(x.fecha).slice(0, 10) >= f0 && String(x.fecha).slice(0, 10) <= f1).reduce((a, x) => a + (Number(x.minutos) || 0), 0);
+      const meta = Math.round(objetivo() * 7 / 30);
+      if (!r) {
+        r = document.createElement("div"); r.id = "semanaResumenV27700"; r.className = "semana-resumen-v27700"; r.innerHTML = '<span class="srv-texto"></span><span class="srv-barra"><i></i></span>';
+        const fila = document.querySelector(".tarjeta-calendario-inicio .calendario-semana"); if (!fila) return; fila.parentNode.insertBefore(r, fila);
+      }
+      if (r.hidden) r.hidden = false;
+      const txt = "Esta semana · " + fmt(tot) + (meta ? " de " + fmt(meta) : "");
+      const t = r.querySelector(".srv-texto"); if (t.textContent !== txt) t.textContent = txt;
+      const w = meta ? Math.min(100, Math.round(tot * 100 / meta)) : (tot ? 100 : 0);
+      const i = r.querySelector(".srv-barra i"); if (i.style.width !== w + "%") i.style.width = w + "%";
     } catch (e) {}
   }
 

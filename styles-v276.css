@@ -16203,3 +16203,45 @@ html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalPr
 @media (prefers-reduced-motion:reduce){.zzz-v298 i{animation:none;opacity:1}html body #vista-inicio #animalProgreso.dormida-v298 img{transition:none!important}}
 html[data-ahorro-v27670] .zzz-v298 i{animation:none;opacity:1}
 html body.inicio-encajado-v260:has(#vista-inicio.activa) #vista-inicio #animalProgreso.dormida-v298:not(#btc):not(#btd){left:36%!important;margin-left:0!important}
+
+/* ===== V27700 · Calendario más vistoso: burbujas por nivel, puntos de color, cabecera, resumen de la semana ===== */
+.tarjeta-calendario-inicio{--ac-cal:var(--acento-tab,#f0782c);--ac-cal2:var(--acento-tab-2,#ff5a5f)}
+/* Día: número en burbuja, horas en una línea y puntos de color */
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia:not(.fila-oc-v27685):not(#btc){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start;gap:3px;padding-top:4px;background:transparent!important;border-radius:16px;transition:scale .45s cubic-bezier(.34,1.7,.64,1)}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia:active:not(#btc){scale:.92}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-fecha-horas-v260:not(#btc){display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px;width:auto!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia-numero:not(#btc){display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font:700 16px/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;transition:background .3s,color .3s}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="1"] .calendario-dia-numero:not(#btc){background:color-mix(in srgb,var(--ac-cal) 20%,transparent)}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="2"] .calendario-dia-numero:not(#btc){background:color-mix(in srgb,var(--ac-cal) 48%,transparent)}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="3"] .calendario-dia-numero:not(#btc){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2));color:#fff!important;box-shadow:0 3px 8px color-mix(in srgb,var(--ac-cal) 40%,transparent)}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero:not(#btc){outline:2px solid var(--ac-cal);outline-offset:2px}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia.hoy:not([data-nivel-v27700="3"]) .calendario-dia-numero:not(#btc){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2));color:#fff!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero:not(#btc){animation:hoyRespira-v27700 .9s ease-out 1 .4s both}
+@keyframes hoyRespira-v27700{0%{scale:1}45%{scale:1.14}100%{scale:1}}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia.seleccionado-v260 .calendario-dia-numero:not(#btc){box-shadow:0 0 0 3px color-mix(in srgb,var(--ac-cal) 35%,transparent)}
+/* Fines de semana con otro tono */
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia:nth-child(7n+6) .calendario-dia-numero:not(#btc),html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-dia:nth-child(7n) .calendario-dia-numero:not(#btc){color:color-mix(in srgb,var(--ac-cal) 70%,currentColor)}
+/* Horas del día en una sola línea redondeada */
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-horas-dia-v260:not(#btc){display:flex!important;flex-direction:row!important;gap:2px;font:800 9.5px/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif!important;color:var(--ac-cal)!important;white-space:nowrap}
+/* Etiquetas largas -> puntos de color */
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-etiquetas-v260:not(#btc){display:flex!important;flex-direction:row!important;justify-content:center;gap:4px;min-height:8px;margin:0!important;width:auto!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-etiqueta-v260:not(#btc){font-size:0!important;line-height:0;width:8px!important;height:8px!important;min-width:8px;padding:0!important;border-radius:50%!important;border:0!important;background:var(--marca,#4b94fa)!important;overflow:hidden;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--marca,#4b94fa) 25%,transparent)}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-etiqueta-v260.es-prevista:not(#btc){background:transparent!important;border:1.8px dashed var(--marca)!important;box-shadow:none}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .calendario-marcas-v260:not(#btc){display:none!important}
+/* Cabecera: mes con degradado, flechas redondas, botón en cápsula */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){html body:not(#bta):not(#btb) #tituloCalendarioInicio:not(#btc){background:linear-gradient(100deg,var(--ac-cal),var(--ac-cal2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
+html body:not(#bta):not(#btb) .calendario-nav-v260 button:is(#mesAnteriorCalendarioV260,#mesSiguienteCalendarioV260):not(#btc){width:40px;height:40px;border-radius:50%!important;font-size:22px;font-weight:800;background:color-mix(in srgb,var(--ac-cal) 14%,transparent)!important;color:var(--ac-cal)!important;border:0!important;box-shadow:none!important}
+html body:not(#bta):not(#btb) .tarjeta-calendario-inicio .sm-boton-v27685:not(#btc){display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--ac-cal) 14%,transparent)!important;color:var(--ac-cal)!important;font-weight:800;border:0!important}
+/* Resumen de la semana */
+.semana-resumen-v27700{display:flex;flex-direction:column;gap:5px;margin:2px 2px 10px}
+.semana-resumen-v27700[hidden]{display:none}
+.semana-resumen-v27700 .srv-texto{font:800 12px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;color:var(--ac-cal)}
+.semana-resumen-v27700 .srv-barra{display:block;height:8px;border-radius:999px;background:color-mix(in srgb,var(--ac-cal) 16%,transparent);overflow:hidden}
+.semana-resumen-v27700 .srv-barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ac-cal),var(--ac-cal2));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html body .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero,html body .tarjeta-calendario-inicio .calendario-dia{animation:none!important;transition:none!important}.semana-resumen-v27700 .srv-barra i{transition:none}}
+html[data-ahorro-v27670] .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero{animation:none!important}
+html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia .calendario-dia-numero:not(#btc):not(#bte){width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;font-size:16px!important}
+html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="1"] .calendario-dia-numero:not(#btc):not(#bte){background:color-mix(in srgb,var(--ac-cal) 20%,transparent)!important}
+html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="2"] .calendario-dia-numero:not(#btc):not(#bte){background:color-mix(in srgb,var(--ac-cal) 48%,transparent)!important}
+html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia[data-nivel-v27700="3"] .calendario-dia-numero:not(#btc):not(#bte){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2))!important;color:#fff!important}
+html body:not(#bta):not(#btb):not(#btd) .tarjeta-calendario-inicio .calendario-dia.hoy .calendario-dia-numero:not(#btc):not(#bte){background:linear-gradient(135deg,var(--ac-cal),var(--ac-cal2))!important;color:#fff!important;outline:2px solid var(--ac-cal);outline-offset:2px}
