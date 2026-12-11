@@ -663,3 +663,9 @@ V276-27707 · Limpieza segura
 - icon-apple.png reducido de 1024x1024 (874 KB) a 512x512 (270 KB), sin pérdida (se muestra a 88 px y iOS usa 180 px). Nada más cambia.
 - Comprobado: las dos escenas PNG pierden calidad al comprimir, se dejan intactas. Minificar el CSS ahorraría solo ~12 %; no se hace para mantenerlo legible.
 - Subir: sw.js, index.html, icon-apple.png.
+
+V276-27708 · Línea de ritmo del mes + Sugerir semana tipo
+- Datos › Resumen: tarjeta «Ritmo del mes» con tu avance acumulado frente al ritmo ideal hacia el objetivo mensual; texto con adelanto/retraso y minutos al día necesarios. Sigue el mes elegido en el selector. Solo lectura, no guarda nada.
+- Plan › Semana tipo: botón «✨ Sugerir según mis últimas 8 semanas». Rellena la hoja con el tipo más habitual y la duración típica de cada día de la semana (si lo hiciste en al menos ~35 % de las semanas). No guarda hasta que pulsas guardar. Con menos de 3 días de actividad avisa.
+- Sin claves nuevas ni cambios en copias JSON.
+- Subir: sw.js, index.html, styles-v276.css, v276.js.

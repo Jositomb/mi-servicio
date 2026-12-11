@@ -16417,3 +16417,27 @@ html[data-ahorro-v27670] body:not(#bta):not(#btb) #vista-inicio #animalProgreso.
 .hoy-btn-v27706[hidden]{display:none}
 html body:not(#bta):not(#btb) #vista-plan #calendarioInicio .calendario-dia[data-plan-v27706="pendiente"] .calendario-dia-numero:not(#btc){box-shadow:0 0 0 2px #f5a623;border-radius:999px;color:#b3680f!important}
 html body:not(#bta):not(#btb) #vista-plan #calendarioInicio .calendario-dia[data-plan-v27706="pendiente"]{box-shadow:none}
+
+/* ===== V27708 · Sugerir semana tipo · Ritmo del mes ===== */
+.st-sugerir-v27708{align-self:center;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8e5cf7,#ff5a8a)}
+.rm-card-v27708{margin:14px 0;padding:16px 16px 12px;border-radius:24px;background:var(--card-bg,#fff);box-shadow:0 8px 24px rgba(30,40,80,.10)}
+.rm-card-v27708 h3{margin:0;font-size:18px;font-weight:800}
+.rm-card-v27708 .rm-sub{margin:2px 0 6px;font-size:13px;color:#6b7280}
+.rm-grafico svg{display:block;width:100%;height:auto}
+.rm-rej{stroke:rgba(120,130,150,.22);stroke-width:1}
+.rm-ideal{stroke:#8e8ea0;stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
+.rm-linea{fill:none;stroke:#ff7a2f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.rm-punto{fill:#fff;stroke:#ff7a2f;stroke-width:3}
+.rm-eje,.rm-etq{font-size:10px;fill:#8a93a6;font-weight:600}
+.rm-texto{margin:8px 0 6px;font-size:15px;font-weight:700;line-height:1.35}
+.rm-leyenda{display:flex;gap:16px;font-size:12px;color:#6b7280}
+.rm-leyenda span::before{content:"";display:inline-block;width:16px;height:0;margin-right:6px;vertical-align:middle;border-top:3px solid #ff7a2f;border-radius:2px}
+.rm-leyenda .rm-l2::before{border-top:2px dashed #8e8ea0}
+@keyframes rmDibuja-v27708{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.rm-dibuja .rm-linea{stroke-dasharray:100;animation:rmDibuja-v27708 .9s ease-out both}
+@media (prefers-reduced-motion:reduce){.rm-dibuja .rm-linea{animation:none}}
+@media (prefers-color-scheme:dark){.rm-card-v27708{background:#1f2433;box-shadow:none}.rm-card-v27708 .rm-sub,.rm-leyenda{color:#9aa3b2}.rm-punto{fill:#1f2433}.rm-rej{stroke:rgba(255,255,255,.1)}}
+:root[data-modo-v276=oscuro] .rm-card-v27708{background:#1f2433}
+:root[data-modo-v276=claro] .rm-card-v27708{background:#fff}
+#ritmoMesV27708 .rm-texto{font-size:15px!important;line-height:1.35!important;font-weight:700!important}
+#ritmoMesV27708 .rm-sub{font-size:13px!important}

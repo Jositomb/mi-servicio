@@ -171,3 +171,5 @@ V276-27704: (1) Registrar > «Registrar varios días a la vez»: elige 2-3 días
 V276-27705: (1) Guarda un registro: debe salir la píldora de caritas; toca una. Mira Datos > Más > «Cómo te sientes». (2) Plan > «Semana tipo»: define 2-3 días y pulsa «Guardar y aplicar a la próxima»; comprueba el calendario y prueba «Deshacer». (3) Botón 🔍 de la cabecera: busca un nombre, un mes o una nota y toca un resultado. Comprueba que el título de cada pestaña no queda tapado en tu iPhone.
 
 V27706 (probar en iPhone): 1) deslizar el calendario de Plan en semana y en mes; 2) mantener pulsado un día futuro y guardar un plan; 3) ver los totales en «Ver mes completo»; 4) iconos del tiempo (necesita internet); 5) que la pulsación larga no abra el menú del sistema.
+
+V27708 (probar en iPhone): 1) Datos › Resumen: ver la tarjeta «Ritmo del mes» (claro y oscuro) y cambiar de mes; 2) Plan › Semana tipo › «Sugerir» y comprobar que la propuesta se parece a tu semana real.

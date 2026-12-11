@@ -5203,7 +5203,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5855,10 +5855,20 @@
     if ($("semanaTipoV27705")) return;
     const ex = st105Leer(), o = document.createElement("div"); o.id = "semanaTipoV27705"; o.className = "vd-fondo-v27704 st-fondo-v27705";
     const durs = [30, 60, 90, 120, 180, 240];
-    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Semana tipo"><span class="qr-agarre" aria-hidden="true"></span><h3>Semana tipo</h3><p class="st-sub">Cómo suele ser tu semana. Después la aplicas con un toque.</p>' +
+    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Semana tipo"><span class="qr-agarre" aria-hidden="true"></span><h3>Semana tipo</h3><p class="st-sub">Cómo suele ser tu semana. Después la aplicas con un toque.</p><button type="button" class="st-sugerir-v27708">✨ Sugerir según mis últimas 8 semanas</button>' +
       ST_DIAS.map((n, i) => { const e = ex.find((x) => x.d === i); return '<div class="st-fila" data-d="' + i + '"><b>' + n.slice(0, 3) + '</b><select class="st-act" aria-label="Actividad del ' + n.toLowerCase() + '"><option value="">—</option>' + Object.keys(V8_NOMBRE).map((t) => '<option value="' + t + '"' + (e && e.t === t ? " selected" : "") + '>' + V8_NOMBRE[t] + '</option>').join("") + '</select><input class="st-hora" type="time" aria-label="Hora del ' + n.toLowerCase() + '" value="' + (e && e.h || "") + '"><select class="st-dur" aria-label="Duración del ' + n.toLowerCase() + '">' + durs.map((m) => '<option value="' + m + '"' + ((e ? e.m : 120) === m ? " selected" : "") + '>' + fmt(m) + '</option>').join("") + '</select></div>'; }).join("") +
       '<div class="st-botones"><button type="button" class="st-esta">Guardar y aplicar a esta semana</button><button type="button" class="st-prox">Guardar y aplicar a la próxima</button><button type="button" class="st-solo">Solo guardar</button><button type="button" class="st-cerrar">Cerrar</button></div><p class="st-nota">Solo se planifican los días que aún no tienen plan. Se puede deshacer.</p></div>';
     document.body.appendChild(o);
+    const sg = o.querySelector(".st-sugerir-v27708");
+    if (sg) sg.addEventListener("click", (e) => {
+      e.stopPropagation(); const r = st108Sugerir(registros(), fechaISO(new Date())), sub = o.querySelector(".st-sub");
+      if (!r) { sub.textContent = "Aún hay pocos datos: necesito al menos 3 días con actividad en tus últimas semanas."; return; }
+      o.querySelectorAll(".st-fila").forEach((f) => {
+        const x = r.lista.find((y) => y.d === Number(f.dataset.d)), a = f.querySelector(".st-act"), d = f.querySelector(".st-dur"), h = f.querySelector(".st-hora");
+        a.value = x ? x.t : ""; if (x) d.value = String(x.m); h.value = "";
+      });
+      sub.textContent = "Sugerencia según " + r.semanas + " semanas de tu historial. Revísala, cámbiala si quieres y guarda.";
+    });
     o.addEventListener("click", (e) => {
       if (e.target === o) return st105Cerrar();
       const b = e.target.closest("button"); if (!b) return;
@@ -6106,6 +6116,83 @@
     const cal = $("calendarioInicio"); if (cal) new MutationObserver(() => { clearTimeout(window.__cl106t); window.__cl106t = setTimeout(() => { cl106Instalar(); cl106Titulo(); }, 80); }).observe(cal, { childList: true });
   }
   window.MiServicioV27706 = { cl106Mover, cl106Instalar, pd106Abrir, CL };
+
+  /* 74 · V27708 · Sugerir semana tipo desde el historial · línea de ritmo del mes */
+  function st108Sugerir(regs, hoyIso) {
+    const DURS = [30, 60, 90, 120, 180, 240], hoy = cl106Iso(hoyIso), ini = new Date(hoy); ini.setDate(ini.getDate() - 55); const fi = fechaISO(ini);
+    const dias = new Map();
+    regs.forEach((r) => { const f = String(r.fecha).slice(0, 10), m = Number(r.minutos) || 0; if (f < fi || f > hoyIso || m <= 0 || !V8_NOMBRE[r.tipo]) return; const d = dias.get(f) || { m: 0, t: {} }; d.m += m; d.t[r.tipo] = (d.t[r.tipo] || 0) + m; dias.set(f, d); });
+    if (dias.size < 3) return null;
+    const primera = [...dias.keys()].sort()[0], semanas = Math.max(3, Math.min(8, Math.ceil((hoy - cl106Iso(primera)) / 604800000) || 1));
+    const porDia = [[], [], [], [], [], [], []];
+    dias.forEach((v, f) => { porDia[(cl106Iso(f).getDay() + 6) % 7].push(v); });
+    const lista = [], minimo = Math.max(2, Math.ceil(semanas * 0.35));
+    porDia.forEach((arr, d) => {
+      if (arr.length < minimo) return;
+      const tt = {}; arr.forEach((v) => { Object.keys(v.t).forEach((k) => { tt[k] = (tt[k] || 0) + v.t[k]; }); });
+      const tipo = Object.keys(tt).sort((a, b) => tt[b] - tt[a])[0], ms = arr.map((v) => v.m).sort((a, b) => a - b), med = ms[Math.floor(ms.length / 2)];
+      const m = DURS.reduce((p, c) => Math.abs(c - med) < Math.abs(p - med) ? c : p, DURS[0]);
+      lista.push({ d, t: tipo, m, h: "" });
+    });
+    return lista.length ? { lista, semanas } : null;
+  }
+  const RM = { firma: "" };
+  function rm108Datos(ym) {
+    const p = ym.split("-").map(Number), y = p[0], mes = p[1], N = new Date(y, mes, 0).getDate(), h = new Date();
+    const act = h.getFullYear() === y && h.getMonth() + 1 === mes, pasado = y < h.getFullYear() || (y === h.getFullYear() && mes < h.getMonth() + 1);
+    const hasta = act ? h.getDate() : pasado ? N : 0, dia = new Array(N + 1).fill(0), pre = ym + "-";
+    registros().forEach((r) => { const f = String(r.fecha).slice(0, 10); if (f.startsWith(pre)) dia[Number(f.slice(8, 10))] += Math.max(0, Number(r.minutos) || 0); });
+    const acum = []; let t = 0; for (let d = 1; d <= hasta; d++) { t += dia[d]; acum.push(t); }
+    return { N, hasta, acum, total: t, meta: objetivo(), act, y, mes };
+  }
+  function rm108Svg(D) {
+    const W = 320, H = 150, L = 10, R = 12, T = 14, B = 20, top = Math.max(D.meta, D.total, 60) * 1.1;
+    const X = (d) => L + (D.N > 1 ? (d - 1) / (D.N - 1) : 0) * (W - L - R), Y = (v) => T + (1 - v / top) * (H - T - B);
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="rmGradV27708" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".38"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs>';
+    [0.25, 0.5, 0.75, 1].forEach((g) => { const yy = T + (1 - g * 0.9091) * (H - T - B); svg += '<line class="rm-rej" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/>'; });
+    if (D.meta > 0) {
+      svg += '<line class="rm-ideal" x1="' + X(1).toFixed(1) + '" y1="' + Y(D.meta / D.N).toFixed(1) + '" x2="' + X(D.N).toFixed(1) + '" y2="' + Y(D.meta).toFixed(1) + '"/>';
+      svg += '<text class="rm-etq" x="' + (W - R) + '" y="' + (Y(D.meta) - 4).toFixed(1) + '" text-anchor="end">Objetivo ' + fmt(D.meta) + '</text>';
+    }
+    if (D.hasta > 0) {
+      let ln = ""; D.acum.forEach((v, i) => { ln += (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(v).toFixed(1); });
+      const ux = X(D.hasta).toFixed(1), uy = Y(D.total).toFixed(1);
+      svg += '<path class="rm-area" d="' + ln + "L" + ux + " " + Y(0).toFixed(1) + "L" + X(1).toFixed(1) + " " + Y(0).toFixed(1) + 'Z" fill="url(#rmGradV27708)"/>';
+      svg += '<path class="rm-linea" pathLength="100" d="' + ln + '"/><circle class="rm-punto" cx="' + ux + '" cy="' + uy + '" r="4.5"/>';
+    }
+    [1, 8, 15, 22, D.N].forEach((d) => { svg += '<text class="rm-eje" x="' + X(d).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">' + d + "</text>"; });
+    return svg + "</svg>";
+  }
+  function rm108Texto(D) {
+    if (!D.hasta) return D.y * 12 + D.mes > new Date().getFullYear() * 12 + new Date().getMonth() + 1 ? "Este mes aún no ha empezado." : "Sin actividad este mes.";
+    if (!D.meta) return "Llevas " + fmt(D.total) + ". Pon un objetivo mensual en Ajustes para ver tu ritmo ideal.";
+    if (D.total >= D.meta) return "🎉 Objetivo cumplido: " + fmt(D.total) + " de " + fmt(D.meta) + ".";
+    const ideal = D.meta * D.hasta / D.N, dif = D.total - ideal, tol = D.meta * 0.03;
+    let t = "Llevas " + fmt(D.total) + ". ";
+    t += Math.abs(dif) <= tol ? "Vas justo al ritmo. " : dif > 0 ? "Vas " + fmt(dif) + " por delante. " : "Vas " + fmt(-dif) + " por detrás. ";
+    if (D.act) { const q = D.N - D.hasta + 1; t += "Para llegar: " + fmt((D.meta - D.total) / q) + " al día."; }
+    else t += "Te faltaron " + fmt(D.meta - D.total) + ".";
+    return t;
+  }
+  function rm108Pintar() {
+    try {
+      const vista = $("vista-estadisticas"), ref = $("resumenMensualV143"); if (!vista || !ref || !vista.classList.contains("activa")) return;
+      let c = $("ritmoMesV27708");
+      if (!c) { c = document.createElement("article"); c.id = "ritmoMesV27708"; c.className = "rm-card-v27708"; c.innerHTML = '<h3>Ritmo del mes</h3><p class="rm-sub"></p><div class="rm-grafico"></div><p class="rm-texto" aria-live="polite"></p><div class="rm-leyenda"><span class="rm-l1">Tu avance</span><span class="rm-l2">Ritmo ideal</span></div>'; ref.insertAdjacentElement("afterend", c); }
+      const inp = $("mesResumenV143"), hoy = new Date(), ym = inp && /^\d{4}-\d{2}$/.test(inp.value) ? inp.value : hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0");
+      const D = rm108Datos(ym), firma = ym + "|" + D.acum.join(",") + "|" + D.meta + "|" + D.hasta; if (firma === RM.firma && c.querySelector("svg")) return; RM.firma = firma;
+      const nombre = new Date(D.y, D.mes - 1, 1).toLocaleDateString("es-ES", { month: "long", year: "numeric" }); c.querySelector(".rm-sub").textContent = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      c.querySelector(".rm-grafico").innerHTML = rm108Svg(D); c.querySelector(".rm-texto").textContent = rm108Texto(D);
+      c.classList.remove("rm-dibuja"); void c.offsetWidth; c.classList.add("rm-dibuja");
+    } catch (e) {}
+  }
+  function rm108Instalar() {
+    try {
+      if (!window.__rm108) { window.__rm108 = 1; document.addEventListener("change", (e) => { if (e.target && e.target.id === "mesResumenV143") setTimeout(rm108Pintar, 50); }, true); document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".nav-item,[data-seg-v264]")) setTimeout(rm108Pintar, 250); }, true); window.addEventListener("miServicio:registroGuardadoV188", () => setTimeout(rm108Pintar, 120)); }
+      rm108Pintar();
+    } catch (e) {}
+  }
+  window.MiServicioV27708 = { st108Sugerir, rm108Datos, rm108Texto, rm108Pintar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
