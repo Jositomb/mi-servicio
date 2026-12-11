@@ -658,3 +658,8 @@ V276-27706 · Calendario de Plan
 - Icono del tiempo por día (próximos 7 días, open-meteo; usa la localidad de Ajustes). Si no hay internet simplemente no aparece. Solo se guarda en el dispositivo; no entra en copias.
 - Datos: se sigue usando agendaSalidas con la misma estructura. Sin claves nuevas en copias JSON.
 - Subir todos: sw.js, index.html, styles-v276.css, v276.js.
+
+V276-27707 · Limpieza segura
+- icon-apple.png reducido de 1024x1024 (874 KB) a 512x512 (270 KB), sin pérdida (se muestra a 88 px y iOS usa 180 px). Nada más cambia.
+- Comprobado: las dos escenas PNG pierden calidad al comprimir, se dejan intactas. Minificar el CSS ahorraría solo ~12 %; no se hace para mantenerlo legible.
+- Subir: sw.js, index.html, icon-apple.png.
