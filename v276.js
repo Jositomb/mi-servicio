@@ -5204,7 +5204,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5948,6 +5948,7 @@
   function cl106Iso(f) { const p = f.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
   function cl106Rango(f0, f1) {
     const a = cl106Iso(f0), b = cl106Iso(f1), m = (d) => d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
+    if (f0 === f1) return a.getDate() + " " + m(a);
     return a.getMonth() === b.getMonth() ? a.getDate() + "–" + b.getDate() + " " + m(b) : a.getDate() + " " + m(a) + " – " + b.getDate() + " " + m(b);
   }
   function cl106Fila(kids) {
@@ -6013,17 +6014,22 @@
         hb.addEventListener("click", () => { CL.off = 0; CL.nav = 0; const a = $("mesActualCalendarioV260"); if (a) a.click(); s85Calendario(); try { cl106Instalar(); cl106Titulo(); } catch (e) {} });
         const ref = $("semanaMesV27685"); if (ref) ref.insertAdjacentElement("afterend", hb); else art.insertBefore(hb, art.firstChild); }
       const ver = art.getAttribute("data-sem-v27685") === "1" && CL.off !== 0; if (hb.hidden === ver) hb.hidden = !ver;
+      dias.forEach((b) => { const on = (porDia.get(b.dataset.fechaV260) || 0) >= 120; if (b.hasAttribute("data-redondo-v27711") !== on) { if (on) b.setAttribute("data-redondo-v27711", "1"); else b.removeAttribute("data-redondo-v27711"); } });
       const kids = [...cal.children].filter((e) => !e.classList.contains("cal-semtot-v27706")), tots = [...cal.querySelectorAll(":scope > .cal-semtot-v27706")];
       if (!modoMes || kids.length % 7 !== 0) { tots.forEach((t) => t.remove()); return; }
       const filas = kids.length / 7, meta = Math.round(objetivo() * 7 / 30);
       for (let i = 0; i < filas; i++) {
         const ult = kids[i * 7 + 6]; let t = ult.nextElementSibling; if (!t || !t.classList.contains("cal-semtot-v27706")) { t = document.createElement("div"); t.className = "cal-semtot-v27706"; t.setAttribute("aria-hidden", "true"); t.innerHTML = "<b></b><i><u></u></i>"; ult.insertAdjacentElement("afterend", t); }
-        let lunes = null; for (let c = 0; c < 7; c++) { const f = kids[i * 7 + c].dataset && kids[i * 7 + c].dataset.fechaV260; if (f) { lunes = cl106Iso(f); lunes.setDate(lunes.getDate() - c); break; } }
-        let tot = 0, f0 = "", f1 = ""; if (lunes) { for (let c = 0; c < 7; c++) { const d = new Date(lunes); d.setDate(d.getDate() + c); const f = fechaISO(d); if (c === 0) f0 = f; if (c === 6) f1 = f; tot += porDia.get(f) || 0; } }
+        let tot = 0, f0 = "", f1 = "", nd = 0, activos = 0;
+        for (let c = 0; c < 7; c++) { const f = kids[i * 7 + c].dataset && kids[i * 7 + c].dataset.fechaV260; if (!f) continue; if (!f0) f0 = f; f1 = f; nd++; const mm = porDia.get(f) || 0; tot += mm; if (mm > 0) activos++; }
+        const metaF = meta ? Math.max(1, Math.round(meta * nd / 7)) : 0;
         const h = Math.floor(tot / 60), m = tot % 60, txt = tot ? h + "h" + (m ? String(m).padStart(2, "0") : "") : "·";
         const bt = t.querySelector("b"); if (bt.textContent !== txt) bt.textContent = txt;
-        const pc = meta ? Math.min(100, Math.round(tot * 100 / meta)) + "%" : (tot ? "100%" : "0%"), u = t.querySelector("u"); if (u.style.width !== pc) u.style.width = pc;
-        const ti = f0 ? "Semana " + cl106Rango(f0, f1) + ": " + fmt(tot) : ""; if (t.title !== ti) t.title = ti;
+        let em = t.querySelector("em"); if (!em) { em = document.createElement("em"); t.insertBefore(em, t.firstChild); }
+        const nom = f1 && f1 < hoy ? cl111Semana(tot, activos, metaF) : null;
+        if (em.textContent !== (nom ? nom[0] : "")) em.textContent = nom ? nom[0] : "";
+        const pc = metaF ? Math.min(100, Math.round(tot * 100 / metaF)) + "%" : (tot ? "100%" : "0%"), u = t.querySelector("u"); if (u.style.width !== pc) u.style.width = pc;
+        const ti = f0 ? (nd < 7 ? "Solo los días de este mes (" + cl106Rango(f0, f1) + "): " : "Semana " + cl106Rango(f0, f1) + ": ") + fmt(tot) + (nom ? " · " + nom[1] : "") : ""; if (t.title !== ti) t.title = ti;
         const oc = ult.classList.contains("fila-oc-v27685"); if (t.classList.contains("fila-oc-v27685") !== oc) t.classList.toggle("fila-oc-v27685", oc);
       }
       tots.forEach((t) => { if (t.previousElementSibling && t.previousElementSibling.classList.contains("cal-semtot-v27706")) t.remove(); });
@@ -6504,6 +6510,45 @@
     } catch (e) {}
   }
   window.MiServicioV27710 = { fe110Proximas, fe110Leer, ar110Stats, ar110Desbloqueados, ar110Equipado, bl110Cfg, bl110Bloquear, bl110Hash, v110Instalar };
+
+  /* 77 · V27711 · Nombre de cada semana · la pantera reacciona al toque */
+  function cl111Semana(tot, activos, metaF) {
+    if (tot <= 0) return ["🌙", "Semana de descanso"];
+    if (metaF && tot >= metaF) return ["🏆", "Semana de objetivo"];
+    if (activos >= 5) return ["🔥", "Semana constante"];
+    if (activos <= 2 && metaF && tot >= metaF * 0.6) return ["⚡", "Semana relámpago"];
+    return ["🌱", "Semana tranquila"];
+  }
+  const TQ = { t: 0, f: [
+    "¡Qué bien que me visites! 🐾", "Un paso cada día, y llegamos lejos.", "Hoy también cuenta, aunque sea poco.", "Me gusta cuando vienes a verme 😺",
+    "Tranquilo, sin prisa y sin pausa.", "¡Qué buena pinta tiene esta semana!", "Estoy orgullosa de tu constancia.", "¿Qué tal si planificamos algo bonito?"
+  ] };
+  function tq111Frase() {
+    const h = new Date().getHours(); let racha = 0; try { racha = evolucion().racha; } catch (e) {}
+    const hoyMin = registros().filter((r) => String(r.fecha).slice(0, 10) === fechaISO(new Date())).reduce((a, r) => a + (Number(r.minutos) || 0), 0);
+    const ctx = [];
+    if (h >= 22 || h < 6) ctx.push("Ya es tarde… descansa, mañana seguimos 🌙");
+    if (racha >= 3) ctx.push("¡" + racha + " días o más seguidos! Así se hace 🔥");
+    if (hoyMin >= 120) ctx.push("¡Qué día tan redondo llevas hoy! ⭐");
+    else if (hoyMin > 0) ctx.push("Hoy ya has sumado " + fmt(hoyMin) + ". ¡Muy bien!");
+    const pool = ctx.length && Math.random() < 0.6 ? ctx : TQ.f;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function tq111Instalar() {
+    if (window.__tq111) return; window.__tq111 = 1;
+    document.addEventListener("click", (e) => {
+      const an = e.target.closest && e.target.closest("#animalProgreso"); if (!an || e.target.closest("button,a,.gesto-v297")) return;
+      if (Date.now() - TQ.t < 2400) return; TQ.t = Date.now();
+      const r = an.getBoundingClientRect(); if (r.width < 8) return;
+      an.classList.remove("toque-v27711"); void an.offsetWidth; an.classList.add("toque-v27711"); setTimeout(() => an.classList.remove("toque-v27711"), 600);
+      let b = $("toquePanteraV27711"); if (b) b.remove();
+      b = document.createElement("div"); b.id = "toquePanteraV27711"; b.setAttribute("role", "status"); b.textContent = tq111Frase(); document.body.appendChild(b);
+      const bw = b.getBoundingClientRect().width, left = Math.max(10, Math.min(innerWidth - bw - 10, r.left + r.width / 2 - bw / 2));
+      b.style.left = left + "px"; b.style.top = Math.max(8, r.top - b.getBoundingClientRect().height - 6) + "px";
+      setTimeout(() => { b.classList.add("fuera"); setTimeout(() => b.remove(), 300); }, 2100);
+    });
+  }
+  window.MiServicioV27711 = { cl111Semana, tq111Frase };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
