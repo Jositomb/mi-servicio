@@ -16441,3 +16441,63 @@ html body:not(#bta):not(#btb) #vista-plan #calendarioInicio .calendario-dia[data
 :root[data-modo-v276=claro] .rm-card-v27708{background:#fff}
 #ritmoMesV27708 .rm-texto{font-size:15px!important;line-height:1.35!important;font-weight:700!important}
 #ritmoMesV27708 .rm-sub{font-size:13px!important}
+
+/* ===== V27709 · Huecos recomendados · mover plan · reto semanal ===== */
+#planExtrasV27709{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.px-reto,.px-huecos{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;font-size:13px;font-weight:700;background:rgba(142,92,247,.12)}
+.px-huecos{background:rgba(255,138,61,.14);justify-content:space-between}
+.px-huecos[hidden],.px-plan[hidden]{display:none}
+.px-reto .px-t{flex:1;min-width:0}
+.px-barra{flex:0 0 56px;height:6px;border-radius:3px;background:rgba(120,130,150,.25);overflow:hidden}
+.px-barra i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8e5cf7,#ff5a8a)}
+.px-reto.hecho{background:rgba(52,199,89,.16)}
+.px-plan{flex:0 0 auto;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;color:#fff;background:#ff7a2f}
+#calendarioInicio .calendario-dia[data-hueco-v27709]::after{content:"✦";position:absolute;left:3px;top:1px;font-size:10px;line-height:1;color:#ff7a2f;pointer-events:none}
+.pd-mover-v27709{border:0;background:none;color:#5b6cf0;font:inherit;font-weight:800;font-size:14px;padding:6px}
+#moverPlanV27709{position:fixed;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:#1c2433;color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#moverPlanV27709 span{flex:1}
+#moverPlanV27709 button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:800;background:#ff7a2f;color:#fff}
+body.moviendo-plan-v27709 #calendarioInicio .calendario-dia[data-fecha-v260]:not([data-plan-v27706]){outline:2px dashed rgba(91,108,240,.55);outline-offset:-3px}
+@media (prefers-color-scheme:dark){.px-reto{background:rgba(142,92,247,.22)}.px-huecos{background:rgba(255,138,61,.2)}}
+
+/* ===== V27710 · Fechas especiales · Armario · Bloqueo ===== */
+.px-fechas{padding:8px 12px;border-radius:14px;font-size:13px;font-weight:700;background:rgba(255,90,138,.13)}
+.fe-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px;font-weight:600}
+.fe-fila button{border:0;background:none;color:#c62828;font-size:16px;padding:4px 8px}
+.fe-vacio{margin:0 0 8px;font-size:13px;color:#6b7280}
+.fe-form{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;margin-top:8px}
+.fe-form input,.fe-form select{font:inherit;font-size:15px;padding:8px 6px;border-radius:12px;border:1px solid rgba(120,130,150,.35);background:#f4f6fb;color:#1c2433;min-width:0}
+.fe-add{grid-column:1/-1;border:0;border-radius:14px;padding:10px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#8e5cf7,#ff5a8a)}
+.ar-abrir{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff8a3d,#ff5a8a)}
+.ar-res{margin:0 0 8px;font-size:14px;font-weight:600}
+.ar-rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
+.ar-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:2px solid transparent;border-radius:16px;background:rgba(120,130,150,.12);font:inherit;color:inherit}
+.ar-item i{font-style:normal;font-size:28px;line-height:1.1}
+.ar-item b{font-size:12px}
+.ar-item small{font-size:10px;color:#6b7280;text-align:center;line-height:1.15}
+.ar-item.sel{border-color:#ff7a2f;background:rgba(255,122,47,.14)}
+.ar-item.bloq{opacity:.6}
+.bl-estado{margin:0 0 8px;font-weight:800}
+.bl-acciones{display:flex;flex-wrap:wrap;gap:8px}
+.bl-acciones button{border:0;border-radius:14px;padding:9px 14px;font:inherit;font-weight:800;font-size:14px;color:#fff;background:#5b6cf0}
+.bl-nota{margin:10px 0 0;font-size:12px;color:#6b7280}
+.bl-fondo-v27710{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1b2140,#3a2a5e 60%,#5a2f5c);color:#fff;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+.bl-caja{width:min(320px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.bl-logo{font-size:34px}
+.bl-caja h2{margin:6px 0 2px;font-size:22px;font-weight:800}
+.bl-sub{margin:0 0 14px;font-size:14px;opacity:.8}
+.bl-puntos{display:flex;gap:14px;margin-bottom:8px}
+.bl-puntos i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}
+.bl-puntos i.on{background:#fff}
+.bl-msg{min-height:20px;margin:4px 0 8px;font-size:13px;font-weight:700;color:#ffc9d6}
+.bl-teclas{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.bl-teclas button{width:72px;height:72px;border:0;border-radius:50%;font:inherit;font-size:28px;font-weight:600;color:#fff;background:rgba(255,255,255,.16)}
+.bl-teclas button:active{background:rgba(255,255,255,.34)}
+.bl-teclas .bl-ex{background:none;font-size:24px}
+.bl-teclas button:disabled{opacity:0}
+.bl-pie{display:flex;gap:18px;margin-top:16px;min-height:24px}
+.bl-enlace{border:0;background:none;color:#fff;opacity:.85;font:inherit;font-size:14px;font-weight:700;padding:6px}
+@keyframes blSacude-v27710{0%,100%{translate:0 0}25%{translate:-10px 0}75%{translate:10px 0}}
+.bl-fondo-v27710.bl-error .bl-caja{animation:blSacude-v27710 .3s ease-out}
+@media (prefers-reduced-motion:reduce){.bl-fondo-v27710.bl-error .bl-caja{animation:none}}
+@media (prefers-color-scheme:dark){.fe-form input,.fe-form select{background:#2c3247;color:#eef2ff;border-color:rgba(255,255,255,.18)}}

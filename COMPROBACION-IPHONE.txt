@@ -173,3 +173,5 @@ V276-27705: (1) Guarda un registro: debe salir la píldora de caritas; toca una.
 V27706 (probar en iPhone): 1) deslizar el calendario de Plan en semana y en mes; 2) mantener pulsado un día futuro y guardar un plan; 3) ver los totales en «Ver mes completo»; 4) iconos del tiempo (necesita internet); 5) que la pulsación larga no abra el menú del sistema.
 
 V27708 (probar en iPhone): 1) Datos › Resumen: ver la tarjeta «Ritmo del mes» (claro y oscuro) y cambiar de mes; 2) Plan › Semana tipo › «Sugerir» y comprobar que la propuesta se parece a tu semana real.
+
+V27709/V27710 (probar en iPhone): 1) Plan: línea ✦ de huecos y «Planificar»; 2) pulsación larga en un plan › Mover; 3) reto semanal; 4) Datos › Más: fechas, armario, bloqueo. MUY IMPORTANTE con el bloqueo: actívalo, cierra la app del todo y ábrela; prueba también Face ID y «He olvidado el código». Haz antes una copia de seguridad.

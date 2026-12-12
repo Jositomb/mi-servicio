@@ -669,3 +669,15 @@ V276-27708 · Línea de ritmo del mes + Sugerir semana tipo
 - Plan › Semana tipo: botón «✨ Sugerir según mis últimas 8 semanas». Rellena la hoja con el tipo más habitual y la duración típica de cada día de la semana (si lo hiciste en al menos ~35 % de las semanas). No guarda hasta que pulsas guardar. Con menos de 3 días de actividad avisa.
 - Sin claves nuevas ni cambios en copias JSON.
 - Subir: sw.js, index.html, styles-v276.css, v276.js.
+
+V276-27709 + V276-27710 · Siete mejoras
+V27709 (Plan):
+- Huecos recomendados: línea «✦ Para llegar a tu objetivo: N salidas de ~X» y días marcados con ✦ en el calendario (según tus días habituales); botón «Planificar» crea esos planes (con deshacer). No toca días que ya tienen plan.
+- Mover plan: pulsación larga en un día con plan › «Mover a otro día» › tocar el día destino (con deshacer). Se hace por toque y no arrastrando para no chocar con la pulsación larga ni con el deslizado.
+- Reto de la semana: uno distinto cada semana (8 tipos), con barra de progreso; avisa al cumplirlo (se guarda en miServicio.retosV27709, incluido en copias).
+- «Mejor momento de tu semana» no se hizo: ya existe como «Días fuertes» en Datos.
+V27710 (Datos › Más):
+- Fechas especiales (miServicio.fechasV27710, en copias): cumpleaños/aniversarios; aviso en Plan 7 días antes.
+- Armario de la pantera: 8 complementos que se desbloquean con horas, racha, días activos y meses cumplidos; el elegido (miServicio.armarioV27710, en copias) sustituye al automático por rango; «Automático» lo restaura.
+- Bloqueo de la app: código de 4 cifras (se guarda solo su huella con sal; NO entra en copias JSON ni viaja a otro dispositivo). Se pide al abrir y al volver tras más de 30 s. 5 fallos = espera de 30 s. «He olvidado el código» permite quitarlo tras 10 min SIN perder datos. Face ID opcional (WebAuthn): sin probar en iPhone real; si falla, sigue valiendo el código. Es una pantalla de privacidad, no cifrado.
+- Subir: sw.js, index.html, styles-v276.css, v276.js, app-v276.js.

@@ -4409,7 +4409,7 @@ const AJUSTES_APARIENCIA_V263 = [
     "miServicio.ahorroV27670"
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */
-const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671", "miServicio.animoV27705", "miServicio.semanaTipoV27705"];
+const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671", "miServicio.animoV27705", "miServicio.semanaTipoV27705", "miServicio.retosV27709", "miServicio.fechasV27710", "miServicio.armarioV27710"];
 
 /* V27672 · Un día de agenda se conserva si tiene alguna información real (compañero, hora, tiempo previsto o actividad),
    aunque no tenga compañero. Se descartan las claves que no son fechas y los valores vacíos o basura. */

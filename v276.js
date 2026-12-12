@@ -462,6 +462,7 @@
         const p = $("animalProgreso"), ev = evolucion();
         if (p) { p.dataset.rachaV276 = String(ev.racha); p.dataset.rangoV276 = ev.rango; p.dataset.franjaV276 = franjaDia(); p.dataset.estacionV276 = estacionAnio(); }
         if (!r && ev.rango) r = { tipo: "normal", accesorio: ACC_RANGO[ev.rango], descripcion: "Lleva " + NOMBRE_RANGO[ev.rango] + (ev.racha >= 3 ? " · racha de " + ev.racha + " días" : ""), tono: "normal" };
+        const eqA = ar110Equipado(); if (eqA) r = Object.assign({ tipo: "normal", descripcion: "Luce su complemento favorito", tono: "normal" }, r || {}, { accesorio: eqA });
       } catch (e) {}
       return r;
     };
@@ -5203,7 +5204,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -6059,7 +6060,7 @@
       '<div class="vd-tipos">' + tipos.map((t) => '<button type="button" class="vd-tipo' + (sel.t === t[0] ? " sel" : "") + '" data-t="' + t[0] + '">' + V8_NOMBRE[t[0]] + '</button>').join("") + '</div>' +
       '<div class="vd-mins">' + [30, 60, 90, 120, 180, 240].map((m) => '<button type="button" class="vd-min' + (sel.m === m ? " sel" : "") + '" data-m="' + m + '">' + fmt(m) + '</button>').join("") + '</div>' +
       '<div class="pd-campos"><label>Hora<input class="pd-hora" type="time" value="' + (plan && plan.hora || "") + '"></label><label>Con<input class="pd-comp" type="text" maxlength="60" list="companerosV27644" autocomplete="off" placeholder="Compañero (opcional)"></label></div>' +
-      '<div class="vd-pie"><button type="button" class="vd-cancel">Cancelar</button><button type="button" class="vd-ok">Guardar plan</button></div>' + (plan ? '<button type="button" class="pd-quitar">Quitar plan</button>' : "") + '</div>';
+      '<div class="vd-pie"><button type="button" class="vd-cancel">Cancelar</button><button type="button" class="vd-ok">Guardar plan</button></div>' + (plan ? '<button type="button" class="pd-mover-v27709">↔︎ Mover a otro día</button><button type="button" class="pd-quitar">Quitar plan</button>' : "") + '</div>';
     o.querySelector("h3").textContent = pd106Fecha(fecha).replace(/^./, (c) => c.toUpperCase());
     o.querySelector(".pd-comp").value = plan ? plan.companero : "";
     document.body.appendChild(o);
@@ -6070,6 +6071,7 @@
       if (b.classList.contains("vd-tipo")) { sel.t = b.dataset.t; o.querySelectorAll(".vd-tipo").forEach((x) => x.classList.toggle("sel", x === b)); act(); }
       else if (b.classList.contains("vd-min")) { sel.m = Number(b.dataset.m); o.querySelectorAll(".vd-min").forEach((x) => x.classList.toggle("sel", x === b)); act(); }
       else if (b.classList.contains("vd-cancel")) pd106Cerrar();
+      else if (b.classList.contains("pd-mover-v27709")) { pd106Cerrar(); mv109Iniciar(fecha); }
       else if (b.classList.contains("pd-quitar")) { pd106Cerrar(); pd106Guardar(fecha, null, "Plan quitado"); }
       else if (b.classList.contains("pd-hoy")) { const p = plan; pd106Cerrar(); const anteriores = Object.assign({}, estado.agendaSalidas), nueva = Object.assign({}, anteriores); delete nueva[fecha]; nueva[hoy] = { tipo: p.tipo, companero: p.companero, minutosPrevistos: p.minutosPrevistos, hora: p.hora || "" }; estado.agendaSalidas = nueva; if (!guardarAgendaSalidas()) { estado.agendaSalidas = anteriores; avisoV202("No se pudo mover el plan."); return; } actualizarTodaLaInterfaz(); avisoV202("✓ Plan pasado a hoy", () => { estado.agendaSalidas = anteriores; guardarAgendaSalidas(); actualizarTodaLaInterfaz(); avisoV202("Cambio deshecho"); }); }
       else if (b.classList.contains("pd-reg")) { const p = plan; pd106Cerrar(); qrGuardar(p.tipo, p.minutosPrevistos > 0 ? p.minutosPrevistos : 60, p.companero || "", fecha); }
@@ -6113,7 +6115,7 @@
       if (CL.nav > 0 && !e.isTrusted && !e.__cl) return;
       e.stopImmediatePropagation(); e.preventDefault(); cl106Mover(b.id === "mesSiguienteCalendarioV260" ? 1 : -1);
     }, true);
-    const cal = $("calendarioInicio"); if (cal) new MutationObserver(() => { clearTimeout(window.__cl106t); window.__cl106t = setTimeout(() => { cl106Instalar(); cl106Titulo(); }, 80); }).observe(cal, { childList: true });
+    const cal = $("calendarioInicio"); if (cal) new MutationObserver(() => { clearTimeout(window.__cl106t); window.__cl106t = setTimeout(() => { cl106Instalar(); cl106Titulo(); try { px109Instalar(); } catch (e) {} }, 80); }).observe(cal, { childList: true });
   }
   window.MiServicioV27706 = { cl106Mover, cl106Instalar, pd106Abrir, CL };
 
@@ -6193,6 +6195,315 @@
     } catch (e) {}
   }
   window.MiServicioV27708 = { st108Sugerir, rm108Datos, rm108Texto, rm108Pintar };
+
+  /* 75 · V27709 · Huecos recomendados · mover plan · reto de la semana */
+  const PX = { K: "miServicio.retosV27709", mv: null };
+  function px109Dias(hoyIso) {
+    const hoy = cl106Iso(hoyIso), ini = new Date(hoy); ini.setDate(ini.getDate() - 55); const fi = fechaISO(ini), dias = new Map();
+    registros().forEach((r) => { const f = String(r.fecha).slice(0, 10), m = Number(r.minutos) || 0; if (f < fi || f > hoyIso || m <= 0) return; const d = dias.get(f) || { m: 0, t: {} }; d.m += m; d.t[r.tipo] = (d.t[r.tipo] || 0) + m; dias.set(f, d); });
+    return dias;
+  }
+  function hu109Calcular(hoyIso) {
+    const meta = objetivo(); if (!meta) return null;
+    const ym = hoyIso.slice(0, 7); let total = 0; registros().forEach((r) => { if (String(r.fecha).startsWith(ym)) total += Math.max(0, Number(r.minutos) || 0); });
+    const ag = estado.agendaSalidas || {}; let previsto = 0;
+    Object.keys(ag).forEach((f) => { if (f.startsWith(ym) && f >= hoyIso) { const p = normalizarAgendaDia(ag[f]); previsto += (p && p.minutosPrevistos) || 0; } });
+    const faltan = meta - total; if (faltan <= 0) return { listo: true, total, meta };
+    const hist = px109Dias(hoyIso), ms = [...hist.values()].map((v) => v.m).sort((a, b) => a - b), tip = ms.length ? Math.max(30, Math.round(ms[Math.floor(ms.length / 2)] / 30) * 30) : 90;
+    const cuenta = [0, 0, 0, 0, 0, 0, 0], tipos = [{}, {}, {}, {}, {}, {}, {}];
+    hist.forEach((v, f) => { const w = (cl106Iso(f).getDay() + 6) % 7; cuenta[w]++; Object.keys(v.t).forEach((k) => { tipos[w][k] = (tipos[w][k] || 0) + v.t[k]; }); });
+    const y = Number(hoyIso.slice(0, 4)), mes = Number(hoyIso.slice(5, 7)), N = new Date(y, mes, 0).getDate(), libres = [];
+    for (let d = Number(hoyIso.slice(8, 10)); d <= N; d++) { const f = ym + "-" + String(d).padStart(2, "0"); if (ag[f]) continue; const w = (cl106Iso(f).getDay() + 6) % 7; libres.push({ f, w, c: cuenta[w] }); }
+    const restante = Math.max(0, faltan - previsto);
+    if (restante <= 0) return { cubierto: true, total, meta, previsto, faltan };
+    const n = Math.min(libres.length, Math.ceil(restante / tip));
+    const elegidos = libres.slice().sort((a, b) => b.c - a.c || a.f.localeCompare(b.f)).slice(0, n).sort((a, b) => a.f.localeCompare(b.f));
+    const tipoDe = (w) => { const k = Object.keys(tipos[w]).sort((a, b) => tipos[w][b] - tipos[w][a])[0]; return k && V8_NOMBRE[k] ? k : "ministerio"; };
+    return { total, meta, faltan, previsto, tip, dias: elegidos.map((x) => ({ f: x.f, t: tipoDe(x.w), m: tip })), sinHueco: n < Math.ceil(restante / tip) };
+  }
+  function hu109Aplicar(dias) {
+    const antes = Object.assign({}, estado.agendaSalidas), nueva = Object.assign({}, antes); let n = 0;
+    dias.forEach((x) => { if (!nueva[x.f]) { nueva[x.f] = { tipo: x.t, companero: "", minutosPrevistos: x.m, hora: "" }; n++; } });
+    if (!n) return;
+    estado.agendaSalidas = nueva; if (!guardarAgendaSalidas()) { estado.agendaSalidas = antes; avisoV202("No se pudo guardar el plan."); return; }
+    actualizarTodaLaInterfaz();
+    avisoV202("✓ " + n + (n === 1 ? " día planificado" : " días planificados"), () => { estado.agendaSalidas = antes; if (!guardarAgendaSalidas()) { avisoV202("No se pudo deshacer."); return; } actualizarTodaLaInterfaz(); avisoV202("Plan deshecho"); });
+  }
+  /* Retos de la semana */
+  const RETOS = [
+    { id: "dias3", t: "Actividad 3 días distintos", meta: 3, f: (S) => S.dias },
+    { id: "dias4", t: "Actividad 4 días distintos", meta: 4, f: (S) => S.dias },
+    { id: "horas5", t: "Sumar 5 horas", meta: 300, f: (S) => S.min, u: "min" },
+    { id: "horas8", t: "Sumar 8 horas", meta: 480, f: (S) => S.min, u: "min" },
+    { id: "seguidos2", t: "2 días seguidos con actividad", meta: 2, f: (S) => S.seg },
+    { id: "variar", t: "Probar 2 tipos de actividad", meta: 2, f: (S) => S.tipos },
+    { id: "comp", t: "Una salida acompañado", meta: 1, f: (S) => S.comp },
+    { id: "larga", t: "Un día de 2 h o más", meta: 1, f: (S) => (S.max >= 120 ? 1 : 0) }
+  ];
+  function rt109Semana(lunesIso, hoyIso) {
+    const d0 = cl106Iso(lunesIso), ds = new Map(), tipos = new Set(); let comp = 0;
+    for (let i = 0; i < 7; i++) { const d = new Date(d0); d.setDate(d.getDate() + i); ds.set(fechaISO(d), 0); }
+    registros().forEach((r) => { const f = String(r.fecha).slice(0, 10); if (!ds.has(f) || f > hoyIso) return; const m = Math.max(0, Number(r.minutos) || 0); if (m <= 0) return; ds.set(f, ds.get(f) + m); tipos.add(r.tipo); if (r.companero) comp = 1; });
+    const v = [...ds.values()]; let seg = 0, cur = 0; v.forEach((m) => { if (m > 0) { cur++; seg = Math.max(seg, cur); } else cur = 0; });
+    return { dias: v.filter((m) => m > 0).length, min: v.reduce((a, b) => a + b, 0), seg: Math.min(seg, 2), tipos: Math.min(tipos.size, 2), comp, max: Math.max(...v) };
+  }
+  function rt109Elegir(lunesIso) { let h = 0; for (const c of lunesIso) h = (h * 31 + c.charCodeAt(0)) >>> 0; return RETOS[h % RETOS.length]; }
+  function rt109Hechos() { try { const a = JSON.parse(localStorage.getItem(PX.K) || "[]"); return Array.isArray(a) ? a.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x))) : []; } catch (e) { return []; } }
+  function rt109Estado(hoyIso) {
+    const lun = fechaISO(cl106Lunes(cl106Iso(hoyIso))), r = rt109Elegir(lun), S = rt109Semana(lun, hoyIso), v = Math.min(r.meta, Math.round(r.f(S)));
+    return { lun, r, v, hecho: v >= r.meta };
+  }
+  function rt109Celebrar(E) {
+    const h = rt109Hechos(); if (h.includes(E.lun)) return;
+    h.push(E.lun); try { localStorage.setItem(PX.K, JSON.stringify(h.slice(-60))); } catch (e) { return; }
+    avisoV202("🎯 ¡Reto de la semana cumplido! " + E.r.t);
+  }
+  /* Mover plan */
+  function mv109Fin() { const b = $("moverPlanV27709"); if (b) b.remove(); document.body.classList.remove("moviendo-plan-v27709"); PX.mv = null; }
+  function mv109Iniciar(origen) {
+    mv109Fin(); PX.mv = origen; document.body.classList.add("moviendo-plan-v27709");
+    const b = document.createElement("div"); b.id = "moverPlanV27709"; b.setAttribute("role", "status");
+    b.innerHTML = '<span></span><button type="button">Cancelar</button>'; b.firstChild.textContent = "Toca el día al que quieres mover el plan del " + pd106Fecha(origen);
+    b.lastChild.addEventListener("click", mv109Fin); document.body.appendChild(b);
+  }
+  function mv109Destino(f) {
+    const o = PX.mv, hoy = fechaISO(new Date()); if (!o) return;
+    if (f === o) { mv109Fin(); return; }
+    if (f < hoy) { avisoV202("Elige hoy o un día futuro."); return; }
+    const ag = estado.agendaSalidas || {}; if (ag[f]) { avisoV202("Ese día ya tiene un plan. Elige otro."); return; }
+    if (!ag[o]) { mv109Fin(); return; }
+    const antes = Object.assign({}, ag), nueva = Object.assign({}, ag); nueva[f] = nueva[o]; delete nueva[o];
+    estado.agendaSalidas = nueva; mv109Fin();
+    if (!guardarAgendaSalidas()) { estado.agendaSalidas = antes; avisoV202("No se pudo mover el plan."); return; }
+    actualizarTodaLaInterfaz();
+    avisoV202("✓ Plan movido al " + pd106Fecha(f), () => { estado.agendaSalidas = antes; if (!guardarAgendaSalidas()) { avisoV202("No se pudo deshacer."); return; } actualizarTodaLaInterfaz(); avisoV202("Cambio deshecho"); });
+  }
+  function px109Instalar() {
+    try {
+      if (!window.__px109) {
+        window.__px109 = 1;
+        document.addEventListener("click", (e) => { if (!PX.mv) return; const b = e.target.closest && e.target.closest("#calendarioInicio button.calendario-dia[data-fecha-v260]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); mv109Destino(b.dataset.fechaV260); }, true);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && PX.mv) mv109Fin(); });
+        document.addEventListener("click", (e) => { if (PX.mv && e.target.closest && e.target.closest(".nav-item") && !(document.querySelector("#vista-plan.activa"))) mv109Fin(); }, true);
+      }
+      const res = $("semanaResumenV27700"), art = res && res.closest(".tarjeta-calendario-inicio"); if (!res) return;
+      let c = $("planExtrasV27709");
+      if (!c) { c = document.createElement("div"); c.id = "planExtrasV27709"; c.innerHTML = '<div class="px-reto"><span class="px-t"></span><span class="px-barra"><i></i></span></div><div class="px-huecos" hidden><span class="px-h"></span><button type="button" class="px-plan">Planificar</button></div>'; res.insertAdjacentElement("afterend", c);
+        c.querySelector(".px-plan").addEventListener("click", () => { const H = hu109Calcular(fechaISO(new Date())); if (H && H.dias) hu109Aplicar(H.dias); }); }
+      const hoyIso = fechaISO(new Date());
+      /* reto */
+      const E = rt109Estado(hoyIso), rt = c.querySelector(".px-reto"), tx = (E.hecho ? "✅ " : "🎯 ") + "Reto: " + E.r.t + " · " + (E.r.u === "min" ? fmt(E.v) + " de " + fmt(E.r.meta) : E.v + "/" + E.r.meta);
+      const st = rt.querySelector(".px-t"); if (st.textContent !== tx) st.textContent = tx;
+      const pc = Math.round(E.v * 100 / E.r.meta) + "%", bi = rt.querySelector("i"); if (bi.style.width !== pc) bi.style.width = pc;
+      if (rt.classList.contains("hecho") !== E.hecho) rt.classList.toggle("hecho", E.hecho);
+      if (E.hecho) rt109Celebrar(E);
+      /* huecos */
+      const H = hu109Calcular(hoyIso), hb = c.querySelector(".px-huecos"), sug = new Set(H && H.dias ? H.dias.map((x) => x.f) : []);
+      document.querySelectorAll("#calendarioInicio button.calendario-dia[data-fecha-v260]").forEach((b) => { const on = sug.has(b.dataset.fechaV260); if (b.hasAttribute("data-hueco-v27709") !== on) { if (on) b.setAttribute("data-hueco-v27709", "1"); else b.removeAttribute("data-hueco-v27709"); } });
+      let ht = "", ver = false;
+      if (H && H.dias && H.dias.length) { ver = true; ht = "✦ Para llegar a tu objetivo: " + H.dias.length + (H.dias.length === 1 ? " salida" : " salidas") + " de ~" + fmt(H.tip) + (H.sinHueco ? " (ya no caben todas este mes)" : ""); }
+      else if (H && H.cubierto) { ver = true; ht = "✦ Con lo que tienes planificado llegas a tu objetivo"; }
+      if (hb.hidden === ver) hb.hidden = !ver;
+      const sh = hb.querySelector(".px-h"); if (sh.textContent !== ht) sh.textContent = ht;
+      const bp = hb.querySelector(".px-plan"), vb = !!(H && H.dias && H.dias.length); if (bp.hidden === vb) bp.hidden = !vb;
+    } catch (e) {}
+  }
+  window.MiServicioV27709 = { rt109Semana, hu109Calcular, rt109Estado, rt109Elegir, RETOS, mv109Iniciar, mv109Destino, px109Instalar };
+
+  /* 76 · V27710 · Fechas especiales · armario de la pantera · bloqueo con código */
+  const F110 = { K: "miServicio.fechasV27710", ic: ["🎂", "💍", "⭐"] };
+  function fe110Leer() { try { const a = JSON.parse(localStorage.getItem(F110.K) || "[]"); return Array.isArray(a) ? a.filter((x) => x && typeof x.n === "string" && x.n && x.m >= 1 && x.m <= 12 && x.d >= 1 && x.d <= 31 && F110.ic.includes(x.i)) : []; } catch (e) { return []; } }
+  function fe110Guardar(l) { try { localStorage.setItem(F110.K, JSON.stringify(l)); return true; } catch (e) { return false; } }
+  function fe110Proximas(hoyIso, dias) {
+    const h = cl106Iso(hoyIso), out = [];
+    fe110Leer().forEach((x) => {
+      let f = new Date(h.getFullYear(), x.m - 1, x.d, 12); if (f.getMonth() !== x.m - 1) return;
+      if (f < h) { f = new Date(h.getFullYear() + 1, x.m - 1, x.d, 12); if (f.getMonth() !== x.m - 1) return; }
+      const n = Math.round((f - h) / 86400000); if (n <= dias) out.push({ x, n });
+    });
+    return out.sort((a, b) => a.n - b.n);
+  }
+  function fe110Etiqueta(o) { return o.x.i + " " + o.x.n + " · " + (o.n === 0 ? "hoy" : o.n === 1 ? "mañana" : "en " + o.n + " días"); }
+  function fe110Chip() {
+    try {
+      const c = $("planExtrasV27709"); if (!c) return;
+      let ch = c.querySelector(".px-fechas"); const pr = fe110Proximas(fechaISO(new Date()), 7).slice(0, 2);
+      if (!pr.length) { if (ch) ch.remove(); return; }
+      if (!ch) { ch = document.createElement("div"); ch.className = "px-fechas"; c.appendChild(ch); }
+      const t = pr.map(fe110Etiqueta).join("  ·  "); if (ch.textContent !== t) ch.textContent = t;
+    } catch (e) {}
+  }
+  const MES110 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function fe110Pintar() {
+    const lista = $("fechasListaV27710"); if (!lista) return; const l = fe110Leer(); lista.textContent = "";
+    l.sort((a, b) => a.m - b.m || a.d - b.d).forEach((x) => {
+      const f = document.createElement("div"); f.className = "fe-fila"; f.innerHTML = "<span></span><button type=\"button\" aria-label=\"Quitar\">✕</button>"; f.firstChild.textContent = x.i + " " + x.n + " · " + x.d + " " + MES110[x.m - 1];
+      f.lastChild.addEventListener("click", () => { fe110Guardar(fe110Leer().filter((y) => y.id !== x.id)); fe110Pintar(); fe110Chip(); });
+      lista.appendChild(f);
+    });
+    if (!l.length) { const p = document.createElement("p"); p.className = "fe-vacio"; p.textContent = "Aún no hay fechas. Añade cumpleaños o aniversarios y te avisaré en Plan la semana antes."; lista.appendChild(p); }
+  }
+  function fe110Tarjeta(ref) {
+    let d = $("fechasV27710"); if (d) return d;
+    d = document.createElement("details"); d.id = "fechasV27710"; d.className = "stats-accordion-v183";
+    d.innerHTML = '<summary><span class="stats-accordion-icono-v183">🎂</span><span>Fechas especiales</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><div id="fechasListaV27710"></div><div class="fe-form"><select class="fe-i" aria-label="Tipo">' + F110.ic.map((i) => "<option>" + i + "</option>").join("") + '</select><input class="fe-n" type="text" maxlength="40" placeholder="Nombre" aria-label="Nombre"><select class="fe-d" aria-label="Día">' + Array.from({ length: 31 }, (_, i) => "<option>" + (i + 1) + "</option>").join("") + '</select><select class="fe-m" aria-label="Mes">' + MES110.map((m, i) => '<option value="' + (i + 1) + '">' + m + "</option>").join("") + '</select><button type="button" class="fe-add">Añadir</button></div></div>';
+    ref.parentNode.insertBefore(d, ref.nextSibling);
+    d.querySelector(".fe-add").addEventListener("click", () => {
+      const n = d.querySelector(".fe-n").value.replace(/\s+/g, " ").trim().slice(0, 40), dd = Number(d.querySelector(".fe-d").value), mm = Number(d.querySelector(".fe-m").value);
+      if (!n) { avisoV202("Escribe un nombre."); return; }
+      if (new Date(2024, mm - 1, dd).getMonth() !== mm - 1) { avisoV202("Esa fecha no existe."); return; }
+      const l = fe110Leer(); l.push({ id: crearID(), n, m: mm, d: dd, i: d.querySelector(".fe-i").value }); if (!fe110Guardar(l)) { avisoV202("No se pudo guardar."); return; }
+      d.querySelector(".fe-n").value = ""; fe110Pintar(); fe110Chip(); avisoV202("✓ Fecha añadida");
+    });
+    fe110Pintar(); return d;
+  }
+  /* Armario */
+  const AR = { K: "miServicio.armarioV27710" };
+  const AR_LISTA = [
+    { id: "h50", e: "🧢", n: "Gorra", req: "50 horas en total", ok: (S) => S.h >= 50 }, { id: "h100", e: "🎒", n: "Mochila", req: "100 horas en total", ok: (S) => S.h >= 100 },
+    { id: "h250", e: "🌟", n: "Estrella", req: "250 horas en total", ok: (S) => S.h >= 250 }, { id: "h500", e: "👑", n: "Corona", req: "500 horas en total", ok: (S) => S.h >= 500 },
+    { id: "r7", e: "🎧", n: "Auriculares", req: "Racha de 7 días", ok: (S) => S.racha >= 7 }, { id: "r14", e: "🕶️", n: "Gafas de sol", req: "Racha de 14 días", ok: (S) => S.racha >= 14 },
+    { id: "d100", e: "🥾", n: "Botas", req: "100 días con actividad", ok: (S) => S.dias >= 100 }, { id: "m3", e: "🎓", n: "Birrete", req: "3 meses cumpliendo tu objetivo", ok: (S) => S.meses >= 3 }
+  ];
+  function ar110Stats() {
+    const regs = registros(), pd = new Map(), pm = new Map(); let min = 0;
+    regs.forEach((r) => { const m = Math.max(0, Number(r.minutos) || 0); if (m <= 0) return; min += m; const f = String(r.fecha).slice(0, 10); pd.set(f, (pd.get(f) || 0) + m); pm.set(f.slice(0, 7), (pm.get(f.slice(0, 7)) || 0) + m); });
+    const fs = [...pd.keys()].sort(); let racha = 0, cur = 0, prev = null;
+    fs.forEach((f) => { const d = cl106Iso(f); cur = prev && Math.round((d - prev) / 86400000) === 1 ? cur + 1 : 1; racha = Math.max(racha, cur); prev = d; });
+    const ob = objetivo(); let meses = 0; if (ob) pm.forEach((v) => { if (v >= ob) meses++; });
+    return { h: min / 60, racha, dias: fs.length, meses };
+  }
+  function ar110Desbloqueados() { const S = ar110Stats(); return AR_LISTA.filter((x) => x.ok(S)).map((x) => x.id); }
+  function ar110Equipado() { try { const id = localStorage.getItem(AR.K); if (!id) return ""; const x = AR_LISTA.find((y) => y.id === id); return x && ar110Desbloqueados().includes(id) ? x.e : ""; } catch (e) { return ""; } }
+  function ar110Abrir() {
+    if ($("armarioSheetV27710")) return;
+    const S = ar110Stats(), eq = (() => { try { return localStorage.getItem(AR.K) || ""; } catch (e) { return ""; } })();
+    const o = document.createElement("div"); o.id = "armarioSheetV27710"; o.className = "vd-fondo-v27704";
+    o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Armario de la pantera"><span class="qr-agarre" aria-hidden="true"></span><h3>Armario de la pantera</h3><p class="st-sub">Los complementos se ganan con tu constancia. Toca uno para que lo luzca.</p><div class="ar-rejilla"></div><button type="button" class="vd-cancel ar-auto">Automático (según tu rango)</button><button type="button" class="vd-cancel ar-cerrar">Cerrar</button></div>';
+    const g = o.querySelector(".ar-rejilla");
+    AR_LISTA.forEach((x) => {
+      const ok = x.ok(S), b = document.createElement("button"); b.type = "button"; b.className = "ar-item" + (ok ? "" : " bloq") + (eq === x.id ? " sel" : ""); b.dataset.id = x.id; b.disabled = !ok;
+      b.innerHTML = '<i></i><b></b><small></small>'; b.querySelector("i").textContent = ok ? x.e : "🔒"; b.querySelector("b").textContent = x.n; b.querySelector("small").textContent = ok ? (eq === x.id ? "Puesto" : "Desbloqueado") : x.req; g.appendChild(b);
+    });
+    document.body.appendChild(o);
+    o.addEventListener("click", (e) => {
+      if (e.target === o || e.target.closest(".ar-cerrar")) { o.remove(); return; }
+      const a = e.target.closest(".ar-auto"), b = e.target.closest(".ar-item"); if (!a && !(b && !b.disabled)) return;
+      try { if (a) localStorage.removeItem(AR.K); else localStorage.setItem(AR.K, b.dataset.id); } catch (er) {}
+      try { evoCache = { t: 0, v: null }; actualizarTodaLaInterfaz(); } catch (er) {}
+      o.remove(); avisoV202(a ? "✓ Complemento automático" : "✓ La pantera ya lo luce");
+    });
+  }
+  function ar110Tarjeta(ref) {
+    let d = $("armarioV27710"); if (d) return d;
+    d = document.createElement("details"); d.id = "armarioV27710"; d.className = "stats-accordion-v183";
+    d.innerHTML = '<summary><span class="stats-accordion-icono-v183">🎩</span><span>Armario de la pantera</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><p class="ar-res"></p><button type="button" class="ar-abrir">Abrir armario</button></div>';
+    ref.parentNode.insertBefore(d, ref.nextSibling); d.querySelector(".ar-abrir").addEventListener("click", ar110Abrir); return d;
+  }
+  /* Bloqueo */
+  const BL = { K: "miServicio.bloqueoV27710", ok: false, oculto: 0 };
+  function bl110Cfg() { try { const o = JSON.parse(localStorage.getItem(BL.K) || "null"); return o && o.s && o.h ? o : null; } catch (e) { return null; } }
+  function bl110Guardar(o) { try { if (o) localStorage.setItem(BL.K, JSON.stringify(o)); else localStorage.removeItem(BL.K); return true; } catch (e) { return false; } }
+  function bl110Hash(pin, sal) {
+    const txt = "ms27710|" + sal + "|" + pin;
+    if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""));
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < txt.length; i++) { const c = txt.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    return Promise.resolve("x" + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16));
+  }
+  function bl110B64(buf) { let s = ""; new Uint8Array(buf).forEach((b) => { s += String.fromCharCode(b); }); return btoa(s); }
+  function bl110Bin(b64) { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function bl110BioRegistrar() {
+    if (!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create)) return Promise.reject(new Error("no"));
+    const ch = crypto.getRandomValues(new Uint8Array(32)), uid = crypto.getRandomValues(new Uint8Array(16));
+    return navigator.credentials.create({ publicKey: { challenge: ch, rp: { name: "Mi Servicio" }, user: { id: uid, name: "mi-servicio", displayName: "Mi Servicio" }, pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } }).then((c) => bl110B64(c.rawId));
+  }
+  function bl110BioVerificar(id) {
+    if (!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get)) return Promise.resolve(false);
+    return navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: "public-key", id: bl110Bin(id) }], userVerification: "required", timeout: 60000 } }).then(() => true).catch(() => false);
+  }
+  function bl110Pedir(titulo, sub, op) {
+    op = op || {};
+    return new Promise((res) => {
+      const o = document.createElement("div"); o.className = "bl-fondo-v27710"; o.id = op.bloqueo ? "bloqueoV27710" : "pinPedirV27710"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", titulo);
+      o.innerHTML = '<div class="bl-caja"><div class="bl-logo" aria-hidden="true">🔒</div><h2></h2><p class="bl-sub"></p><div class="bl-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="bl-msg" aria-live="polite"></p><div class="bl-teclas">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => '<button type="button" data-k="' + n + '">' + n + "</button>").join("") + '<button type="button" class="bl-ex" data-k="bio"' + (op.bio ? "" : " disabled") + ' aria-label="Usar Face ID">' + (op.bio ? "🙂" : "") + '</button><button type="button" data-k="0">0</button><button type="button" class="bl-ex" data-k="del" aria-label="Borrar">⌫</button></div><div class="bl-pie"></div></div>';
+      o.querySelector("h2").textContent = titulo; o.querySelector(".bl-sub").textContent = sub || "";
+      const pie = o.querySelector(".bl-pie"), msg = o.querySelector(".bl-msg"); let pin = "", fin = false;
+      const puntos = () => o.querySelectorAll(".bl-puntos i").forEach((p, i) => p.classList.toggle("on", i < pin.length));
+      const cerrar = (v) => { if (fin) return; fin = true; document.removeEventListener("keydown", tecla, true); o.remove(); res(v); };
+      const enviar = () => { const p = pin; pin = ""; puntos(); if (op.verificar) op.verificar(p, msg, o, cerrar); else cerrar(p); };
+      const poner = (d) => { if (fin || o.classList.contains("bl-espera")) return; if (pin.length < 4) { pin += d; puntos(); if (pin.length === 4) setTimeout(enviar, 120); } };
+      const tecla = (e) => { if (/^\d$/.test(e.key)) { poner(e.key); e.preventDefault(); } else if (e.key === "Backspace") { pin = pin.slice(0, -1); puntos(); e.preventDefault(); } else if (e.key === "Escape" && op.cancelar) cerrar(null); };
+      document.addEventListener("keydown", tecla, true);
+      o.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return; const k = b.dataset.k; if (k === "del") { pin = pin.slice(0, -1); puntos(); } else if (k === "bio") { if (op.bioFn) op.bioFn(msg, cerrar); } else poner(k); });
+      if (op.cancelar) { const c = document.createElement("button"); c.type = "button"; c.className = "bl-enlace"; c.textContent = "Cancelar"; c.addEventListener("click", () => cerrar(null)); pie.appendChild(c); }
+      if (op.pie) op.pie(pie, msg, o, cerrar);
+      document.body.appendChild(o); if (op.autoBio && op.bioFn) setTimeout(() => op.bioFn(msg, cerrar), 350);
+    });
+  }
+  function bl110Bloquear() {
+    const cfg = bl110Cfg(); if (!cfg || $("bloqueoV27710")) return; BL.ok = false;
+    const bio = !!cfg.b; let fallos = 0;
+    const abrirOlvido = (pie, msg, o, cerrar) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "bl-enlace"; b.textContent = "He olvidado el código";
+      b.addEventListener("click", () => {
+        const c = bl110Cfg(); if (!c) { cerrar("ok"); return; }
+        if (!c.o) { c.o = Date.now(); bl110Guardar(c); }
+        const falta = c.o + 600000 - Date.now();
+        if (falta <= 0) { bl110Guardar(null); BL.ok = true; avisoV202("Bloqueo quitado. Tus datos siguen intactos."); cerrar("ok"); return; }
+        msg.textContent = "Podrás quitar el bloqueo dentro de " + Math.ceil(falta / 60000) + " min. Tus datos no se pierden.";
+      });
+      pie.appendChild(b);
+    };
+    const verificar = (p, msg, o, cerrar) => {
+      const c = bl110Cfg(); if (!c) { cerrar("ok"); return; }
+      bl110Hash(p, c.s).then((h) => {
+        if (h === c.h) { if (c.o) { c.o = 0; bl110Guardar(c); } cerrar("ok"); return; }
+        fallos++; o.classList.remove("bl-error"); void o.offsetWidth; o.classList.add("bl-error");
+        if (fallos >= 5) { fallos = 0; o.classList.add("bl-espera"); let n = 30; msg.textContent = "Demasiados intentos. Espera " + n + " s."; const t = setInterval(() => { n--; if (n <= 0) { clearInterval(t); o.classList.remove("bl-espera"); msg.textContent = ""; } else msg.textContent = "Demasiados intentos. Espera " + n + " s."; }, 1000); }
+        else msg.textContent = "Código incorrecto";
+      });
+    };
+    const bioFn = (msg, cerrar) => { bl110BioVerificar(cfg.b).then((ok) => { if (ok) cerrar("ok"); else msg.textContent = "No se pudo usar Face ID. Usa tu código."; }); };
+    bl110Pedir("Mi Servicio", "Introduce tu código", { bloqueo: true, bio, bioFn, autoBio: bio, verificar, pie: abrirOlvido }).then((v) => { if (v === "ok") BL.ok = true; });
+  }
+  function bl110Pintar() {
+    const d = $("bloqueoCardV27710"); if (!d) return; const c = bl110Cfg(), st = d.querySelector(".bl-estado"), cont = d.querySelector(".bl-acciones");
+    const t = c ? "Activado" + (c.b ? " · con Face ID" : "") : "Desactivado"; if (st.textContent !== t) st.textContent = t;
+    cont.textContent = "";
+    const bt = (txt, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.addEventListener("click", fn); cont.appendChild(b); };
+    const pedirNuevo = () => bl110Pedir("Nuevo código", "Elige 4 cifras", { cancelar: true }).then((a) => { if (!a) return null; return bl110Pedir("Repite el código", "Para confirmar", { cancelar: true }).then((b) => { if (!b) return null; if (a !== b) { avisoV202("Los códigos no coinciden."); return null; } return a; }); });
+    const comprobar = (c) => bl110Pedir("Tu código actual", "", { cancelar: true, verificar: (p, msg, o, cerrar) => { bl110Hash(p, c.s).then((h) => { if (h === c.h) cerrar(p); else { msg.textContent = "Código incorrecto"; } }); } });
+    if (!c) bt("Activar código", () => { pedirNuevo().then((p) => { if (!p) return; const sal = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16)).join(""); bl110Hash(p, sal).then((h) => { bl110Guardar({ s: sal, h, b: "", o: 0 }); BL.ok = true; bl110Pintar(); avisoV202("🔒 Bloqueo activado. Se pedirá al abrir la app."); }); }); });
+    else {
+      bt("Cambiar código", () => { comprobar(c).then((ok) => { if (!ok) return; pedirNuevo().then((p) => { if (!p) return; bl110Hash(p, c.s).then((h) => { const n = bl110Cfg(); n.h = h; n.o = 0; bl110Guardar(n); avisoV202("✓ Código cambiado"); }); }); }); });
+      if (window.PublicKeyCredential) bt(c.b ? "Quitar Face ID" : "Activar Face ID", () => { if (c.b) { c.b = ""; bl110Guardar(c); bl110Pintar(); return; } bl110BioRegistrar().then((id) => { const n = bl110Cfg(); n.b = id; bl110Guardar(n); bl110Pintar(); avisoV202("✓ Face ID activado"); }).catch(() => avisoV202("Este dispositivo no permitió usar Face ID. Seguirás usando el código.")); });
+      bt("Quitar bloqueo", () => { comprobar(c).then((ok) => { if (!ok) return; bl110Guardar(null); bl110Pintar(); avisoV202("Bloqueo quitado"); }); });
+    }
+  }
+  function bl110Tarjeta(ref) {
+    let d = $("bloqueoCardV27710"); if (d) return d;
+    d = document.createElement("details"); d.id = "bloqueoCardV27710"; d.className = "stats-accordion-v183";
+    d.innerHTML = '<summary><span class="stats-accordion-icono-v183">🔒</span><span>Bloqueo de la app</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><p class="bl-estado"></p><div class="bl-acciones"></div><p class="bl-nota">Protege la pantalla con un código de 4 cifras. No cifra tus datos ni cambia tus copias de seguridad, y el código no viaja con ellas. Si lo olvidas, puedes quitar el bloqueo tras 10 minutos de espera sin perder nada.</p></div>';
+    ref.parentNode.insertBefore(d, ref.nextSibling); bl110Pintar(); return d;
+  }
+  function v110Tarjetas() {
+    const vista = $("vista-estadisticas"); if (!vista || !vista.classList.contains("activa")) return;
+    const ref = $("animoV27705"); if (!ref) return;
+    const a = fe110Tarjeta(ref), b = ar110Tarjeta(a); bl110Tarjeta(b);
+    const ar = $("armarioV27710"); if (ar) { const S = ar110Stats(), n = AR_LISTA.filter((x) => x.ok(S)).length, t = n + " de " + AR_LISTA.length + " complementos desbloqueados", r = ar.querySelector(".ar-res"); if (r.textContent !== t) r.textContent = t; }
+  }
+  function v110Instalar() {
+    try {
+      if (!window.__v110) {
+        window.__v110 = 1;
+        document.addEventListener("visibilitychange", () => { if (document.hidden) BL.oculto = Date.now(); else if (bl110Cfg() && BL.oculto && Date.now() - BL.oculto > 30000) { BL.oculto = 0; bl110Bloquear(); } });
+        document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".nav-item")) setTimeout(v110Tarjetas, 300); }, true);
+        if (bl110Cfg()) bl110Bloquear();
+      }
+      v110Tarjetas(); fe110Chip();
+    } catch (e) {}
+  }
+  window.MiServicioV27710 = { fe110Proximas, fe110Leer, ar110Stats, ar110Desbloqueados, ar110Equipado, bl110Cfg, bl110Bloquear, bl110Hash, v110Instalar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";
