@@ -689,3 +689,9 @@ V276-27711 · Corrección total semanal + personalidad ligera
 - Tocar la pantera: gesto corto y una frase (según hora, racha y lo hecho hoy). Sin sonido ni animación continua.
 - «Saludo con nombre» no se hizo: ya existe en Inicio.
 - Subir: sw.js, index.html, styles-v276.css, v276.js.
+
+V276-27712 · Índice de «Más» + Historial por semanas
+- Datos › Más: rejilla de 10 iconos al principio (Logros, Días fuertes, Ánimo, Fechas, Armario, Bloqueo, Meses, Progreso, Tendencia, Detalle). Al tocar uno se abre su sección, se cierran las demás y se desplaza hasta ella. No quita ninguna sección.
+- Historial (vista Día): cabecera por semana con su total y, en semanas ya pasadas, el emoji de la semana. Cuenta solo los registros mostrados de ese mes (respeta filtros y no mezcla meses).
+- NO hecho: colores de actividad a gusto del usuario. Los colores están en degradados repartidos por decenas de reglas CSS y código; cambiarlos solo en algunas pantallas mezclaría colores. Haría falta una revisión completa.
+- Subir: sw.js, index.html, styles-v276.css, v276.js.

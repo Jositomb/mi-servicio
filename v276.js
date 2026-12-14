@@ -5204,7 +5204,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -6549,6 +6549,72 @@
     });
   }
   window.MiServicioV27711 = { cl111Semana, tq111Frase };
+
+  /* 78 · V27712 · Índice de «Más» · Historial agrupado por semanas */
+  const IX = [["logrosV267", "🏆", "Logros"], ["diasFuertesV27644", "📅", "Días fuertes"], ["animoV27705", "🙂", "Ánimo"], ["fechasV27710", "🎂", "Fechas"], ["armarioV27710", "🎩", "Armario"], ["bloqueoCardV27710", "🔒", "Bloqueo"], ["compararMesesV202", "↔️", "Meses"], ["statsEvolucionV183", "📉", "Progreso"], ["tendencia12V27654", "📈", "Tendencia"], ["statsPeriodoV183", "📊", "Detalle"]];
+  function ix112Ir(id) {
+    const el = $(id); if (!el) return;
+    IX.forEach((x) => { const o = $(x[0]); if (o && o !== el && o.tagName === "DETAILS" && o.open) o.open = false; });
+    if (el.tagName === "DETAILS") el.open = true;
+    const g = () => el.scrollIntoView({ block: "start", behavior: movReducido() ? "auto" : "smooth" }); setTimeout(g, 60);
+  }
+  function ix112Instalar() {
+    try {
+      const vista = $("vista-estadisticas"), lg = $("logrosV267"); if (!vista || !lg || !lg.parentNode) return;
+      let g = $("indiceMasV27712");
+      if (!g) {
+        g = document.createElement("nav"); g.id = "indiceMasV27712"; g.setAttribute("aria-label", "Secciones de Más"); lg.parentNode.insertBefore(g, lg);
+        g.addEventListener("click", (e) => { const b = e.target.closest("button[data-ix]"); if (b) ix112Ir(b.dataset.ix); });
+      }
+      const ids = IX.filter((x) => $(x[0])).map((x) => x[0]).join(",");
+      if (g.dataset.ids !== ids) {
+        g.dataset.ids = ids; g.textContent = "";
+        IX.forEach((x) => { if (!$(x[0])) return; const b = document.createElement("button"); b.type = "button"; b.dataset.ix = x[0]; b.innerHTML = "<i></i><span></span>"; b.firstChild.textContent = x[1]; b.lastChild.textContent = x[2]; g.appendChild(b); });
+      }
+      if (g.nextElementSibling !== lg && lg.previousElementSibling !== g) lg.parentNode.insertBefore(g, lg);
+    } catch (e) {}
+  }
+  /* Historial por semanas */
+  function hs112Pintar() {
+    try {
+      const lista = $("listaHistorial"); if (!lista) return;
+      const regs = new Map(); registros().forEach((r) => regs.set(String(r.id), r));
+      const hoy = fechaISO(new Date()), meta = Math.round(objetivo() * 7 / 30);
+      lista.querySelectorAll(".historial-mes-contenido-v260").forEach((cont) => {
+        const det = cont.closest("details"), mes = det && det.dataset.mes; if (!mes) return;
+        const grupos = [...cont.children].filter((e) => e.classList.contains("grupo-historial")), semanas = new Map(), orden = [];
+        grupos.forEach((gr) => {
+          const art = gr.querySelector(".registro-card[data-registro-fecha]"); if (!art) return;
+          const f = art.dataset.registroFecha, lun = fechaISO(cl106Lunes(cl106Iso(f)));
+          if (!semanas.has(lun)) { semanas.set(lun, { primero: gr, tot: 0, dias: new Set() }); orden.push(lun); }
+          const S = semanas.get(lun); gr.querySelectorAll(".registro-card[data-registro-id]").forEach((a) => { const r = regs.get(a.dataset.registroId), m = r ? Math.max(0, Number(r.minutos) || 0) : 0; S.tot += m; if (m > 0) S.dias.add(a.dataset.registroFecha); });
+        });
+        const deseadas = new Map();
+        orden.forEach((lun) => {
+          const S = semanas.get(lun), d0 = cl106Iso(lun), dom = new Date(d0); dom.setDate(dom.getDate() + 6);
+          let f0 = lun, f1 = fechaISO(dom); if (f0.slice(0, 7) < mes) f0 = mes + "-01"; if (f1.slice(0, 7) > mes) { const u = new Date(Number(mes.slice(0, 4)), Number(mes.slice(5, 7)), 0); f1 = fechaISO(u); }
+          const nd = Math.round((cl106Iso(f1) - cl106Iso(f0)) / 86400000) + 1, nom = f1 < hoy ? cl111Semana(S.tot, S.dias.size, meta ? Math.max(1, Math.round(meta * nd / 7)) : 0) : null;
+          deseadas.set(S.primero, { clave: lun, izq: "Semana " + cl106Rango(f0, f1), der: fmt(S.tot) + (nom ? " " + nom[0] : ""), tit: nom ? nom[1] : "" });
+        });
+        cont.querySelectorAll(":scope > .hs-semana-v27712").forEach((h) => { const sig = h.nextElementSibling; if (!deseadas.has(sig) || deseadas.get(sig).clave !== h.dataset.clave) h.remove(); });
+        deseadas.forEach((v, gr) => {
+          let h = gr.previousElementSibling; if (!h || !h.classList.contains("hs-semana-v27712")) { h = document.createElement("div"); h.className = "hs-semana-v27712"; h.innerHTML = "<span></span><b></b>"; gr.parentNode.insertBefore(h, gr); }
+          if (h.dataset.clave !== v.clave) h.dataset.clave = v.clave;
+          if (h.firstChild.textContent !== v.izq) h.firstChild.textContent = v.izq;
+          if (h.lastChild.textContent !== v.der) h.lastChild.textContent = v.der;
+          if (h.title !== v.tit) h.title = v.tit;
+        });
+      });
+    } catch (e) {}
+  }
+  function hs112Instalar() {
+    try {
+      const lista = $("listaHistorial"); if (!lista) return;
+      if (!window.__hs112) { window.__hs112 = 1; new MutationObserver(() => { clearTimeout(window.__hs112t); window.__hs112t = setTimeout(hs112Pintar, 80); }).observe(lista, { childList: true, subtree: true }); }
+      hs112Pintar();
+    } catch (e) {}
+  }
+  window.MiServicioV27712 = { ix112Ir, ix112Instalar, hs112Pintar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

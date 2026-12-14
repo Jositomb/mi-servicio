@@ -177,3 +177,5 @@ V27708 (probar en iPhone): 1) Datos › Resumen: ver la tarjeta «Ritmo del mes�
 V27709/V27710 (probar en iPhone): 1) Plan: línea ✦ de huecos y «Planificar»; 2) pulsación larga en un plan › Mover; 3) reto semanal; 4) Datos › Más: fechas, armario, bloqueo. MUY IMPORTANTE con el bloqueo: actívalo, cierra la app del todo y ábrela; prueba también Face ID y «He olvidado el código». Haz antes una copia de seguridad.
 
 V27711 (probar en iPhone): Plan › Ver mes completo: primera y última fila (solo suman los días del mes), emojis de semana, ⭐ en días de 2 h o más; tocar la pantera en Inicio.
+
+V27712 (probar en iPhone): Datos › Más: rejilla de iconos (tocar uno abre su sección y cierra las demás); Historial: cabeceras de semana con total.

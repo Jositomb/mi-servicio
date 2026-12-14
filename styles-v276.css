@@ -16511,3 +16511,16 @@ body.moviendo-plan-v27709 #calendarioInicio .calendario-dia[data-fecha-v260]:not
 @keyframes tqSalto-v27711{0%{scale:1}35%{scale:1.07}100%{scale:1}}
 #animalProgreso.toque-v27711{animation:tqSalto-v27711 .5s ease-out}
 @media (prefers-reduced-motion:reduce){#toquePanteraV27711{animation:none}#animalProgreso.toque-v27711{animation:none}}
+
+/* ===== V27712 · Índice de Más · Historial por semanas ===== */
+#vista-estadisticas:not([data-seg-v264="mas"]) #indiceMasV27712{display:none!important}
+#indiceMasV27712{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#indiceMasV27712 button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 8px;border:0;border-radius:16px;font:inherit;color:inherit;background:rgba(120,130,150,.12)}
+#indiceMasV27712 button i{font-style:normal;font-size:24px;line-height:1.1}
+#indiceMasV27712 button span{font-size:10.5px;font-weight:700;line-height:1.1;text-align:center}
+#indiceMasV27712 button:active{background:rgba(120,130,150,.28)}
+#vista-estadisticas details,#vista-estadisticas #logrosV267{scroll-margin-top:72px}
+.hs-semana-v27712{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 4px 2px;padding:0 4px 4px;border-bottom:1px solid rgba(120,130,150,.22);font-size:12px;font-weight:800;letter-spacing:.02em;color:#6b7280;text-transform:uppercase}
+.hs-semana-v27712 b{font-weight:800;color:#d9683a;text-transform:none;letter-spacing:0}
+.historial-mes-contenido-v260 > .hs-semana-v27712:first-child{margin-top:2px}
+@media (prefers-color-scheme:dark){.hs-semana-v27712{color:#9aa3b2}#indiceMasV27712 button{background:rgba(255,255,255,.08)}}
