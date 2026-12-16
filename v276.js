@@ -5496,7 +5496,7 @@
         ref.appendChild(sec);
         sec.querySelector("button").addEventListener("click", () => {
           const n = document.querySelector('.nav-item[data-vista="estadisticas"]'); if (n) n.click();
-          setTimeout(() => { const t = [...document.querySelectorAll("#vista-estadisticas button")].find((b) => b.textContent.trim() === "Más" && b.offsetParent); if (t) t.click(); setTimeout(() => { const l = $("logrosV267"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start", behavior: movReducido() ? "auto" : "smooth" }); }, 350); }, 350);
+          setTimeout(() => { const t = [...document.querySelectorAll("#vista-estadisticas button")].find((b) => b.textContent.trim() === "Más" && b.offsetParent); if (t) t.click(); setTimeout(() => { try { ix112Ir("logrosV267"); } catch (e) {} const l = $("logrosV267"); if (l && l.scrollIntoView) l.scrollIntoView({ block: "start", behavior: movReducido() ? "auto" : "smooth" }); }, 350); }, 350);
         });
       }
       const set = (sel, v) => { const e = sec.querySelector(sel); if (e && e.textContent !== v) e.textContent = v; };
@@ -6551,12 +6551,23 @@
   window.MiServicioV27711 = { cl111Semana, tq111Frase };
 
   /* 78 · V27712 · Índice de «Más» · Historial agrupado por semanas */
-  const IX = [["logrosV267", "🏆", "Logros"], ["diasFuertesV27644", "📅", "Días fuertes"], ["animoV27705", "🙂", "Ánimo"], ["fechasV27710", "🎂", "Fechas"], ["armarioV27710", "🎩", "Armario"], ["bloqueoCardV27710", "🔒", "Bloqueo"], ["compararMesesV202", "↔️", "Meses"], ["statsEvolucionV183", "📉", "Progreso"], ["tendencia12V27654", "📈", "Tendencia"], ["statsPeriodoV183", "📊", "Detalle"]];
+  const IX = [["logrosV267", "🏆", "Logros"], ["companerosV276", "👥", "Compañeros"], ["diasFuertesV27644", "📅", "Días fuertes"], ["animoV27705", "🙂", "Ánimo"], ["fechasV27710", "🎂", "Fechas"], ["armarioV27710", "🎩", "Armario"], ["bloqueoCardV27710", "🔒", "Bloqueo"], ["compararMesesV202", "↔️", "Meses"], ["statsEvolucionV183", "📉", "Progreso"], ["tendencia12V27654", "📈", "Tendencia"], ["statsPeriodoV183", "📊", "Detalle"]];
+  const IXS = { sel: "" };
   function ix112Ir(id) {
-    const el = $(id); if (!el) return;
-    IX.forEach((x) => { const o = $(x[0]); if (o && o !== el && o.tagName === "DETAILS" && o.open) o.open = false; });
+    const el = $(id); if (!el) return; IXS.sel = id;
     if (el.tagName === "DETAILS") el.open = true;
-    const g = () => el.scrollIntoView({ block: "start", behavior: movReducido() ? "auto" : "smooth" }); setTimeout(g, 60);
+    ix112Aplicar();
+    try { const v = $("vista-estadisticas"); if (v) v.scrollIntoView({ block: "start" }); window.scrollTo(0, 0); } catch (e) {}
+  }
+  function ix112Volver() { IXS.sel = ""; ix112Aplicar(); try { window.scrollTo(0, 0); } catch (e) {} }
+  function ix112Aplicar() {
+    try {
+      const vista = $("vista-estadisticas"); if (!vista) return;
+      const mas = vista.getAttribute("data-seg-v264") === "mas", g = $("indiceMasV27712"), vb = $("masVolverV27713");
+      IX.forEach((x) => { const e = $(x[0]); if (!e) return; const oc = mas && x[0] !== IXS.sel; if (e.classList.contains("mas-oculta-v27713") !== oc) e.classList.toggle("mas-oculta-v27713", oc); });
+      if (g) { const ocg = !mas || !!IXS.sel; if (g.classList.contains("mas-oculta-v27713") !== ocg) g.classList.toggle("mas-oculta-v27713", ocg); }
+      if (vb) { const ocv = !mas || !IXS.sel; if (vb.hidden !== ocv) vb.hidden = ocv; const nm = (IX.find((x) => x[0] === IXS.sel) || [])[2] || ""; const t = "‹ Más" + (nm ? " · " + nm : ""); if (vb.textContent !== t) vb.textContent = t; }
+    } catch (e) {}
   }
   function ix112Instalar() {
     try {
@@ -6566,12 +6577,17 @@
         g = document.createElement("nav"); g.id = "indiceMasV27712"; g.setAttribute("aria-label", "Secciones de Más"); lg.parentNode.insertBefore(g, lg);
         g.addEventListener("click", (e) => { const b = e.target.closest("button[data-ix]"); if (b) ix112Ir(b.dataset.ix); });
       }
+      let vb = $("masVolverV27713");
+      if (!vb) { vb = document.createElement("button"); vb.type = "button"; vb.id = "masVolverV27713"; vb.hidden = true; vb.addEventListener("click", ix112Volver); g.insertAdjacentElement("beforebegin", vb); }
       const ids = IX.filter((x) => $(x[0])).map((x) => x[0]).join(",");
       if (g.dataset.ids !== ids) {
         g.dataset.ids = ids; g.textContent = "";
         IX.forEach((x) => { if (!$(x[0])) return; const b = document.createElement("button"); b.type = "button"; b.dataset.ix = x[0]; b.innerHTML = "<i></i><span></span>"; b.firstChild.textContent = x[1]; b.lastChild.textContent = x[2]; g.appendChild(b); });
       }
-      if (g.nextElementSibling !== lg && lg.previousElementSibling !== g) lg.parentNode.insertBefore(g, lg);
+      if (lg.previousElementSibling !== g) lg.parentNode.insertBefore(g, lg);
+      if (g.previousElementSibling !== vb) g.insertAdjacentElement("beforebegin", vb);
+      if (!window.__ix113) { window.__ix113 = 1; new MutationObserver(() => ix112Aplicar()).observe(vista, { attributes: true, attributeFilter: ["data-seg-v264"], childList: true }); }
+      ix112Aplicar();
     } catch (e) {}
   }
   /* Historial por semanas */
@@ -6614,7 +6630,7 @@
       hs112Pintar();
     } catch (e) {}
   }
-  window.MiServicioV27712 = { ix112Ir, ix112Instalar, hs112Pintar };
+  window.MiServicioV27712 = { ix112Ir, ix112Volver, ix112Instalar, hs112Pintar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

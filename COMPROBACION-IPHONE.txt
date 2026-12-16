@@ -179,3 +179,5 @@ V27709/V27710 (probar en iPhone): 1) Plan: línea ✦ de huecos y «Planificar»
 V27711 (probar en iPhone): Plan › Ver mes completo: primera y última fila (solo suman los días del mes), emojis de semana, ⭐ en días de 2 h o más; tocar la pantera en Inicio.
 
 V27712 (probar en iPhone): Datos › Más: rejilla de iconos (tocar uno abre su sección y cierra las demás); Historial: cabeceras de semana con total.
+
+V27713 (probar en iPhone): Registrar y Corazón (las escenas se ven igual, ahora WebP); Datos › Más: índice, abrir cada sección y volver con «‹ Más»; tocar el chip de racha de Inicio abre Logros.

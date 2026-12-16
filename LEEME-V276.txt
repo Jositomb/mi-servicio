@@ -695,3 +695,9 @@ V276-27712 · Índice de «Más» + Historial por semanas
 - Historial (vista Día): cabecera por semana con su total y, en semanas ya pasadas, el emoji de la semana. Cuenta solo los registros mostrados de ese mes (respeta filtros y no mezcla meses).
 - NO hecho: colores de actividad a gusto del usuario. Los colores están en degradados repartidos por decenas de reglas CSS y código; cambiarlos solo en algunas pantallas mezclaría colores. Haría falta una revisión completa.
 - Subir: sw.js, index.html, styles-v276.css, v276.js.
+
+V276-27713 · Simplificación (WebP + «Más» como índice)
+- Escenas del corazón y de registrar: PNG (816 KB) → WebP (204 KB), sin cambio visible. Referencias actualizadas (index.html, registrar-ui-v260.js, sw.js); se retiran los .png antiguos.
+- Datos › Más: ahora muestra solo el índice de 11 accesos (Logros, Compañeros, Días fuertes, Ánimo, Fechas, Armario, Bloqueo, Meses, Progreso, Tendencia, Detalle). Al tocar uno se ve solo esa sección, con un botón «‹ Más» para volver. No se elimina ninguna sección ni dato. El chip de racha de Inicio sigue abriendo Logros.
+- Medido y NO hecho: limpieza del CSS. Solo el 0,7 % (6 KB) está realmente muerto; el resto está superpuesto pero en uso y borrarlo a ciegas puede romper pantallas. El lector QR ya se carga solo al usarlo.
+- Subir: sw.js, index.html, registrar-ui-v260.js, styles-v276.css, v276.js, escena-corazon-v260.webp, escena-registrar-v260.webp (borrar los dos .png antiguos del repositorio).

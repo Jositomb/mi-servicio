@@ -1,5 +1,5 @@
-const BUILD = "V276-27712";
-const CACHE = "mi-servicio-v27712";
+const BUILD = "V276-27713";
+const CACHE = "mi-servicio-v27713";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./app-v276.js": "f68cfbe89f1c3c089323de525c91a4b73c865ea4c18d61abecccf24ab2314de3",
@@ -13,14 +13,14 @@ const CODIGO = {
   "./legacy-bridge-v260.js": "7a9f294149fecaa1bc9941ae6d87a97d47955de70b3a53e90b2258be6618f9c0",
   "./mejoras-v260.js": "cde6be90bb0422b66bb3183c0638b8a22bd9817b65a3519e328b89a36b8c3319",
   "./planificacion-v260.js": "d948052deaacaffbcbd7c4d3c2e07ddc6471bd6c1c3c08ed0f75e0364e3b815c",
-  "./registrar-ui-v260.js": "c4b2ee8a2196d8ae063e4a5984a27cefb2c6e58fd77c617422fd2a61e4aa7205",
+  "./registrar-ui-v260.js": "73f6320008145e34199784f3515e73af5436cc11b765bde9922a7cfe034fc427",
   "./registrar-v260.js": "d3b7fcc9c7fb5b62681ef154302ac084a8088ed7ccfe144f5eb78ab8d52aa667",
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v260.js": "84802105aac0a94f9d3636d20c41de8110bb25517e0e8e2e65ebd6519dbe0c7a",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "6be36f8cb5c21fcc971f40add1c3418210183f2f1444376c42545ae3f7692375",
+  "./styles-v276.css": "762bb64007e51c79baf9cf3ec38b354a055ed64a21ed9dd71573d978ccbacbda",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v276.js": "27d2b414eab368fe81399812c65d75478cc39be41ca9806a664179369b388a88",
+  "./v276.js": "23fd19f28fbaad8b8c8ca13633f3e33937f79365805f6dddeaeb169db8713146",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -29,8 +29,8 @@ const CODIGO = {
   "./visual-v260.js": "4dd89556d4d1def3de934290ccc6b8e486f77ae65f43b1c3bdfc9cc0ca1f0241"
 };
 const APP_SHELL = [
-  "./escena-corazon-v260.png",
-  "./escena-registrar-v260.png",
+  "./escena-corazon-v260.webp",
+  "./escena-registrar-v260.webp",
   "./index.html",
   "./",
   "./app-v276.js",

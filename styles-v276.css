@@ -16524,3 +16524,13 @@ body.moviendo-plan-v27709 #calendarioInicio .calendario-dia[data-fecha-v260]:not
 .hs-semana-v27712 b{font-weight:800;color:#d9683a;text-transform:none;letter-spacing:0}
 .historial-mes-contenido-v260 > .hs-semana-v27712:first-child{margin-top:2px}
 @media (prefers-color-scheme:dark){.hs-semana-v27712{color:#9aa3b2}#indiceMasV27712 button{background:rgba(255,255,255,.08)}}
+
+/* ===== V27713 · «Más» como índice: una sección cada vez ===== */
+.mas-oculta-v27713{display:none!important}
+#masVolverV27713{display:block;margin:0 0 10px;padding:8px 14px;border:0;border-radius:999px;background:rgba(120,130,150,.14);color:inherit;font:inherit;font-size:14px;font-weight:800}
+#masVolverV27713[hidden]{display:none}
+#vista-estadisticas:not([data-seg-v264="mas"]) #masVolverV27713{display:none!important}
+#vista-estadisticas #indiceMasV27712{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+#vista-estadisticas #indiceMasV27712 button{padding:18px 6px 14px;gap:8px;border-radius:22px;box-shadow:0 6px 16px rgba(30,40,80,.08)}
+#vista-estadisticas #indiceMasV27712 button i{font-size:34px}
+#vista-estadisticas #indiceMasV27712 button span{font-size:13px}

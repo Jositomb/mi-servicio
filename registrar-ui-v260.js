@@ -470,7 +470,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 /* V260 · El corazón elegido en el perfil tiene su propia escena. */
 function rutaEscenaRegistrarV260(personaje){
-    return personaje==="corazon"?"escena-corazon-v260.png":"escena-registrar-v260.png";
+    return personaje==="corazon"?"escena-corazon-v260.webp":"escena-registrar-v260.webp";
 }
 function actualizarPersonajeEscenaRegistrarV260(){
     const imagen=document.querySelector("#escenaRegistrarV260 img");if(!imagen)return;
