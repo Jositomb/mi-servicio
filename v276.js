@@ -5205,7 +5205,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} try { cx115Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} try { cx115Instalar(); } catch (e) {} try { tc116Instalar(); } catch (e) {} try { pt117Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -5997,7 +5997,7 @@
       const prev = cl106Previsiones(), dd = prev ? prev.d : {};
       dias.forEach((b) => {
         const f = b.dataset.fechaV260, p = ag[f];
-        const st = p ? ((porDia.get(f) || 0) > 0 ? "hecho" : (f < hoy ? "pendiente" : "futuro")) : "";
+        const st = p ? ((porDia.get(f) || 0) > 0 ? "hecho" : (f < hoy ? "anulado" : "futuro")) : "";
         if ((b.getAttribute("data-plan-v27706") || "") !== st) { if (st) b.setAttribute("data-plan-v27706", st); else b.removeAttribute("data-plan-v27706"); }
         let w = b.querySelector(":scope > .cal-clima-v27706"); const c = dd[f];
         if (!c) { if (w) w.remove(); }
@@ -6063,7 +6063,7 @@
     const tipos = V8_TIPOS.filter((t) => { try { return typeof actividadVisible !== "function" || actividadVisible(t[0]); } catch (e) { return true; } });
     const o = document.createElement("div"); o.id = "planDiaV27706"; o.className = "vd-fondo-v27704 pd-fondo-v27706";
     o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Plan del día"><span class="qr-agarre" aria-hidden="true"></span><h3></h3>' +
-      (pendiente ? '<div class="pd-pend"><b>Este plan no se cumplió</b><div class="pd-pend-b"><button type="button" class="pd-reg">Registrar lo planificado</button>' + (!(estado.agendaSalidas || {})[hoy] && fecha !== hoy ? '<button type="button" class="pd-hoy">Pasar a hoy</button>' : "") + '</div></div>' : "") +
+      (pendiente ? '<div class="pd-pend"><b>Plan anulado · ese día no saliste</b><div class="pd-pend-b"><button type="button" class="pd-reg">Sí salí: registrar lo planificado</button>' + (!(estado.agendaSalidas || {})[hoy] && fecha !== hoy ? '<button type="button" class="pd-hoy">Pasar a hoy</button>' : "") + '</div></div>' : "") +
       '<div class="vd-tipos">' + tipos.map((t) => '<button type="button" class="vd-tipo' + (sel.t === t[0] ? " sel" : "") + '" data-t="' + t[0] + '">' + V8_NOMBRE[t[0]] + '</button>').join("") + '</div>' +
       '<div class="vd-mins">' + [30, 60, 90, 120, 180, 240].map((m) => '<button type="button" class="vd-min' + (sel.m === m ? " sel" : "") + '" data-m="' + m + '">' + fmt(m) + '</button>').join("") + '</div>' +
       '<div class="pd-campos"><label>Hora<input class="pd-hora" type="time" value="' + (plan && plan.hora || "") + '"></label><label>Con<input class="pd-comp" type="text" maxlength="60" list="companerosV27644" autocomplete="off" placeholder="Compañero (opcional)"></label></div>' +
@@ -6722,7 +6722,89 @@
     }
     const ar = document.getElementById("coloresActV27715Reset"); if (ar) ar.addEventListener("click", () => { cx115Guardar(["", "", "", ""]); cx115Aplicar(); cx115Panel(); try { actualizarTodaLaInterfaz(); } catch (e) {} });
   }
-  window.MiServicioV27715 = { cx115Cambiar, cx115Aplicar, cx115Leer };
+  function cx115Todos(arr) { const a = CX115_TIPOS.map((t, i) => /^#[0-9a-f]{6}$/i.test(String(arr && arr[i] || "")) ? String(arr[i]).toLowerCase() : ""); cx115Guardar(a); cx115Aplicar(); cx115Panel(); try { actualizarTodaLaInterfaz(); } catch (e) {} }
+  window.MiServicioV27715 = { cx115Cambiar, cx115Aplicar, cx115Leer, cx115Todos };
+
+  /* 81 · V27716 · Hitos del mes (50 % y 75 %) y temas con sus colores de actividad.
+     El 100 % ya lo celebra celMostrar (medalla). Los hitos se guardan en un array «AAAA-M:50» para no repetirse (va en la copia). */
+  const H116_K = "miServicio.hitosV27716", T116_K = "miServicio.temaColoresV27716";
+  const T116_PAL = {
+    oceano: ["", "", "", ""], bosque: ["#2e9e5b", "#8a9a2a", "#1fb5c9", "#7b8190"], atardecer: ["#e8890c", "#e5483c", "#e6b800", "#8a5be0"],
+    lavanda: ["#7752b9", "#ed5a9b", "#5856d6", "#1fb5c9"], rosa: ["#d6457f", "#ff7a45", "#8a5be0", "#e6b800"], medianoche: ["#5a8ae6", "#8a5be0", "#1fb5c9", "#7b8190"],
+    esmeralda: ["#0f8f6b", "#34c759", "#1fb5c9", "#e6b800"], coral: ["#d6584a", "#ff9500", "#ed5a9b", "#8a5be0"], turquesa: ["#0e8fa0", "#3478f6", "#34c759", "#5856d6"], grafito: ["#7b8190", "#3478f6", "#ff9500", "#8a5be0"]
+  };
+  function hi116Leer() { try { const a = JSON.parse(localStorage.getItem(H116_K) || "[]"); return Array.isArray(a) ? a.filter(x => /^\d{4}-\d{1,2}:(50|75)$/.test(String(x))) : []; } catch (e) { return []; } }
+  function hi116Guardar(a) { try { localStorage.setItem(H116_K, JSON.stringify(a.slice(-24))); } catch (e) {} }
+  function hi116Pct() { const o = objetivo(); if (!(o > 0)) return -1; const m = mesTotalCompu(); return Math.floor((m.comp || 0) * 100 / o); }
+  function hi116Revisar(celebrar) {
+    const p = hi116Pct(); if (p < 0) return; const h = new Date(), ym = h.getFullYear() + "-" + (h.getMonth() + 1);
+    const hechos = hi116Leer(), nuevos = [50, 75].filter(m => p >= m && hechos.indexOf(ym + ":" + m) < 0);
+    if (!nuevos.length) return; hi116Guardar(hechos.concat(nuevos.map(m => ym + ":" + m)));
+    if (celebrar && p < 100) hi116Mostrar(nuevos[nuevos.length - 1], p);
+  }
+  function hi116Mostrar(m, p) {
+    if (document.getElementById("hitoV27716")) return; const quieto = movReducido();
+    const d = document.createElement("div"); d.id = "hitoV27716"; d.setAttribute("role", "status");
+    d.innerHTML = '<span class="hi-ico">' + (m === 75 ? "🔥" : "🎯") + '</span><span class="hi-txt"><strong>' + (m === 75 ? "¡Tres cuartas partes!" : "¡Mitad del objetivo!") + '</strong><small>' + p + " % del mes · sigue así</small></span>";
+    document.body.appendChild(d); requestAnimationFrame(() => d.classList.add("hi-entra"));
+    const cerrar = () => { d.classList.remove("hi-entra"); setTimeout(() => { if (d.parentNode) d.remove(); }, quieto ? 0 : 320); };
+    d.addEventListener("click", cerrar); setTimeout(cerrar, 4200);
+    const c = document.querySelector("#graficoInicio .orbita-centro");
+    if (c && !quieto && vvInicio()) { const r = c.getBoundingClientRect(); for (let i = 0; i < 2; i++) { const a = document.createElement("div"); a.className = "hi-anillo"; a.style.left = (r.left + r.width / 2) + "px"; a.style.top = (r.top + r.height / 2) + "px"; a.style.animationDelay = (i * 280) + "ms"; document.body.appendChild(a); setTimeout(() => { if (a.parentNode) a.remove(); }, 1800); } vvAnimar($("animalProgreso"), [{ translate: "0 0" }, { translate: "0 -18px" }, { translate: "0 0" }], 750); }
+    try { if (navigator.vibrate && !quieto) navigator.vibrate(18); } catch (e) {}
+  }
+  function tc116Activo() { try { return localStorage.getItem(T116_K) !== "0"; } catch (e) { return true; } }
+  function tc116Instalar() {
+    if (window.__tc116) return; window.__tc116 = 1;
+    hi116Revisar(false);
+    window.addEventListener("miServicio:registroGuardadoV188", () => setTimeout(() => hi116Revisar(true), 1100));
+    const sw = document.getElementById("temaColoresV27716"); if (sw) { sw.checked = tc116Activo(); sw.addEventListener("change", () => { try { localStorage.setItem(T116_K, sw.checked ? "1" : "0"); } catch (e) {} }); }
+    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#temasV269 [data-tema]"); if (!b || !tc116Activo()) return; const pal = T116_PAL[b.dataset.tema]; if (pal) setTimeout(() => window.MiServicioV27715.cx115Todos(pal), 60); });
+  }
+  window.MiServicioV27716 = { hi116Revisar, hi116Pct, tc116Instalar };
+
+  /* 82 · V27717 · Totales del plan: planificado, real y previsto de cierre (semana o mes en pantalla).
+     Un día planificado que ya pasó sin registro se considera ANULADO (no saliste): no cuenta como planificado pendiente.
+     Si registras más o menos que lo planificado, manda lo real. No se borra ni cambia ningún dato. */
+  function pt117Datos(dias, hoy) {
+    const ag = estado.agendaSalidas || {}, porDia = new Map();
+    registros().forEach((r) => { const f = String(r.fecha).slice(0, 10); porDia.set(f, (porDia.get(f) || 0) + Math.max(0, Number(r.minutos) || 0)); });
+    let plan = 0, real = 0, prev = 0, anulados = 0, planes = 0;
+    dias.forEach((f) => {
+      const p = ag[f] ? normalizarAgendaDia(ag[f]) : null, r = porDia.get(f) || 0, pm = p ? (Number(p.minutosPrevistos) || 0) : 0;
+      real += r;
+      if (p) { planes++; if (f < hoy && r === 0) anulados++; else plan += pm; }
+      prev += r > 0 ? r : (p && f >= hoy ? pm : 0);
+    });
+    return { plan, real, prev, anulados, planes };
+  }
+  function pt117Pintar() {
+    try {
+      const cal = $("calendarioInicio"); if (!cal || !cal.parentNode) return;
+      const vis = [...cal.querySelectorAll("button.calendario-dia[data-fecha-v260]")].filter((b) => b.offsetParent !== null);
+      let row = $("planTotalesV27716");
+      if (!vis.length) { if (row) row.hidden = true; return; }
+      const dias = vis.map((b) => b.getAttribute("data-fecha-v260")), hoy = fechaISO(new Date()), D = pt117Datos(dias, hoy);
+      if (!D.planes) { if (row) row.hidden = true; return; }
+      const dest = cal.parentNode.querySelector(":scope > .calendario-semana") || cal;
+      if (!row) { row = document.createElement("div"); row.id = "planTotalesV27716"; row.className = "pt-fila-v27717"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Totales del plan"); dest.parentNode.insertBefore(row, dest); }
+      else if (row.nextElementSibling !== dest) dest.parentNode.insertBefore(row, dest);
+      if (row.hidden) row.hidden = false;
+      const sem = vis.length <= 7, tit = sem ? "Total de la semana" : "Total del mes";
+      const html = '<span class="pt-t">' + tit + '</span><div class="pt-celdas"><div class="pt-c pt-plan"><small>Planificado</small><b>' + fmt(D.plan) + '</b></div><div class="pt-c pt-real"><small>Real</small><b>' + fmt(D.real) + '</b></div><div class="pt-c pt-prev"><small>Previsto</small><b>' + fmt(D.prev) + '</b></div></div>' +
+        (D.anulados ? '<span class="pt-nota">' + D.anulados + (D.anulados === 1 ? " día planificado sin salir, anulado" : " días planificados sin salir, anulados") + "</span>" : "");
+      if (row.__h !== html) { row.__h = html; row.innerHTML = html; }
+    } catch (e) {}
+  }
+  function pt117Instalar() {
+    if (window.__pt117) return; window.__pt117 = 1; let t = 0; const agenda = () => { clearTimeout(t); t = setTimeout(pt117Pintar, 80); };
+    const cal = $("calendarioInicio"); if (cal) { try { new MutationObserver(agenda).observe(cal, { childList: true }); } catch (e) {} }
+    ["miServicio:registroGuardadoV188", "miServicio:eventosCalendarioActualizados"].forEach((ev) => window.addEventListener(ev, agenda));
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".nav-item,.cal-flecha,#hoyBtnV27706,#planDiaV27706")) agenda(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) agenda(); });
+    agenda();
+  }
+  window.MiServicioV27717 = { pt117Datos, pt117Pintar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

@@ -185,3 +185,7 @@ V27713 (probar en iPhone): Registrar y Corazón (las escenas se ven igual, ahora
 V27714 (probar en iPhone): registrar varias veces con pulsación larga en los globos de Inicio; el globo central debe mantener el total siempre. Si aún se queda en blanco, avísame y dime en qué modo está (claro/oscuro) y si lo habías tocado antes para cambiar de periodo.
 
 V27715 (probar en iPhone/iPad): Ajustes › Personalizar › Colores de las actividades: cambia LDC a verde y revisa Inicio, Registrar, Historial, Datos y Plan; luego «Restaurar». En modo oscuro, comprueba que las etiquetas de tiempo del Historial se leen bien con colores claros y oscuros. En iPad (vertical y horizontal) comprueba Plan y Registrar.
+
+V27716 (probar): con objetivo mensual puesto, registra hasta pasar el 50 % y el 75 % y mira el aviso; elige un tema y comprueba que cambian también los colores de actividad (y que el interruptor lo desactiva); en iPad horizontal mira que la cabecera queda alineada con el contenido.
+
+V27717 (probar): en Plan, planifica 2 días (uno pasado sin registro, uno futuro) y mira el cuadro «Total de la semana»; registra menos o más de lo planificado un día y comprueba que Real y Previsto se actualizan; en vista de mes comprueba «Total del mes»; el día pasado sin registro debe verse gris y tachado.

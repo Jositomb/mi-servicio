@@ -715,3 +715,20 @@ V276-27715 · Colores de actividad a tu gusto + ajuste a pantallas grandes
 - No cambian de color (a propósito): los anillos del resumen mensual (son por indicador, no por actividad) y el botón de actividad seleccionado en Registrar (azul de selección general).
 - Pantallas grandes: Registrar, Historial, Ajustes, Plan y Meta ya no se estiran sin fin (760 px desde iPad vertical; 980 px en Plan/Meta desde 900 px). Inicio y Datos conservan su disposición en dos columnas.
 - Subir: sw.js, index.html, v276.js, v267.js, app-v276.js, styles-v276.css.
+
+V276-27716 · Hitos del mes, temas con sus colores y cabecera alineada
+- Hitos: al cruzar el 50 % y el 75 % del objetivo del mes (tras registrar) sale un aviso breve («¡Mitad del objetivo!», «¡Tres cuartas partes!»), con dos ondas sobre el globo central y salto de la pantera si estás en Inicio. Cada hito sale una sola vez por mes (clave miServicio.hitosV27716, array, va en la copia). Al abrir la app no se celebra nada retroactivo. El 100 % sigue siendo la medalla de siempre.
+- Temas: al elegir un tema (Ajustes › Personalizar › Temas) se aplican también sus colores de actividad (Océano = originales). Interruptor en «Colores de las actividades» para desactivarlo (clave miServicio.temaColoresV27716, solo en este dispositivo).
+- Cabecera (título, buscador, avatar) alineada con el contenido centrado en iPad/ordenador en Registrar, Historial, Ajustes, Plan y Meta. Inicio y Datos no cambian. Usa :has() (Safari 15.4+); en versiones anteriores queda como antes.
+- Ya existían y no se tocaron: temas completos, fondo vivo de estación y medalla del 100 %.
+- Subir: sw.js, index.html, v276.js, app-v276.js, styles-v276.css.
+
+V276-27717 · Plan: totales de planificado / real / previsto y días anulados
+- Sobre el calendario del Plan aparece «Total de la semana» (o «Total del mes» en vista de mes) con tres cifras: Planificado, Real y Previsto.
+  · Planificado: minutos previstos de los días con plan (los anulados no cuentan).
+  · Real: lo registrado en ese periodo.
+  · Previsto: lo real donde ya hay registro + lo planificado en hoy y los días futuros; se va actualizando a medida que registras.
+- Si registras más o menos que lo planificado, manda lo real (el día pasa a «hecho»).
+- Un día planificado que ya pasó sin ningún registro se considera ANULADO («no saliste»): en el calendario se ve en gris y tachado, no cuenta como planificado y la fila de totales lo avisa («1 día planificado sin salir, anulado»). No se borra ningún plan: en la hoja del día sigue «Sí salí: registrar lo planificado», «Pasar a hoy» y «Quitar plan». Antes ese día se mostraba en naranja como pendiente.
+- Incluye también V27716 (hitos 50/75 %, temas con colores, cabecera alineada) y V27715.
+- Subir: sw.js, index.html, v276.js, app-v276.js, styles-v276.css (y v267.js si aún no se subió el de la 27715).
