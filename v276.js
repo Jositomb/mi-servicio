@@ -5034,7 +5034,7 @@
       const r = c.getBoundingClientRect(), s = document.createElement("div"); s.className = "vv-sube-v27675" + (quieto ? " vv-quieto" : ""); s.setAttribute("aria-hidden", "true");
       s.textContent = "+" + v8Hm(p.min) + (V8_NOMBRE[p.tipo] ? " · " + V8_NOMBRE[p.tipo] : ""); s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
       document.body.appendChild(s); setTimeout(() => { if (s.parentNode) s.remove(); }, 2000);
-      if (!quieto) vvAnimar(c, [{ scale: "1" }, { scale: "1.12" }, { scale: "1" }], 900);
+      /* V27714: sin animar la escala del globo con el total (en iPhone podía dejar su texto sin pintar); basta el «+1 h» flotante */
     }
     if (!quieto) {
       vvAnimar($("animalProgreso"), [{ translate: "0 0" }, { translate: "0 -18px" }, { translate: "0 0" }], 750);
@@ -5204,7 +5204,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -6631,6 +6631,23 @@
     } catch (e) {}
   }
   window.MiServicioV27712 = { ix112Ir, ix112Volver, ix112Instalar, hs112Pintar };
+
+  /* 79 · V27714 · El globo central no debe quedarse en blanco tras registrar */
+  function gc114Repintar() {
+    try {
+      document.querySelectorAll("#graficoInicio .orbita-centro, #graficoInicio .aurora-centro-v297").forEach((c) => {
+        if (!c.offsetParent && getComputedStyle(c).position !== "fixed") return;
+        const d = c.style.display; c.style.display = "none"; void c.offsetHeight; c.style.display = d;
+        c.querySelectorAll("strong,span").forEach((e) => { const t = e.style.transform; e.style.transform = "translateZ(0)"; void e.offsetHeight; e.style.transform = t; });
+      });
+    } catch (e) {}
+  }
+  function gc114Instalar() {
+    if (window.__gc114) return; window.__gc114 = 1;
+    window.addEventListener("miServicio:registroGuardadoV188", () => { [150, 700, 1600, 2800].forEach((ms) => setTimeout(gc114Repintar, ms)); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(gc114Repintar, 200); });
+  }
+  window.MiServicioV27714 = { gc114Repintar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

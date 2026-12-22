@@ -701,3 +701,8 @@ V276-27713 · Simplificación (WebP + «Más» como índice)
 - Datos › Más: ahora muestra solo el índice de 11 accesos (Logros, Compañeros, Días fuertes, Ánimo, Fechas, Armario, Bloqueo, Meses, Progreso, Tendencia, Detalle). Al tocar uno se ve solo esa sección, con un botón «‹ Más» para volver. No se elimina ninguna sección ni dato. El chip de racha de Inicio sigue abriendo Logros.
 - Medido y NO hecho: limpieza del CSS. Solo el 0,7 % (6 KB) está realmente muerto; el resto está superpuesto pero en uso y borrarlo a ciegas puede romper pantallas. El lector QR ya se carga solo al usarlo.
 - Subir: sw.js, index.html, registrar-ui-v260.js, styles-v276.css, v276.js, escena-corazon-v260.webp, escena-registrar-v260.webp (borrar los dos .png antiguos del repositorio).
+
+V276-27714 · Globo central en blanco tras registrar desde un globo
+- Causa probable (no reproducible en Chromium; el texto estaba siempre en el DOM): al registrar se animaba la escala del globo central con el total y, en iPhone/Safari, eso puede dejar el texto sin pintar hasta que se vuelve a dibujar la pantalla (por eso se arreglaba al cambiar de pestaña).
+- Cambio: ya no se anima la escala del globo central (se mantiene el «+1 h · LDC» flotante y el salto de la pantera) y, tras cada registro, se fuerza un repintado del globo central a los 0,15, 0,7, 1,6 y 2,8 s y al volver a la app.
+- Subir: sw.js, index.html, v276.js.

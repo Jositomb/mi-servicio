@@ -181,3 +181,5 @@ V27711 (probar en iPhone): Plan › Ver mes completo: primera y última fila (so
 V27712 (probar en iPhone): Datos › Más: rejilla de iconos (tocar uno abre su sección y cierra las demás); Historial: cabeceras de semana con total.
 
 V27713 (probar en iPhone): Registrar y Corazón (las escenas se ven igual, ahora WebP); Datos › Más: índice, abrir cada sección y volver con «‹ Más»; tocar el chip de racha de Inicio abre Logros.
+
+V27714 (probar en iPhone): registrar varias veces con pulsación larga en los globos de Inicio; el globo central debe mantener el total siempre. Si aún se queda en blanco, avísame y dime en qué modo está (claro/oscuro) y si lo habías tocado antes para cambiar de periodo.
