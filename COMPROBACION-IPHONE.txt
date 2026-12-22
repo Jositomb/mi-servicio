@@ -183,3 +183,5 @@ V27712 (probar en iPhone): Datos › Más: rejilla de iconos (tocar uno abre su 
 V27713 (probar en iPhone): Registrar y Corazón (las escenas se ven igual, ahora WebP); Datos › Más: índice, abrir cada sección y volver con «‹ Más»; tocar el chip de racha de Inicio abre Logros.
 
 V27714 (probar en iPhone): registrar varias veces con pulsación larga en los globos de Inicio; el globo central debe mantener el total siempre. Si aún se queda en blanco, avísame y dime en qué modo está (claro/oscuro) y si lo habías tocado antes para cambiar de periodo.
+
+V27715 (probar en iPhone/iPad): Ajustes › Personalizar › Colores de las actividades: cambia LDC a verde y revisa Inicio, Registrar, Historial, Datos y Plan; luego «Restaurar». En modo oscuro, comprueba que las etiquetas de tiempo del Historial se leen bien con colores claros y oscuros. En iPad (vertical y horizontal) comprueba Plan y Registrar.

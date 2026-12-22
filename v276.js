@@ -1032,6 +1032,7 @@
     rosa: ["#ffa6c6", "#e0457e"], rojo: ["#ff8a80", "#d92b20"], turquesa: ["#62e3e0", "#0e98a6"], gris: ["#b9bdc9", "#6c7183"],
     indigo: ["#98a4ff", "#4a4fe0"], cielo: ["#74d3ff", "#1e8ee0"], dorado: ["#ffd95e", "#e08a00"]
   };
+  BT_COLORES.tmin = BT_COLORES.azul.slice(); BT_COLORES.tldc = BT_COLORES.rosa.slice(); BT_COLORES.tasa = BT_COLORES.naranja.slice(); BT_COLORES.totr = BT_COLORES.violeta.slice(); /* V27715: azulejos de actividad personalizables */
   const BT_G = {
     play: '<path d="M9.2 6.6v10.8c0 .8.9 1.3 1.5.9l8.2-5.4c.6-.4.6-1.3 0-1.8l-8.2-5.4c-.6-.4-1.5.1-1.5.9z" fill="#fff" stroke="none"/>',
     stop: '<rect x="7.2" y="7.2" width="9.6" height="9.6" rx="2.4" fill="#fff" stroke="none"/>',
@@ -1073,18 +1074,18 @@
   };
   // [selector CSS | null, texto (RegExp) | null, símbolo, color]. La primera regla que coincide, gana.
   const BT_REGLAS = [
-    [".resumen-actividad-v198[data-tipo=ministerio]>span", null, "book", "azul"], [".resumen-actividad-v198[data-tipo=ldc]>span", null, "tools", "rosa"], [".resumen-actividad-v198[data-tipo=asambleas]>span", null, "mic", "naranja"], [".resumen-actividad-v198[data-tipo=otras]>span", null, "sparkle", "violeta"],
-    [".registro-icono.ministerio", null, "book", "azul"], [".registro-icono.ldc", null, "tools", "rosa"], [".registro-icono.asambleas", null, "mic", "naranja"], [".registro-icono.otras", null, "sparkle", "violeta"],
+    [".resumen-actividad-v198[data-tipo=ministerio]>span", null, "book", "tmin"], [".resumen-actividad-v198[data-tipo=ldc]>span", null, "tools", "tldc"], [".resumen-actividad-v198[data-tipo=asambleas]>span", null, "mic", "tasa"], [".resumen-actividad-v198[data-tipo=otras]>span", null, "sparkle", "totr"],
+    [".registro-icono.ministerio", null, "book", "tmin"], [".registro-icono.ldc", null, "tools", "tldc"], [".registro-icono.asambleas", null, "mic", "tasa"], [".registro-icono.otras", null, "sparkle", "totr"],
     ["#cronIniciarV264", null, "play", "verde"], ["#cronTerminarV264", null, "stop", "rojo"], ["#cronDescartarV264", null, "trash", "gris"],
     ["#guardarRegistroV203", null, "check", "verde"], ["#guardarAjustes", null, "check", "verde"],
-    [".actividad-boton[data-tipo=ministerio]", null, "book", "azul"], [".actividad-boton[data-tipo=ldc]", null, "tools", "rosa"],
-    [".actividad-boton[data-tipo=asambleas]", null, "mic", "naranja"], [".actividad-boton[data-tipo=otras]", null, "sparkle", "violeta"],
+    [".actividad-boton[data-tipo=ministerio]", null, "book", "tmin"], [".actividad-boton[data-tipo=ldc]", null, "tools", "tldc"],
+    [".actividad-boton[data-tipo=asambleas]", null, "mic", "tasa"], [".actividad-boton[data-tipo=otras]", null, "sparkle", "totr"],
     ["[data-dia-v203=hoy]", null, "calcheck", "verde"], ["[data-dia-v203=ayer]", null, "undo", "naranja"], ["[data-dia-v203=otra]", null, "calendar", "azul"],
     ["#restarCurso", null, "minus", "rojo"], ["#sumarCurso", null, "plus", "verde"], [".atajo-tiempo", null, "clock", "cielo"],
     [".detalles-registro-v203>summary", null, "note", "indigo"],
     ["#historialHoyV260", null, "calcheck", "verde"],
-    [".filtro-historial[data-filtro=ministerio],.filtro-historial[data-tipo=ministerio]", null, "book", "azul"], [".filtro-historial[data-filtro=ldc],.filtro-historial[data-tipo=ldc]", null, "tools", "rosa"],
-    [".filtro-historial[data-filtro=asambleas],.filtro-historial[data-tipo=asambleas]", null, "mic", "naranja"], [".filtro-historial[data-filtro=otras],.filtro-historial[data-tipo=otras]", null, "sparkle", "violeta"],
+    [".filtro-historial[data-filtro=ministerio],.filtro-historial[data-tipo=ministerio]", null, "book", "tmin"], [".filtro-historial[data-filtro=ldc],.filtro-historial[data-tipo=ldc]", null, "tools", "tldc"],
+    [".filtro-historial[data-filtro=asambleas],.filtro-historial[data-tipo=asambleas]", null, "mic", "tasa"], [".filtro-historial[data-filtro=otras],.filtro-historial[data-tipo=otras]", null, "sparkle", "totr"],
     [".filtro-historial", /^todos$/i, "bars", "indigo"],
     [".boton-repetir-v260", null, "repeat", "azul"], [".boton-editar-registro", null, "pencil", "naranja"], [".boton-borrar", null, "trash", "rojo"],
     ["#hacerCopiaDesdeInicio", null, "cloud", "azul"], ["#actualizarTiempoInicio", null, "refresh", "turquesa"],
@@ -5204,7 +5205,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} try { cx115Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -6648,6 +6649,80 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(gc114Repintar, 200); });
   }
   window.MiServicioV27714 = { gc114Repintar };
+
+  /* 80 · V27715 · Colores de actividad a tu gusto + ajuste a pantallas grandes (CSS)
+     Se guarda un array [ministerio, ldc, asambleas, otras] con "" = color original (clave miServicio.coloresActV27715, va en la copia).
+     Sin personalización no se inyecta nada: el aspecto es exactamente el de siempre. */
+  const CX115_CLAVE = "miServicio.coloresActV27715";
+  const CX115_TIPOS = ["ministerio", "ldc", "asambleas", "otras"];
+  const CX115_PALETA = [["Azul", "#3478f6"], ["Rosa", "#ed5a9b"], ["Naranja", "#ff9500"], ["Violeta", "#8a5be0"], ["Verde", "#34c759"], ["Turquesa", "#1fb5c9"], ["Rojo", "#e5483c"], ["Amarillo", "#e6b800"], ["Índigo", "#5856d6"], ["Grafito", "#7b8190"]];
+  const CX115_ORIG = {}; /* registros de mapas de color JS: [objeto, copia original] */
+  let cx115Registros = [];
+  function cx115Leer() { try { const a = JSON.parse(localStorage.getItem(CX115_CLAVE) || "[]"); return CX115_TIPOS.map((t, i) => (Array.isArray(a) && /^#[0-9a-f]{6}$/i.test(String(a[i] || ""))) ? String(a[i]).toLowerCase() : ""); } catch (e) { return ["", "", "", ""]; } }
+  function cx115Guardar(a) { try { if (a.every(x => !x)) localStorage.removeItem(CX115_CLAVE); else localStorage.setItem(CX115_CLAVE, JSON.stringify(a)); } catch (e) {} }
+  function cx115Hsl(hex) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+  function cx115Hex(h, s, l) { s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l)); const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return "#" + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join(""); }
+  function cx115Tonos(hex) { const [h, s, l] = cx115Hsl(hex); return { c: hex, claro: cx115Hex(h, s, Math.min(.82, l + .14)), claro2: cx115Hex(h, s, Math.min(.88, l + .26)), osc: cx115Hex(h, s, Math.max(.2, l - .12)), texto: cx115Hex(h, Math.min(1, s), Math.min(l, .34)), textoOsc: cx115Hex(h, s, Math.max(l, .72)), rgb: (() => { const n = parseInt(hex.slice(1), 16); return (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255); })() }; }
+  window.caMapa27715 = function (def) { const a = cx115Leer(), o = {}; CX115_TIPOS.forEach((t, i) => { o[t] = a[i] || def[t]; }); return o; };
+  window.caReg27715 = function (obj) { if (obj && typeof obj === "object") { cx115Registros.push([obj, Object.assign({}, obj)]); } return obj; };
+  function cx115Css(a) {
+    let css = "";
+    const P = "html body:not(#caa):not(#cab) ";
+    CX115_TIPOS.forEach((t, i) => {
+      if (!a[i]) return; const k = cx115Tonos(a[i]);
+      css += P + "#vista-inicio #graficoInicio .orbita-" + t + "{background:radial-gradient(circle at 34% 25%," + k.claro2 + " 0," + k.c + " 48%," + k.osc + " 100%)!important;--esfera-color:" + k.c + "!important}" +
+        P + "#vista-inicio #graficoInicio .orbita-" + t + " .orb-arco{stroke:" + k.claro + "!important}" +
+        P + "#vista-inicio .rueda-" + t + "{background:linear-gradient(145deg," + k.claro + "," + k.osc + ")!important}" +
+        P + "#vista-inicio .grafico-color-" + t + "{background:" + k.c + "!important}" +
+        P + ".barra-actividad-item." + t + " small{color:" + k.c + "!important}" +
+        P + ".registro-icono." + t + ",#vista-registrar .actividad-boton[data-tipo=\"" + t + "\"] .actividad-icono,#vista-historial .registro-icono." + t + "{background:rgba(" + k.rgb + ",.14)!important;color:" + k.c + "!important}" +
+        P + "#vista-registrar .actividad-boton[data-tipo=\"" + t + "\"].seleccionada{border-color:" + k.c + "!important;background:rgba(" + k.rgb + ",.12)!important}" +
+        P + "#vista-historial .registro-card-" + t + " .registro-tiempo{background:rgba(" + k.rgb + ",.14)!important;color:" + k.texto + "!important}" +
+        "@media (prefers-color-scheme:dark){" + P + ":root:not([data-modo-v276=claro]) #vista-historial .registro-card-" + t + " .registro-tiempo{color:" + k.textoOsc + "!important}}" +
+        ":root[data-modo-v276=oscuro] #vista-historial .registro-card-" + t + " .registro-tiempo{color:" + k.textoOsc + "!important}" +
+        P + ".resumen-actividad-v198[data-tipo=" + t + "]{--bar-c:" + k.c + "!important}" + P + ".marca-" + t + "{--marca:" + k.c + "!important}" + P + ".hb-item[data-tipo=" + t + "] .hb-chip{background:linear-gradient(180deg," + k.c + "," + k.osc + ")!important;box-shadow:0 3px 8px rgba(" + k.rgb + ",.35)!important}" +
+        P + "[data-tipo=\"" + t + "\"].punto-actividad,.cal-punto-" + t + ",.leyenda-punto-" + t + "{background:" + k.c + "!important}";
+    });
+    return css;
+  }
+  function cx115Aplicar() {
+    const a = cx115Leer(), r = document.documentElement;
+    /* variables globales de color */
+    [["ministerio", "--ministry"], ["ldc", "--ldc"], ["asambleas", "--assembly"], ["otras", "--other"]].forEach(([t, v], i) => { if (a[i]) r.style.setProperty(v, a[i]); else r.style.removeProperty(v); });
+    /* mapas de color de JS */
+    CX115_TIPOS.forEach((t, i) => { BT_COL_TIPO[t] = a[i] || CX115_ORIG.bt[t]; });
+    V8_TIPOS.forEach((f, j) => { const i = CX115_TIPOS.indexOf(f[0]); f[1] = a[i] || CX115_ORIG.v8[j][1]; f[2] = a[i] ? cx115Tonos(a[i]).claro : CX115_ORIG.v8[j][2]; });
+    cx115Registros.forEach(([o, orig]) => { CX115_TIPOS.forEach((t, i) => { if (t in orig) o[t] = a[i] || orig[t]; }); });
+    [["ministerio", "tmin", "azul"], ["ldc", "tldc", "rosa"], ["asambleas", "tasa", "naranja"], ["otras", "totr", "violeta"]].forEach(([t, k, o]) => { const i = CX115_TIPOS.indexOf(t); const par = a[i] ? [cx115Tonos(a[i]).claro, cx115Tonos(a[i]).osc] : BT_COLORES[o]; BT_COLORES[k] = par; const g = document.getElementById("btc" + k + "V276"); if (g) { const s = g.querySelectorAll("stop"); if (s[0] && s[0].getAttribute("stop-color") !== par[0]) s[0].setAttribute("stop-color", par[0]); if (s[1] && s[1].getAttribute("stop-color") !== par[1]) s[1].setAttribute("stop-color", par[1]); } });
+    let st = document.getElementById("coloresActV27715"); const css = cx115Css(a);
+    if (!css) { if (st) st.remove(); } else { if (!st) { st = document.createElement("style"); st.id = "coloresActV27715"; document.head.appendChild(st); } if (st.textContent !== css) st.textContent = css; }
+  }
+  function cx115Panel() {
+    const host = document.getElementById("coloresActV27715Host"); if (!host) return;
+    const a = cx115Leer(); let h = "";
+    CX115_TIPOS.forEach((t, i) => {
+      const cur = a[i] || BT_COL_TIPO_ORIG(t);
+      h += '<div class="ca-fila" data-t="' + t + '"><span class="ca-nombre"><i class="ca-punto" style="background:' + cur + '"></i>' + V8_NOMBRE[t] + '</span><span class="ca-paleta" role="group" aria-label="Color de ' + V8_NOMBRE[t] + '">' +
+        CX115_PALETA.map(([n, c]) => '<button type="button" class="ca-muestra" data-c="' + c + '" style="background:' + c + '" aria-label="' + n + '" aria-pressed="' + (a[i] === c ? "true" : "false") + '"></button>').join("") +
+        '<label class="ca-libre" aria-label="Otro color">＋<input type="color" value="' + cur + '"></label>' +
+        '<button type="button" class="ca-reset" aria-label="Color original de ' + V8_NOMBRE[t] + '"' + (a[i] ? "" : " hidden") + '>↺</button></span></div>';
+    });
+    if (host.__h !== h) { host.__h = h; host.innerHTML = h; }
+  }
+  function BT_COL_TIPO_ORIG(t) { return CX115_ORIG.bt[t]; }
+  function cx115Cambiar(t, c) { const a = cx115Leer(), i = CX115_TIPOS.indexOf(t); if (i < 0) return; a[i] = c && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : ""; cx115Guardar(a); cx115Aplicar(); cx115Panel(); try { actualizarTodaLaInterfaz(); } catch (e) {} }
+  function cx115Instalar() {
+    if (window.__ca115) return; window.__ca115 = 1;
+    CX115_ORIG.bt = Object.assign({}, BT_COL_TIPO); CX115_ORIG.v8 = V8_TIPOS.map(f => f.slice());
+    cx115Aplicar(); cx115Panel();
+    const host = document.getElementById("coloresActV27715Host");
+    if (host) {
+      host.addEventListener("click", e => { const f = e.target.closest(".ca-fila"); if (!f) return; const m = e.target.closest(".ca-muestra"), r = e.target.closest(".ca-reset"); if (m) cx115Cambiar(f.dataset.t, m.dataset.c); else if (r) cx115Cambiar(f.dataset.t, ""); });
+      host.addEventListener("change", e => { const f = e.target.closest(".ca-fila"); if (f && e.target.type === "color") cx115Cambiar(f.dataset.t, e.target.value); });
+    }
+    const ar = document.getElementById("coloresActV27715Reset"); if (ar) ar.addEventListener("click", () => { cx115Guardar(["", "", "", ""]); cx115Aplicar(); cx115Panel(); try { actualizarTodaLaInterfaz(); } catch (e) {} });
+  }
+  window.MiServicioV27715 = { cx115Cambiar, cx115Aplicar, cx115Leer };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

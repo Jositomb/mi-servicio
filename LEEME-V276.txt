@@ -706,3 +706,12 @@ V276-27714 · Globo central en blanco tras registrar desde un globo
 - Causa probable (no reproducible en Chromium; el texto estaba siempre en el DOM): al registrar se animaba la escala del globo central con el total y, en iPhone/Safari, eso puede dejar el texto sin pintar hasta que se vuelve a dibujar la pantalla (por eso se arreglaba al cambiar de pestaña).
 - Cambio: ya no se anima la escala del globo central (se mantiene el «+1 h · LDC» flotante y el salto de la pantera) y, tras cada registro, se fuerza un repintado del globo central a los 0,15, 0,7, 1,6 y 2,8 s y al volver a la app.
 - Subir: sw.js, index.html, v276.js.
+
+V276-27715 · Colores de actividad a tu gusto + ajuste a pantallas grandes
+- Ajustes › Personalizar › «Colores de las actividades»: para Ministerio, LDC, Asambleas y Otras eliges entre 10 colores o uno libre (＋); ↺ devuelve el original y «Restaurar los colores originales» los repone todos.
+- Se aplica en: globos y arcos de Inicio, azulejos de los botones (Registrar, filtros del Historial, resumen), tarjetas y etiquetas del Historial, barras de Datos, puntos del calendario, barras de actividad y la tarjeta para compartir.
+- Sin personalizar no se inyecta nada: el aspecto es idéntico al de siempre. No se tocan registros ni estructuras.
+- Nueva clave miServicio.coloresActV27715 (array de 4 textos; "" = original). Va en la copia de seguridad; al restaurar solo se acepta si es un array.
+- No cambian de color (a propósito): los anillos del resumen mensual (son por indicador, no por actividad) y el botón de actividad seleccionado en Registrar (azul de selección general).
+- Pantallas grandes: Registrar, Historial, Ajustes, Plan y Meta ya no se estiran sin fin (760 px desde iPad vertical; 980 px en Plan/Meta desde 900 px). Inicio y Datos conservan su disposición en dos columnas.
+- Subir: sw.js, index.html, v276.js, v267.js, app-v276.js, styles-v276.css.

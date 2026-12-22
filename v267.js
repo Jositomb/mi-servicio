@@ -11,7 +11,7 @@
   const $ = id => document.getElementById(id);
   const K_LIQ = "miServicio.globoLiquidoV267", K_INC = "miServicio.globoInclinaV267";
   const K_LOGROS = "miServicio.logrosVistosV267", K_WRAP = "miServicio.wrappedVistoV267", K_WRAPS = "miServicio.wrappedSemanaVistoV269", K_WRAPA = "miServicio.wrappedAnioVistoV27655";
-  const COLORES = { ministerio: "#3478f6", ldc: "#ed8abb", asambleas: "#f5a623", otras: "#9a80e8" };
+  const COLORES = (window.caReg27715||(x=>x))({ ministerio: "#3478f6", ldc: "#ed8abb", asambleas: "#f5a623", otras: "#9a80e8" });
   const TIPOS = ["ministerio", "ldc", "asambleas", "otras"];
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];

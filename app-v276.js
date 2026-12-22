@@ -4409,7 +4409,7 @@ const AJUSTES_APARIENCIA_V263 = [
     "miServicio.ahorroV27670"
 ];
 /* V276 · Personas interesadas (datos del usuario; van en la copia). */
-const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671", "miServicio.animoV27705", "miServicio.semanaTipoV27705", "miServicio.retosV27709", "miServicio.fechasV27710", "miServicio.armarioV27710"];
+const AJUSTES_DATOS_V276 = ["miServicio.interesadosV276", "miServicio.capsulasV27667", "miServicio.horasV27671", "miServicio.animoV27705", "miServicio.semanaTipoV27705", "miServicio.retosV27709", "miServicio.fechasV27710", "miServicio.armarioV27710", "miServicio.coloresActV27715"];
 
 /* V27672 · Un día de agenda se conserva si tiene alguna información real (compañero, hora, tiempo previsto o actividad),
    aunque no tenga compañero. Se descartan las claves que no son fechas y los valores vacíos o basura. */
@@ -8639,7 +8639,7 @@ function crearGraficoPersonalV260(estilo,actividades){
     if(estilo==="aurora")return crearGraficoAuroraV297(actividades);
     if(estilo==="quesitos")return crearGraficoQuesitosV260(actividades);
     if(estilo==="arcos")return crearGraficoArcosV260(actividades);
-    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const colores=(window.caMapa27715||(x=>x))({ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"});
     const total=actividades.reduce((s,a)=>s+a.minutos,0);
     if(!total&&estilo==="corazones")return `<div class="grafico-personal-v260 corazones-vacios-v260"><div class="corazon-globo-v260" style="--corazon:#c9d2df;--corazon-texto:var(--text-primary)">${svgCorazonV260()}<div class="corazon-datos-v260"><span>este mes</span><strong>0 min</strong></div></div><p>Tu actividad aparecerá aquí</p></div>`;
     if(!total)return '<div class="grafico-personal-v260 grafico-vacio-v260"><div class="grafico-total-v260"><strong>0 min</strong><span>este mes</span></div><p>Tu actividad aparecerá aquí</p></div>';
@@ -8904,7 +8904,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 var actividadGuardadaPendienteV260=null;
 function reducirMovimientoV260(){return window.matchMedia("(prefers-reduced-motion:reduce)").matches;}
 function animarOrigenActividadV260(tipo){
-    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const colores=(window.caMapa27715||(x=>x))({ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"});
     const vista=document.getElementById("vista-historial");if(!vista)return;
     vista.style.setProperty("--actividad-origen",colores[tipo]||"#3478f6");
     vista.classList.remove("entrada-actividad-v260");void vista.offsetWidth;
@@ -8966,7 +8966,7 @@ function rutaArcoV260(radio,inicio,barrido){
     return `M${a.x.toFixed(3)},${a.y.toFixed(3)} A${radio},${radio} 0 ${barrido>180?1:0} 1 ${b.x.toFixed(3)},${b.y.toFixed(3)}`;
 }
 function crearGraficoArcosV260(actividades){
-    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const colores=(window.caMapa27715||(x=>x))({ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"});
     const total=actividades.reduce((s,a)=>s+a.minutos,0);
     if(!total)return '<div class="grafico-personal-v260 grafico-vacio-v260"><div class="grafico-total-v260"><strong>0 min</strong><span>este mes</span></div><p>Tu actividad aparecerá aquí</p></div>';
     const prefijo="arcos-v260-"+(++secuenciaArcosV260);
@@ -8993,7 +8993,7 @@ function crearGraficoArcosV260(actividades){
 /* V27697 · Estilo «Aurora»: anillos con degradados sobre un remolino de color. Mismos datos y mismos toques que los demás estilos. */
 var secuenciaAuroraV297=0;
 function crearGraficoAuroraV297(actividades){
-    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const colores=(window.caMapa27715||(x=>x))({ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"});
     const total=actividades.reduce((s,a)=>s+a.minutos,0);
     if(!total)return '<div class="grafico-personal-v260 grafico-vacio-v260"><div class="grafico-total-v260"><strong>0 min</strong><span>este mes</span></div><p>Tu actividad aparecerá aquí</p></div>';
     const pre="aurora-v297-"+(++secuenciaAuroraV297);
@@ -9023,7 +9023,7 @@ function sectorQuesitoV260(r,inicio,fin,cx,cy){
 function crearGraficoQuesitosV260(actividades){
     const total=actividades.reduce((s,a)=>s+a.minutos,0);
     if(!total)return '<div class="grafico-personal-v260 grafico-vacio-v260"><div class="grafico-total-v260"><strong>0 min</strong><span>este mes</span></div><p>Tu actividad aparecerá aquí</p></div>';
-    const colores={ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"};
+    const colores=(window.caMapa27715||(x=>x))({ministerio:"#3478f6",ldc:"#ed8abb",asambleas:"#f5a623",otras:"#9a80e8"});
     const prefijo="quesitos-v260-"+(++secuenciaQuesitosV260),valores=actividades.map(a=>a.minutos),min=Math.min(...valores),max=Math.max(...valores);
     let defs="",piezas="";
     const parte=252/actividades.length;

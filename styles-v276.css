@@ -16534,3 +16534,25 @@ body.moviendo-plan-v27709 #calendarioInicio .calendario-dia[data-fecha-v260]:not
 #vista-estadisticas #indiceMasV27712 button{padding:18px 6px 14px;gap:8px;border-radius:22px;box-shadow:0 6px 16px rgba(30,40,80,.08)}
 #vista-estadisticas #indiceMasV27712 button i{font-size:34px}
 #vista-estadisticas #indiceMasV27712 button span{font-size:13px}
+
+
+/* V27715 · Colores de actividad (panel de Personalizar) */
+.ca-lista{display:flex;flex-direction:column;gap:10px}
+.ca-fila{display:flex;flex-direction:column;gap:6px}
+.ca-nombre{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.ca-punto{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ca-paleta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ca-muestra{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 -3px 5px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.2);cursor:pointer}
+.ca-muestra[aria-pressed="true"]{outline:3px solid rgba(120,120,128,.55);outline-offset:2px}
+.ca-libre{position:relative;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed rgba(120,120,128,.6);font-size:16px;overflow:hidden;cursor:pointer}
+.ca-libre input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ca-reset{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;font-size:16px}
+.ca-todos{margin-top:10px}
+
+/* V27715 · Pantallas grandes: Plan y Meta no se estiran sin fin; iPad vertical y ordenador */
+@media (min-width:700px){
+ html body:not(#caa):not(#cab) :is(#vista-registrar,#vista-historial,#vista-ajustes,#vista-plan,#vista-metaanual){max-width:760px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:900px){
+ html body:not(#caa):not(#cab) :is(#vista-plan,#vista-metaanual){max-width:980px}
+}
