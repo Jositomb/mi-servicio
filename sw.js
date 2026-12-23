@@ -1,8 +1,8 @@
-const BUILD = "V276-27717";
-const CACHE = "mi-servicio-v27717";
+const BUILD = "V276-27718";
+const CACHE = "mi-servicio-v27718";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
-  "./app-v276.js": "6bb4487297066417ff6fb02fccdf9396383246db5e030334a040afc0e45db828",
+  "./app-v276.js": "4c6298de9ff440e78f9a69aa9236c502904921667cb2fcada1720c2842aaeac6",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -18,9 +18,9 @@ const CODIGO = {
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v260.js": "84802105aac0a94f9d3636d20c41de8110bb25517e0e8e2e65ebd6519dbe0c7a",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v276.css": "5e08f43dd0c3f73623be6f51516424ea436a7c4c712f0d2712d35cd4bdc95c9b",
+  "./styles-v276.css": "7e1acb2f09e3ab21c71ce0d958d7b286ba59ff2324c90a08edb86c19d7fdd17b",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v276.js": "6880243d1d9be48eae40f219103ecb19bfecfd9e1ab1b04562d268dbd873b751",
+  "./v276.js": "8a985ad5ceabb20b064b60156333cc272e06fd8fbc9879f4815cdf8858d20ba3",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",

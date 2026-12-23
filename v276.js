@@ -5205,7 +5205,7 @@
       new MutationObserver(() => { clearTimeout(window.__s85t); window.__s85t = setTimeout(s85Calendario, 60); }).observe(cal, { childList: true });
     }
   }
-  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} try { cx115Instalar(); } catch (e) {} try { tc116Instalar(); } catch (e) {} try { pt117Instalar(); } catch (e) {} }
+  function s85Instalar() { s85Frases(); s85Calendario(); try { s89Insights(); } catch (e) {} try { aj91Instalar(); } catch (e) {} try { fr94Instalar(); } catch (e) {} try { cu95Instalar(); } catch (e) {} try { ra97Instalar(); } catch (e) {} try { no98Instalar(); } catch (e) {} try { ca100Instalar(); } catch (e) {} try { me102Instalar(); } catch (e) {} try { pm103Instalar(); } catch (e) {} try { vz103Instalar(); } catch (e) {} try { hd104Instalar(); } catch (e) {} try { vd104Instalar(); } catch (e) {} try { an105Instalar(); } catch (e) {} try { st105Instalar(); } catch (e) {} try { bg105Instalar(); } catch (e) {} try { cl106Gestos(); cl106Instalar(); cl106Titulo(); } catch (e) {} try { rm108Instalar(); } catch (e) {} try { px109Instalar(); } catch (e) {} try { v110Instalar(); } catch (e) {} try { tq111Instalar(); } catch (e) {} try { ix112Instalar(); hs112Instalar(); } catch (e) {} try { gc114Instalar(); } catch (e) {} try { cx115Instalar(); } catch (e) {} try { tc116Instalar(); } catch (e) {} try { pt117Instalar(); } catch (e) {} try { x118Instalar(); } catch (e) {} }
 
   /* 62 · V27689 · Datos: tarjeta «Lo que dicen tus datos» (ritmo, día fuerte, racha) */
   function s89Textos() {
@@ -6805,6 +6805,114 @@
     agenda();
   }
   window.MiServicioV27717 = { pt117Datos, pt117Pintar };
+
+  /* 83 · V27718 · Lista «Antes de salir», efecto de inclinación y orden de las tarjetas de Datos › Resumen.
+     Lista: array de textos (va en la copia); las marcas del día son solo de este dispositivo. Inclinación: opcional, pide permiso en iPhone. */
+  const L118_K = "miServicio.listaSalidaV27718", M118_K = "miServicio.listaMarcasV27718", I118_K = "miServicio.inclinacionV27718", O118_K = "miServicio.ordenDatosV27718";
+  const L118_SUG = ["Publicaciones", "Tableta o móvil", "Agua", "Paraguas o gorra", "Cargador"];
+  function l118Items() { try { const a = JSON.parse(localStorage.getItem(L118_K) || "[]"); return Array.isArray(a) ? a.filter(x => typeof x === "string" && x.trim()).map(x => x.trim().slice(0, 60)).slice(0, 30) : []; } catch (e) { return []; } }
+  function l118Guardar(a) { try { if (a.length) localStorage.setItem(L118_K, JSON.stringify(a.slice(0, 30))); else localStorage.removeItem(L118_K); } catch (e) {} }
+  function l118Marcas() { try { const m = JSON.parse(localStorage.getItem(M118_K) || "{}"); return m && m.f === fechaISO(new Date()) && Array.isArray(m.i) ? new Set(m.i.filter(Number.isInteger)) : new Set(); } catch (e) { return new Set(); } }
+  function l118GuardarMarcas(s) { try { localStorage.setItem(M118_K, JSON.stringify({ f: fechaISO(new Date()), i: [...s] })); } catch (e) {} }
+  function l118HayPlanHoy() { try { return !!(estado.agendaSalidas || {})[fechaISO(new Date())]; } catch (e) { return false; } }
+  function l118Pintar() {
+    try {
+      const host = document.querySelector(".cabecera-estado-v190"); if (!host) return;
+      const items = l118Items(), mostrar = items.length > 0 && l118HayPlanHoy();
+      let b = $("listaBtnV27718");
+      if (!mostrar) { if (b) b.hidden = true; return; }
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "listaBtnV27718"; b.className = "lista-btn-v27718"; b.addEventListener("click", () => l118Abrir(false)); host.insertBefore(b, host.firstChild); }
+      if (b.hidden) b.hidden = false;
+      const m = l118Marcas(), hechos = items.filter((x, i) => m.has(i)).length, txt = "🎒 " + hechos + "/" + items.length;
+      if (b.textContent !== txt) b.textContent = txt;
+      const lab = "Antes de salir: " + hechos + " de " + items.length + " cosas listas"; if (b.getAttribute("aria-label") !== lab) b.setAttribute("aria-label", lab);
+      b.classList.toggle("lista-ok", hechos === items.length);
+    } catch (e) {}
+  }
+  function l118Cerrar() { const o = $("listaV27718"); if (!o) return; o.remove(); l118Pintar(); }
+  function l118Abrir(editar) {
+    if ($("listaV27718")) return;
+    const o = document.createElement("div"); o.id = "listaV27718"; o.className = "vd-fondo-v27704";
+    let edit = !!editar;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const dib = () => {
+      const it = l118Items(), m = l118Marcas(), h = it.filter((x, i) => m.has(i)).length;
+      o.innerHTML = '<div class="vd-hoja" role="dialog" aria-modal="true" aria-label="Antes de salir"><span class="qr-agarre" aria-hidden="true"></span><h3>🎒 Antes de salir' + (it.length ? ' <small>' + h + "/" + it.length + "</small>" : "") + "</h3>" +
+        (it.length ? '<ul class="l118-lista">' + it.map((x, i) => '<li><button type="button" class="l118-fila' + (m.has(i) && !edit ? " hecho" : "") + '" data-i="' + i + '" aria-pressed="' + (m.has(i) ? "true" : "false") + '"><span class="l118-caja">' + (edit ? "✕" : (m.has(i) ? "✓" : "")) + "</span><span>" + esc(x) + "</span></button></li>").join("") + "</ul>" : '<p class="l118-vacia">Aún no tienes lista. Añade lo que sueles llevar o usa la sugerida.</p>') +
+        (it.length && h === it.length && !edit ? '<p class="l118-ok">¡Todo listo para salir! 🌟</p>' : "") +
+        '<div class="l118-nuevo"><input type="text" maxlength="60" placeholder="Añadir (Enter)" aria-label="Añadir cosa a la lista"><button type="button" class="l118-add">＋</button></div>' +
+        '<div class="vd-pie">' + (it.length ? '<button type="button" class="l118-edit">' + (edit ? "Hecho" : "Editar") + "</button>" : '<button type="button" class="l118-sug">Usar lista sugerida</button>') + (it.length && !edit ? '<button type="button" class="l118-reset">Desmarcar todo</button>' : "") + '<button type="button" class="vd-ok l118-cerrar">Cerrar</button></div></div>';
+    };
+    dib(); document.body.appendChild(o);
+    o.addEventListener("click", e => {
+      if (e.target === o || e.target.closest(".l118-cerrar")) { l118Cerrar(); return; }
+      const f = e.target.closest(".l118-fila");
+      if (f) { const i = Number(f.dataset.i), it = l118Items(); if (edit) { it.splice(i, 1); l118Guardar(it); const m = new Set(); l118GuardarMarcas(m); } else { const m = l118Marcas(); if (m.has(i)) m.delete(i); else { m.add(i); try { if (navigator.vibrate && !movReducido()) navigator.vibrate(8); } catch (x) {} } l118GuardarMarcas(m); } dib(); return; }
+      if (e.target.closest(".l118-edit")) { edit = !edit; dib(); return; }
+      if (e.target.closest(".l118-sug")) { l118Guardar(L118_SUG.slice()); dib(); return; }
+      if (e.target.closest(".l118-reset")) { l118GuardarMarcas(new Set()); dib(); return; }
+      if (e.target.closest(".l118-add")) { const inp = o.querySelector(".l118-nuevo input"), t = (inp.value || "").trim().slice(0, 60); if (t) { const it = l118Items(); if (!it.includes(t)) { it.push(t); l118Guardar(it); } dib(); const n = o.querySelector(".l118-nuevo input"); if (n) n.focus(); } }
+    });
+    o.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest && e.target.closest(".l118-nuevo")) { e.preventDefault(); o.querySelector(".l118-add").click(); } else if (e.key === "Escape") l118Cerrar(); });
+  }
+  /* --- efecto de inclinación --- */
+  const TI = { gx: 0, gy: 0, x: 0, y: 0, raf: 0, ult: 0, escucha: false };
+  function ti118Activo() { try { return localStorage.getItem(I118_K) === "1"; } catch (e) { return false; } }
+  function ti118Limpiar() { const g = document.querySelector("#graficoInicio .orbita-grafico"), p = $("animalProgreso"); if (g && g.style.translate) g.style.translate = ""; if (p && p.style.translate) p.style.translate = ""; }
+  function ti118Marco(t) {
+    TI.raf = 0;
+    if (!ti118Activo() || document.hidden || !vvInicio() || movReducido()) { TI.x = TI.y = 0; ti118Limpiar(); return; }
+    if (t - TI.ult < 33) { TI.raf = requestAnimationFrame(ti118Marco); return; }
+    TI.ult = t; TI.x += (TI.gx - TI.x) * .16; TI.y += (TI.gy - TI.y) * .16;
+    const g = document.querySelector("#graficoInicio .orbita-grafico"), p = $("animalProgreso");
+    const a = (TI.x * 8).toFixed(1) + "px " + (TI.y * 8).toFixed(1) + "px", b = (TI.x * -5).toFixed(1) + "px " + (TI.y * -4).toFixed(1) + "px";
+    if (g && g.style.translate !== a) g.style.translate = a; if (p && p.style.translate !== b) p.style.translate = b;
+    if (Math.abs(TI.gx - TI.x) > .004 || Math.abs(TI.gy - TI.y) > .004) TI.raf = requestAnimationFrame(ti118Marco);
+  }
+  function ti118Evento(e) {
+    if (e.gamma == null || e.beta == null) return;
+    TI.gx = Math.max(-1, Math.min(1, e.gamma / 30)); TI.gy = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+    if (!TI.raf && ti118Activo()) TI.raf = requestAnimationFrame(ti118Marco);
+  }
+  function ti118Escuchar(on) { if (on && !TI.escucha) { window.addEventListener("deviceorientation", ti118Evento, { passive: true }); TI.escucha = true; } else if (!on && TI.escucha) { window.removeEventListener("deviceorientation", ti118Evento); TI.escucha = false; TI.gx = TI.gy = TI.x = TI.y = 0; ti118Limpiar(); } }
+  async function ti118Activar() {
+    try { if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") { const r = await DeviceOrientationEvent.requestPermission(); if (r !== "granted") return false; } } catch (e) { return false; }
+    try { localStorage.setItem(I118_K, "1"); } catch (e) {} ti118Escuchar(true); return true;
+  }
+  /* --- orden de las tarjetas de Datos › Resumen --- */
+  const OD118 = [["insightsV27689", "Lo que dicen tus datos"], ["seccionAnillosV269", "Anillos del mes"], ["semanaVisualV193", "Esta semana"], ["historialResumenV153", "Resumen mensual"]];
+  function od118Leer() { try { const a = JSON.parse(localStorage.getItem(O118_K) || "[]"), ids = OD118.map(x => x[0]); if (Array.isArray(a) && a.length === ids.length && ids.every(i => a.includes(i))) return a; } catch (e) {} return OD118.map(x => x[0]); }
+  function od118Aplicar() {
+    try {
+      const v = $("vista-estadisticas"); if (!v) return; const o = od118Leer(), def = OD118.map(x => x[0]), custom = o.join() !== def.join();
+      v.classList.toggle("orden-datos-v27718", custom); const kids = [...v.children];
+      if (!custom) { kids.forEach(k => { if (k.style.order) k.style.order = ""; }); return; }
+      const slots = def.map(id => kids.indexOf($(id))).filter(i => i >= 0).sort((a, b) => a - b); if (slots.length !== def.length) return;
+      kids.forEach((k, i) => { const j = o.indexOf(k.id), val = String(j >= 0 ? slots[j] : i); if (k.style.order !== val) k.style.order = val; });
+    } catch (e) {}
+  }
+  function od118Panel() {
+    const h = $("ordenDatosV27718Host"); if (!h) return; const o = od118Leer(), nom = Object.fromEntries(OD118);
+    const html = o.map((id, i) => '<div class="od-fila" data-id="' + id + '"><span>' + nom[id] + '</span><span><button type="button" class="od-sube" aria-label="Subir ' + nom[id] + '"' + (i === 0 ? " disabled" : "") + '>▲</button><button type="button" class="od-baja" aria-label="Bajar ' + nom[id] + '"' + (i === o.length - 1 ? " disabled" : "") + ">▼</button></span></div>").join("");
+    if (h.__h !== html) { h.__h = html; h.innerHTML = html; }
+  }
+  function od118Mover(id, d) { const o = od118Leer(), i = o.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; try { localStorage.setItem(O118_K, JSON.stringify(o)); } catch (e) {} od118Aplicar(); od118Panel(); }
+  function x118Instalar() {
+    if (window.__x118) return; window.__x118 = 1;
+    l118Pintar(); setInterval(() => { if (!document.hidden) l118Pintar(); }, 20000);
+    ["miServicio:registroGuardadoV188", "visibilitychange"].forEach(ev => (ev === "visibilitychange" ? document : window).addEventListener(ev, () => setTimeout(l118Pintar, 150)));
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".nav-item,#planDiaV27706,.vd-ok,.pd-mover-v27709")) setTimeout(l118Pintar, 400); });
+    const eb = $("listaEditarV27718"); if (eb) eb.addEventListener("click", () => l118Abrir(true));
+    const sw = $("inclinacionV27718"); const st = $("inclinacionEstadoV27718");
+    if (ti118Activo()) { ti118Escuchar(true); if (sw) sw.checked = true; }
+    if (sw) sw.addEventListener("change", async () => { if (sw.checked) { const ok = await ti118Activar(); if (!ok) { sw.checked = false; if (st) st.textContent = "No se pudo activar: hace falta permitir el acceso al movimiento."; } else if (st) st.textContent = "Activado. Mueve el teléfono en Inicio."; } else { try { localStorage.removeItem(I118_K); } catch (e) {} ti118Escuchar(false); if (st) st.textContent = ""; } });
+    /* en iPhone el permiso puede pedirse otra vez al abrir la app: se solicita con el primer toque */
+    if (ti118Activo() && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") document.addEventListener("pointerup", function f() { document.removeEventListener("pointerup", f); try { DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (e) {} }, { once: true });
+    const h = $("ordenDatosV27718Host"); if (h) { h.addEventListener("click", e => { const f = e.target.closest(".od-fila"); if (!f) return; if (e.target.closest(".od-sube")) od118Mover(f.dataset.id, -1); else if (e.target.closest(".od-baja")) od118Mover(f.dataset.id, 1); }); od118Panel(); }
+    const r = $("ordenDatosV27718Reset"); if (r) r.addEventListener("click", () => { try { localStorage.removeItem(O118_K); } catch (e) {} od118Aplicar(); od118Panel(); });
+    od118Aplicar(); try { const v = $("vista-estadisticas"); if (v) new MutationObserver(() => od118Aplicar()).observe(v, { childList: true }); } catch (e) {}
+  }
+  window.MiServicioV27718 = { l118Items, l118Abrir, l118Pintar, ti118Evento, od118Leer, od118Mover, od118Aplicar };
 
   /* 27 · V27636 · Objetivo de cada mes: los meses pasados se comparan con el objetivo que tenían entonces */
   const OM_BASE = "0000-00";

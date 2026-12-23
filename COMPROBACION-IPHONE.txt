@@ -189,3 +189,5 @@ V27715 (probar en iPhone/iPad): Ajustes › Personalizar › Colores de las acti
 V27716 (probar): con objetivo mensual puesto, registra hasta pasar el 50 % y el 75 % y mira el aviso; elige un tema y comprueba que cambian también los colores de actividad (y que el interruptor lo desactiva); en iPad horizontal mira que la cabecera queda alineada con el contenido.
 
 V27717 (probar): en Plan, planifica 2 días (uno pasado sin registro, uno futuro) y mira el cuadro «Total de la semana»; registra menos o más de lo planificado un día y comprueba que Real y Previsto se actualizan; en vista de mes comprueba «Total del mes»; el día pasado sin registro debe verse gris y tachado.
+
+V27718 (probar en iPhone): (1) Personalizar › Lista «Antes de salir» › Editar mi lista; planifica hoy una salida y comprueba el 🎒 arriba y que las marcas se conservan al cerrar y abrir; (2) Personalizar › Efecto de inclinación: activar, aceptar el permiso de movimiento y mover el teléfono en Inicio (comprobar fluidez y batería); (3) Orden de Datos › Resumen: subir/bajar tarjetas y mirar Datos; en iPad con modo oscuro también.
