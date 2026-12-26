@@ -1,3 +1,13 @@
+V277 EVOLUTION 06 · DATOS, RITMO MENSUAL Y COMPARACIÓN JUSTA (27724)
+- Datos → Resumen → Resumen mensual → Ritmo mensual. Muestra barras comparables, horas, días activos y media por día activo. El selector permite elegir el mes anterior o el mismo mes del año anterior, respecto al mes elegido en Resumen.
+- Automático: si uno de los meses está en curso, compara los mismos días transcurridos de ambos meses (hasta el último día del mes más corto). Si los dos meses han terminado, compara sus totales completos. Si son futuros, no muestra comparaciones de días transcurridos.
+- Datos → Más → Meses: comparador de dos meses con Automático, Mismos días y Meses completos. El detalle por actividad utiliza exactamente el mismo corte. Se conservan los atajos de mes anterior y año anterior.
+- El modo Meses completos suma todos los registros que ya existan en los meses elegidos, incluso los fechados después de hoy. No estima ni inventa horas futuras.
+- Se unifica el comparador interanual anterior, que ahora está en el selector de Ritmo mensual y en el comparador detallado. Los datos no cambian.
+- Se comparan horas registradas, no horas computables de la meta anual. No se toca el cómputo, el almacenamiento, OneDrive ni el manifiesto.
+- 63 pruebas automatizadas (14 nuevas + 49 anteriores), hashes, rutas y sintaxis. Pendiente comprobar composición real en Safari/iPhone/iPad.
+- Actualiza los archivos de la raíz del mismo repositorio GitHub. Haz una copia JSON antes de instalar.
+
 V277 EVOLUTION 05 · DISEÑO MOSAICO Y REGISTRO MÁS CLARO (27723)
 - Nuevo gráfico Mosaico: total del mes, reparto por actividad y tarjetas con horas, porcentaje y colores personales. Toca una tarjeta con registros para abrir su historial.
 - Ajustes → Personalizar → Gráfico de Inicio → Mosaico → Ver diseño en Inicio. El selector está ahora al principio de Personalizar. Las nueve opciones siguen a tu disposición (ocho anteriores y Mosaico). Se conserva el diseño elegido anteriormente, sin activar Mosaico automáticamente.

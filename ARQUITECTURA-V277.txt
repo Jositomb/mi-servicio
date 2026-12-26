@@ -1,3 +1,6 @@
+Evolution 06 (27724): app-v277-e06.js, mejoras-v277-e06.js, v277-e06.js, styles-v277-e06.css, index.html, sw.js.
+periodoComparacionE06 determina cortes de fecha; comparacionDatosE06 permite reutilizar los datos en Resumen y comparador. resumenMesV143 conserva su comportamiento por defecto y acepta un límite de día opcional. pintarRitmoE06 aplica escala común sin mutar registros y omite repintado cuando no hay cambios. El comparador interanual legado no se instala cuando existe el control nuevo.
+No se añaden claves de almacenamiento ni se altera la lógica de meta anual o la sincronización.
 Evolution 05 (27723): app-v277-e05.js, styles-v277-e05.css, registrar-ui-v277-e05.js, v277-e05.js, index.html, sw.js.
 Mosaico usa leerEstiloGraficoV260, datosMosaicoE05 y el acceso existente data-actividad-inicio, sin cambiar el esquema de datos. El selector y la preferencia previos se conservan.
 Registrar: mostrarTiempoExactoE05 y reiniciarTiempoE05 solo actualizan la interfaz/borrador; no crean registros ni sincronizan.

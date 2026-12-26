@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e05.css">
+    <link rel="stylesheet" href="./styles-v277-e06.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-05-27723">
+<meta name="mi-servicio-build" content="V277-Evolution-06-27724">
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
 <script>/* V27627: apariencia clara/oscura/automática. Fuerza o libera las reglas prefers-color-scheme por CSSOM. */
@@ -661,7 +661,10 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                     <div><small>Mejor semana</small><b data-v143-semana>—</b></div>
                 </div>
                 <div id="computoResumenMesV260" class="computo-mes-v260" hidden><div class="computo-valor-v260"><span>Computan</span><strong data-computo-valor>0 h</strong></div><div class="excedente-valor-v260"><span>Excedente</span><strong data-excedente-valor>0 h</strong></div></div>
-                <div class="v143-rm-compara" data-v143-compara>—</div>
+                <div class="v143-rm-compara ritmo-e06" data-v143-compara>
+                    <div class="ritmo-cab-e06"><strong>Ritmo mensual</strong><select id="ritmoReferenciaE06" aria-label="Comparar con"><option value="mes">Mes anterior</option><option value="anio">Hace un año</option></select></div>
+                    <div data-ritmo-periodo-e06 class="ritmo-periodo-e06"></div><div data-ritmo-grafico-e06 class="ritmo-grafico-e06"></div><div data-ritmo-diferencia-e06 class="ritmo-dif-e06" role="status"></div>
+                </div>
                 <div class="v143-rm-dist" data-v143-dist></div>
                 <p class="v143-rm-mensaje" data-v143-mensaje></p>
             <div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div></article>
@@ -775,7 +778,9 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                   <label>Primer mes<input id="compararMesAV202" type="month" class="campo"></label>
                   <label>Segundo mes<input id="compararMesBV202" type="month" class="campo"></label>
                 </div>
-                <p class="comparar-nota-v202">Actividad registrada. La diferencia indica el segundo mes respecto al primero.</p>
+                <label class="ritmo-modo-e06" for="modoComparacionE06"><span>Periodo de comparación</span><select id="modoComparacionE06" class="campo"><option value="auto">Automático</option><option value="mismos">Mismos días</option><option value="completo">Meses completos</option></select></label>
+                <div id="ritmoDetalleE06" class="ritmo-e06 ritmo-detalle-e06"><div data-ritmo-periodo-e06 class="ritmo-periodo-e06"></div><div data-ritmo-grafico-e06 class="ritmo-grafico-e06"></div><div data-ritmo-diferencia-e06 class="ritmo-dif-e06" role="status"></div></div>
+                <p class="comparar-nota-v202">Tiempo real registrado. La diferencia es el segundo periodo menos el primero.</p>
                 <div class="comparar-tabla-wrap-v202"><table class="comparar-tabla-v202">
                   <thead><tr><th scope="col">Actividad</th><th id="compararCabAV202" scope="col">Primer mes</th><th id="compararCabBV202" scope="col">Segundo mes</th><th scope="col">Diferencia</th></tr></thead>
                   <tbody id="compararFilasV202"></tbody>
@@ -1033,13 +1038,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./registrar-v260.js" defer></script>
 <script src="./planificacion-v260.js" defer></script>
 <script src="./solidez-v266.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e05.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e06.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
-<script src="./mejoras-v260.js" defer></script>
+<script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e05.js" defer></script>
 
-<script src="./simple-v277-e03.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e05.js" defer></script><script id="swRegistroV189">
+<script src="./simple-v277-e03.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e06.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);

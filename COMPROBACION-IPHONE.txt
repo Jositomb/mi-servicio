@@ -1,3 +1,10 @@
+EVOLUTION 06 · PRUEBA DE DATOS Y COMPARACIÓN
+1. Datos → Resumen: selecciona mes actual. Ritmo mensual debe comparar hasta el mismo día del mes anterior, con horas y días activos.
+2. Cambia el selector a Hace un año. Comprueba los meses, las cifras y las barras. Cambia de mes en el selector del resumen.
+3. Datos → Más → Meses: cambia el modo entre Automático, Mismos días y Meses completos. La tabla y las barras deben coincidir.
+4. Si el primer periodo no tiene registros, no debe aparecer un porcentaje engañoso. Prueba un mes futuro en automático.
+5. Comprueba aspecto claro/oscuro y iPad; comprueba el historial y la sincronización habitual.
+
 EVOLUTION 05 · COMPROBACIÓN DEL DISEÑO
 1. Ajustes → Personalizar → Gráfico de Inicio → Mosaico → Ver diseño en Inicio.
 2. Comprueba total, reparto y tarjetas. Pulsa una actividad con registros: debe abrir su historial del mes. Elige Burbujas 3D para recuperar tu diseño si lo prefieres.
