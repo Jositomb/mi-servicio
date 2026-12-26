@@ -810,3 +810,5 @@ V276-27718 · Lista «Antes de salir», efecto de inclinación y orden de Datos 
 - Subir: sw.js, index.html, v276.js, app-v276.js, styles-v276.css.
 
 EVOLUTION 07 · Experiencia Clara (por defecto). Datos: resumen mensual primero y detalles plegados; semana, anillos e insights a un toque. Registrar: detalle de hoy opcional. Meta: elimina repeticiones visuales y conserva cómputo y excedentes. Más: evolución de 6/12 meses unificada. Ajustes > Experiencia de uso > Completa recupera las vistas anteriores. Sin cambios en los registros, claves de datos, sincronización o cálculos.
+
+EVOLUTION 08 · Inicio contextual, sugerencias de duración y actividad basadas en los últimos 60 días (dos días distintos, sin copiar notas, acompañantes ni cursos), confirmación explícita de registros habituales. Plan e Historial se conectan por fecha y actividad, sin marcar registros de forma automática. Una tarjeta resumen permite semana/mes/año de servicio (tiempo registrado). Ajustes por cuatro categorías con búsqueda global. Conserva todos los datos y flujo de sincronización.

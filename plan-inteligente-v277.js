@@ -13,7 +13,7 @@
     const regs=Array.isArray(input.registros)?input.registros:[], ag=input.agenda||{};
     const descanso=new Set(input.descanso||[]), excluir=new Set(input.excluir||[]);
     const eventos=new Set((input.eventos||[]).map(e=>String(e.fecha||"").slice(0,10)));
-    const realDia=new Set(), historial=[0,0,0,0,0,0,0];
+    const realDia=new Set(), realTipo=new Set(), historial=[0,0,0,0,0,0,0];
     const fechaHoy=fecha(hoy), desde=new Date(fechaHoy); desde.setDate(desde.getDate()-56);
     const inicioHistorial=ISO(desde), histDias=new Set();
     let real=0, adicional=0, plan=0, adicionalPlan=0, anulados=0;
@@ -21,14 +21,14 @@
       if(!r)continue;
       const f=String(r.fecha||"").slice(0,10), m=min(r.minutos);
       if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(f))continue;
-      if(f.startsWith(ym)){real+=m;if(r.tipo!=="ministerio")adicional+=m;realDia.add(f)}
+      if(f.startsWith(ym)){real+=m;if(r.tipo!=="ministerio")adicional+=m;realDia.add(f);realTipo.add(f+"|"+r.tipo)}
       if(f>=inicioHistorial && f<hoy && !histDias.has(f)){
         const d=fecha(f).getDay();if(Number.isInteger(d)){historial[d]++;histDias.add(f)}
       }
     }
     for(const f of Object.keys(ag)){
-      if(!f.startsWith(ym)||realDia.has(f))continue;
-      const p=ag[f]||{}, m=min(p.minutosPrevistos);
+      if(!f.startsWith(ym))continue;
+      const p=ag[f]||{}, m=min(p.minutosPrevistos);if(realTipo.has(f+"|"+(p.tipo||"ministerio")))continue;
       if(f<hoy){if(m)anulados++;continue}
       plan+=m;if(p.tipo && p.tipo!=="ministerio")adicionalPlan+=m;
     }
