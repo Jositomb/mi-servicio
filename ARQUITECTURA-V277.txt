@@ -1,3 +1,7 @@
+Evolution 04 (27722): app-v277-e04.js, styles-v277-e04.css, index.html y sw.js.
+Comparador E04: lectura remota bajo demanda; instantáneas de la comparación en RAM.
+Concurrencia: bandera pendiente y comparación de contenido exacto al finalizar el PUT; base del envío reconocida aun con edición posterior.
+No hay nuevas claves de almacenamiento ni cambios de API de Microsoft. El candado de subida ETag existente sigue siendo condicional a recibirlo.
 V277 Evolution 01: rutas renovadas app-v277.js, v277.js, styles-v277.css y simple-v277.js.
 La nueva clave miServicio.experienciaV277 es local, no entra en copias.
 Los demás módulos y almacenamiento originales se conservan.

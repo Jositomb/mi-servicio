@@ -1,3 +1,12 @@
+V277 EVOLUTION 04 · PROTECCIÓN Y COMPARACIÓN DE COPIAS (27722)
+- Conserva las tres fases anteriores, datos, claves, manifiesto y cuenta OneDrive.
+- Un cambio local pendiente no se descarta por la diferencia de reloj ni por ocurrir dentro del mismo segundo.
+- Si se edita durante una subida, se reconoce la copia subida y se mantiene pendiente la edición posterior, programando otra sincronización.
+- Ajustes → Datos, OneDrive y copias → OneDrive → Comparar dispositivo y OneDrive. Muestra registros, planificación, preferencias y ajustes; permite ver hasta 30 diferencias entre registros y descargar las dos copias JSON exactas comparadas. No fusiona ni restaura automáticamente.
+- Las pruebas simuladas cubren 13 casos de sincronización y comparación; se conservan las 26 pruebas previas. Falta prueba real de Microsoft y Safari/iPhone.
+- Antes de actualizar, exporta una copia JSON. Descomprime y sube todos los archivos del ZIP a la raíz del mismo repositorio GitHub. No cambies la URL.
+- Si aparecen diferencias, guarda las dos copias y revisa antes de importar nada.
+
 MI SERVICIO · V277 EVOLUTION 03
 ===============================
 Fase rendimiento: sólo se optimiza la interfaz. Manifest, URL, registros, agenda, OneDrive, copias y nueva planificación permanecen.

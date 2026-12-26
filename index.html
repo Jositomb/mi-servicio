@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e03.css">
+    <link rel="stylesheet" href="./styles-v277-e04.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-03-27721">
+<meta name="mi-servicio-build" content="V277-Evolution-04-27722">
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
 <script>/* V27627: apariencia clara/oscura/automática. Fuerza o libera las reglas prefers-color-scheme por CSSOM. */
@@ -1033,7 +1033,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./registrar-v260.js" defer></script>
 <script src="./planificacion-v260.js" defer></script>
 <script src="./solidez-v266.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e03.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e04.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v260.js" defer></script>
@@ -1156,6 +1156,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         <button id="sincronizarOneDrive" class="boton-secundario" type="button" hidden>↻ Sincronizar ahora</button>
                         <button id="desconectarOneDrive" class="boton-secundario" type="button" hidden>Desconectar OneDrive</button>
                         <p id="ultimaSyncOneDrive" class="onedrive-ultima-sync" hidden></p>
+                        <p id="avisoConflictoE04" class="conflicto-e04" role="status" hidden>🛡️ Se han protegido las copias. Compáralas antes de decidir qué recuperar.</p>
+                        <button id="compararCopiasE04" class="boton-secundario" type="button" onclick="abrirComparadorE04()" hidden>🛡️ Comparar dispositivo y OneDrive</button>
+                        <div id="panelCompararE04" class="comparador-e04" hidden>
+                          <div class="comparador-titulo-e04"><strong>Comparación de copias</strong><button type="button" aria-label="Cerrar comparación" onclick="limpiarComparadorE04()">Cerrar</button></div>
+                          <p id="mensajeCompararE04" role="status" aria-live="polite"></p>
+                          <div id="exportarComparacionE04" hidden>
+                            <table class="tabla-comparar-e04"><thead><tr><th scope="col">Datos</th><th scope="col">Solo aquí</th><th scope="col">Solo nube</th><th scope="col">Distintos</th></tr></thead><tbody id="tablaCompararE04"></tbody></table>
+                            <details id="detalleCompararE04" hidden><summary>Ver diferencias de registros</summary><ul id="listaCompararE04"></ul></details>
+                            <p>«Distintos» significa que el mismo registro o ajuste no coincide. No implica que sea más reciente. No se ha cambiado nada.</p>
+                            <button type="button" class="boton-secundario" onclick="descargarInstantaneaE04('local')">↓ Guardar copia de este dispositivo</button>
+                            <button type="button" class="boton-secundario" onclick="descargarInstantaneaE04('nube')">↓ Guardar copia de OneDrive</button>
+                            <p>Las descargas corresponden a esta comparación. Vuelve a comparar si haces más cambios.</p>
+                          </div>
+                        </div>
                     </div>
                     </section><details class="ajustes-acordeon-v179" id="sincronizacionDetalleV260"><summary><span class="ajustes-acordeon-icono">↻</span><span class="ajustes-acordeon-titulo">Sincronización y copias</span><span class="ajustes-acordeon-flecha">›</span></summary><div class="ajustes-acordeon-cuerpo"><section class="seccion" id="seccionCalendarioAppleV173">
                 <div class="titulo-seccion">

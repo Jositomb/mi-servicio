@@ -1,3 +1,10 @@
+EVOLUTION 04 · PRUEBA DE ONEDRIVE EN IPHONE Y IPAD
+1. Guarda una copia JSON antes de instalar. Abre ambos dispositivos con la nueva versión.
+2. Ajustes → Datos, OneDrive y copias → OneDrive → Comparar dispositivo y OneDrive. Revisa los totales y descarga ambas copias si encuentras diferencias.
+3. En condiciones normales, guarda un registro en un dispositivo, espera la confirmación de OneDrive y sincroniza el otro. Comprueba el registro.
+4. Si aparece el aviso de protección, no restaures ni borres datos. Compara y exporta las dos copias.
+5. Comprueba la versión instalada y la publicada en Diagnóstico.
+
 LISTA DE COMPROBACIÓN TRAS PUBLICAR UNA VERSIÓN (2 minutos, en el iPhone)
 =========================================================================
 Haz esto después de subir el ZIP y abrir la app dos veces (la primera instala, la segunda activa).
