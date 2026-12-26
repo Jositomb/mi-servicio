@@ -1,3 +1,18 @@
+MI SERVICIO · V277 EVOLUTION 02
+===============================
+Nueva planificación inteligente (Inicio > Ver plan para llegar; Plan > Ajustar plan).
+- Objetivo y tiempo computable: aplica la misma regla mensual de la app (55 h si hay actividad adicional).
+- Planes realmente pendientes: los ya registrados no se suman dos veces y los pasados sin registro no se cuentan. Nunca se borran.
+- Ajusta el máximo por salida (30 min–4 h), distribución en menos o más días, días concretos y eventos. Respeta descanso semanal.
+- Propuesta de Ministerio, sin hora ni acompañante: puedes completar estos datos después desde Plan.
+- No cambia fechas, horas ni actividades existentes. Sólo añade días libres tras confirmar. Deshacer quita únicamente planes añadidos que no hayan cambiado.
+- Si falta capacidad, muestra la parte que todavía queda sin cubrir. La app no aumenta automáticamente el objetivo ni el límite diario.
+- Se conserva el simulador «¿Y si…?».
+- Versión de diagnóstico: V277-Evolution-02-27720. Mantiene el mismo manifest, URL y claves de datos que Evolution 01.
+- Subir TODOS los archivos al mismo repositorio (raíz), hacer copia JSON previamente, abrir 2 veces y verificar diagnóstico. No borrar datos del navegador.
+- Pruebas recomendadas iPhone/iPad: abrir desde Inicio y Plan, excluir días, ajustar límite, cancelar, confirmar y deshacer, verificar en calendario y sincronización.
+
+--- HISTORIAL DE VERSIONES ---
 MI SERVICIO · V277 EVOLUTION · 01
 ==================================
 Primera fase, centrada en navegación y sencillez.
