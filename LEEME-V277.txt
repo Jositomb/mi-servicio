@@ -808,3 +808,5 @@ V276-27718 · Lista «Antes de salir», efecto de inclinación y orden de Datos 
 - Orden de Datos › Resumen (Personalizar › Orden de Datos › Resumen, botones ▲▼ y «Orden original»): reordena «Lo que dicen tus datos», Anillos, Esta semana y Resumen mensual. Solo cambia el orden visual (CSS order); sin cambios no se toca nada. Clave miServicio.ordenDatosV27718 (array, va en la copia).
 - No se reordenó Inicio a propósito: su disposición está calculada para caber sin desplazarse y cambiar el orden la rompería.
 - Subir: sw.js, index.html, v276.js, app-v276.js, styles-v276.css.
+
+EVOLUTION 07 · Experiencia Clara (por defecto). Datos: resumen mensual primero y detalles plegados; semana, anillos e insights a un toque. Registrar: detalle de hoy opcional. Meta: elimina repeticiones visuales y conserva cómputo y excedentes. Más: evolución de 6/12 meses unificada. Ajustes > Experiencia de uso > Completa recupera las vistas anteriores. Sin cambios en los registros, claves de datos, sincronización o cálculos.
