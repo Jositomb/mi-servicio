@@ -1,3 +1,6 @@
+Evolution 05 (27723): app-v277-e05.js, styles-v277-e05.css, registrar-ui-v277-e05.js, v277-e05.js, index.html, sw.js.
+Mosaico usa leerEstiloGraficoV260, datosMosaicoE05 y el acceso existente data-actividad-inicio, sin cambiar el esquema de datos. El selector y la preferencia previos se conservan.
+Registrar: mostrarTiempoExactoE05 y reiniciarTiempoE05 solo actualizan la interfaz/borrador; no crean registros ni sincronizan.
 Evolution 04 (27722): app-v277-e04.js, styles-v277-e04.css, index.html y sw.js.
 Comparador E04: lectura remota bajo demanda; instantáneas de la comparación en RAM.
 Concurrencia: bandera pendiente y comparación de contenido exacto al finalizar el PUT; base del envío reconocida aun con edición posterior.

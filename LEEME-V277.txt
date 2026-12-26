@@ -1,3 +1,11 @@
+V277 EVOLUTION 05 · DISEÑO MOSAICO Y REGISTRO MÁS CLARO (27723)
+- Nuevo gráfico Mosaico: total del mes, reparto por actividad y tarjetas con horas, porcentaje y colores personales. Toca una tarjeta con registros para abrir su historial.
+- Ajustes → Personalizar → Gráfico de Inicio → Mosaico → Ver diseño en Inicio. El selector está ahora al principio de Personalizar. Las nueve opciones siguen a tu disposición (ocho anteriores y Mosaico). Se conserva el diseño elegido anteriormente, sin activar Mosaico automáticamente.
+- Registrar: Tiempo exacto y Poner a cero juntos. Poner a cero solo cambia horas y minutos del formulario; mantiene fecha, actividad, acompañante, notas y cursos. Si hay un error de tiempo, los campos exactos se despliegan para corregirlo.
+- No se añaden claves de datos: Mosaico usa la preferencia visual existente. No se toca OneDrive, ni la lógica de registros, ni los cálculos de meta.
+- 49 pruebas automatizadas (10 nuevas; 39 anteriores), comprobación de rutas, hashes y sintaxis. Pendiente comprobar composición visual real en Safari/iPhone/iPad.
+- ZIP sin carpetas: actualizar la raíz del mismo repositorio de GitHub. Haz una copia JSON antes de instalar.
+
 V277 EVOLUTION 04 · PROTECCIÓN Y COMPARACIÓN DE COPIAS (27722)
 - Conserva las tres fases anteriores, datos, claves, manifiesto y cuenta OneDrive.
 - Un cambio local pendiente no se descarta por la diferencia de reloj ni por ocurrir dentro del mismo segundo.

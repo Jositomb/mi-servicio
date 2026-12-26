@@ -1,3 +1,10 @@
+EVOLUTION 05 · COMPROBACIÓN DEL DISEÑO
+1. Ajustes → Personalizar → Gráfico de Inicio → Mosaico → Ver diseño en Inicio.
+2. Comprueba total, reparto y tarjetas. Pulsa una actividad con registros: debe abrir su historial del mes. Elige Burbujas 3D para recuperar tu diseño si lo prefieres.
+3. Comprueba Mosaico en iPhone/iPad, con colores personalizados y modo claro/oscuro. Si hay poco espacio, el Inicio debe permitir desplazarse.
+4. En Registrar, prueba +1 h, Tiempo exacto y Poner a cero. La fecha, actividad, notas, acompañante y cursos deben mantenerse. No guardes el registro de prueba.
+5. Comprueba que sigues sincronizando con OneDrive.
+
 EVOLUTION 04 · PRUEBA DE ONEDRIVE EN IPHONE Y IPAD
 1. Guarda una copia JSON antes de instalar. Abre ambos dispositivos con la nueva versión.
 2. Ajustes → Datos, OneDrive y copias → OneDrive → Comparar dispositivo y OneDrive. Revisa los totales y descarga ambas copias si encuentras diferencias.
