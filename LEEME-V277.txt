@@ -1,3 +1,16 @@
+MI SERVICIO · V277 EVOLUTION 03
+===============================
+Fase rendimiento: sólo se optimiza la interfaz. Manifest, URL, registros, agenda, OneDrive, copias y nueva planificación permanecen.
+- Las tareas visuales de Inicio se suspenden al cambiar de pestaña o al ocultar la app. Se reactivan cuando toca; no se modifican temporizadores de sincronización, guardado ni copias.
+- Modo ahorro existente: Automático mide la fluidez en Inicio; tras 45 segundos sin tocar deja en reposo efectos decorativos continuos (no pantallas ni textos). Vuelve al interactuar. Siempre reduce movimiento, Nunca mantiene efectos completos.
+- Cronómetro: deja de repintar cuando se pausa o la aplicación queda en segundo plano; usa las marcas de tiempo originales y recupera el tiempo exacto al volver.
+- La isla del cronómetro deja de sondear cada segundo cuando no hay actividad, si está pausada o estás en Registrar; se actualiza al cambiar de estado.
+- Curiosidades y periodo de los globos actualizados sólo en Inicio. Movimiento por inclinación: el sensor se desconecta fuera de Inicio y en reposo/ahorro, se reactiva cuando procede.
+- Se reducen repintados repetidos y el cálculo de las cifras animadas conserva el valor final.
+- No se ha medido la batería ni fluidez real en iPhone/iPad. La validación es lógica y de integridad; comprueba el resultado en el dispositivo.
+- Actualizar mismo repositorio GitHub, subiendo todos los archivos de la raíz, previa copia JSON. No borres datos de Safari. Diagnóstico: V277-Evolution-03-27721.
+
+--- HISTORIAL ---
 MI SERVICIO · V277 EVOLUTION 02
 ===============================
 Nueva planificación inteligente (Inicio > Ver plan para llegar; Plan > Ajustar plan).
