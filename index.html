@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e13.css">
+    <link rel="stylesheet" href="./styles-v277-e14.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-13-27732">
+<meta name="mi-servicio-build" content="V277-Evolution-14-27733">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -491,6 +491,62 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 </section>
 <section id="vista-metaanual" class="vista">
 <button type="button" id="evoVolverDatos" class="evo-acceso" data-bt-no><span aria-hidden="true">‹</span> Volver a Datos</button>
+
+</section>
+<section id="vista-historial" class="vista">
+            <section class="seccion">
+                
+            
+
+<div class="titulo-seccion">
+                    <h2 id="evoHistTituloE07">
+                        Actividad registrada
+                    </h2>
+                    <span id="contadorHistorial">
+                        0 registros
+                    </span>
+                </div>
+                <div class="accesos-historial-v260"><button type="button" id="historialHoyV260" class="boton-secundario">Hoy</button><div id="contextoHistorialV260" hidden><span id="textoContextoHistorialV260"></span><button type="button" id="quitarContextoHistorialV260">Ver todos</button></div></div>
+                <button id="e11HistTools" class="e11-tools" type="button" aria-expanded="false" aria-controls="e11HistBusqueda e11HistFiltros calHistorialV27628" data-bt-no><span id="e11HistTexto">Buscar y filtrar</span><span class="e11-chevron" aria-hidden="true">⌄</span></button><div id="e11HistBusqueda" class="buscar-historial-v260"><label for="buscarHistorialV260" class="titulo-campo">Buscar en Historial</label><input id="buscarHistorialV260" class="campo" type="search" placeholder="Acompañante, nota o actividad" autocomplete="off"></div><div id="e11HistFiltros" class="filtros-historial">
+                    <button class="filtro-historial activo" data-filtro="todos" type="button">
+                        Todos
+                    </button>
+                    <button class="filtro-historial" data-filtro="ministerio" type="button">
+                        Ministerio
+                    </button>
+                    <button class="filtro-historial" data-filtro="ldc" type="button">
+                        LDC
+                    </button>
+                    <button class="filtro-historial" data-filtro="asambleas" type="button">
+                        Asambleas
+                    </button>
+                    <button class="filtro-historial" data-filtro="otras" type="button">
+                        <span data-nombre-otras-v260>Otras</span>
+                    </button>
+                </div>
+                <article id="historialVacio" class="tarjeta estado-vacio">
+                    <h3>
+                        Todavía no hay registros
+                    </h3>
+                    <p>
+                        Cuando registres actividad,
+                        aparecerá aquí.
+                    </p>
+                    <button id="botonRegistrarDesdeHistorial" class="boton-secundario" type="button">
+                        Registrar actividad
+                    </button>
+                </article>
+                <div id="listaHistorial" class="lista-historial"></div>
+            </section>
+        </section>
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+        <section id="vista-estadisticas" class="vista">
+            <!-- V193 · SEMANA VISUAL -->
+            <div id="segmentoStatsV264" class="segmento-v264" role="group" aria-label="Qué quieres ver"><button type="button" data-seg-v264="resumen" aria-pressed="true">Resumen</button><button type="button" data-seg-v264="anio" aria-pressed="false">Año</button><button type="button" data-seg-v264="mas" aria-pressed="false">Más</button></div>
+            <div id="evoRangoE07" class="segmento-v264" role="group" aria-label="Periodo de evolución" hidden><button type="button" data-e07-rango="statsEvolucionV183" aria-pressed="true">6 meses · registradas</button><button type="button" data-e07-rango="tendencia12V27654" aria-pressed="false">12 meses · computables</button></div>
+            <button type="button" id="evoAbrirMeta" hidden class="evo-acceso evo-meta" data-bt-no aria-controls="vista-metaanual"><span class="evo-meta-icon" aria-hidden="true">◎</span><span class="evo-meta-text"><strong>Meta anual</strong><small>Progreso del año de servicio</small></span><span class="evo-flecha" aria-hidden="true">›</span></button>
 <details id="metaDetalleV260" class="stats-accordion-v183" open><summary><span class="stats-accordion-icono-v183">◎</span><span>Meta anual</span><span class="stats-accordion-flecha-v183">›</span></summary><div class="stats-accordion-cuerpo-v183"><div id="vista-meta" class="meta-integrada-v260">
             <section class="seccion meta-web meta-v152">
   <article class="tarjeta meta-principal meta-v152-anio">
@@ -575,61 +631,6 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 </article>
         </div>
         </div></details>
-</section>
-<section id="vista-historial" class="vista">
-            <section class="seccion">
-                
-            
-
-<div class="titulo-seccion">
-                    <h2 id="evoHistTituloE07">
-                        Actividad registrada
-                    </h2>
-                    <span id="contadorHistorial">
-                        0 registros
-                    </span>
-                </div>
-                <div class="accesos-historial-v260"><button type="button" id="historialHoyV260" class="boton-secundario">Hoy</button><div id="contextoHistorialV260" hidden><span id="textoContextoHistorialV260"></span><button type="button" id="quitarContextoHistorialV260">Ver todos</button></div></div>
-                <button id="e11HistTools" class="e11-tools" type="button" aria-expanded="false" aria-controls="e11HistBusqueda e11HistFiltros calHistorialV27628" data-bt-no><span id="e11HistTexto">Buscar y filtrar</span><span class="e11-chevron" aria-hidden="true">⌄</span></button><div id="e11HistBusqueda" class="buscar-historial-v260"><label for="buscarHistorialV260" class="titulo-campo">Buscar en Historial</label><input id="buscarHistorialV260" class="campo" type="search" placeholder="Acompañante, nota o actividad" autocomplete="off"></div><div id="e11HistFiltros" class="filtros-historial">
-                    <button class="filtro-historial activo" data-filtro="todos" type="button">
-                        Todos
-                    </button>
-                    <button class="filtro-historial" data-filtro="ministerio" type="button">
-                        Ministerio
-                    </button>
-                    <button class="filtro-historial" data-filtro="ldc" type="button">
-                        LDC
-                    </button>
-                    <button class="filtro-historial" data-filtro="asambleas" type="button">
-                        Asambleas
-                    </button>
-                    <button class="filtro-historial" data-filtro="otras" type="button">
-                        <span data-nombre-otras-v260>Otras</span>
-                    </button>
-                </div>
-                <article id="historialVacio" class="tarjeta estado-vacio">
-                    <h3>
-                        Todavía no hay registros
-                    </h3>
-                    <p>
-                        Cuando registres actividad,
-                        aparecerá aquí.
-                    </p>
-                    <button id="botonRegistrarDesdeHistorial" class="boton-secundario" type="button">
-                        Registrar actividad
-                    </button>
-                </article>
-                <div id="listaHistorial" class="lista-historial"></div>
-            </section>
-        </section>
-        <!-- =================================================
-             ESTADÍSTICAS
-        ================================================== -->
-        <section id="vista-estadisticas" class="vista">
-            <!-- V193 · SEMANA VISUAL -->
-            <div id="segmentoStatsV264" class="segmento-v264" role="group" aria-label="Qué quieres ver"><button type="button" data-seg-v264="resumen" aria-pressed="true">Resumen</button><button type="button" data-seg-v264="anio" aria-pressed="false">Año</button><button type="button" data-seg-v264="mas" aria-pressed="false">Más</button></div>
-            <div id="evoRangoE07" class="segmento-v264" role="group" aria-label="Periodo de evolución" hidden><button type="button" data-e07-rango="statsEvolucionV183" aria-pressed="true">6 meses · registradas</button><button type="button" data-e07-rango="tendencia12V27654" aria-pressed="false">12 meses · computables</button></div>
-            <button type="button" id="evoAbrirMeta" class="evo-acceso evo-meta" data-bt-no aria-controls="vista-metaanual"><span class="evo-meta-icon" aria-hidden="true">◎</span><span class="evo-meta-text"><strong>Meta anual</strong><small>Progreso del año de servicio</small></span><span class="evo-flecha" aria-hidden="true">›</span></button>
             <details id="cierreMesInicioV260" class="cierre-mes-v260" hidden>
 <summary><span aria-hidden="true">▦</span><span id="tituloCierreMesV260">Cierre de mes</span><span aria-hidden="true">⌄</span></summary>
 <div class="cierre-mes-cuerpo-v260"><p id="detalleCierreMesV260"></p><div class="cierre-mes-acciones-v260"><button id="revisarCierreMesV260" type="button" class="boton-secundario">Revisar mes</button></div><p class="cierre-mes-ayuda-v260">Comprueba las salidas y los registros. Desde la revisión puedes compartir el resumen o exportar una copia.</p><p id="estadoCierreMesV260" role="status"></p><button id="ocultarCierreMesV260" type="button" class="ocultar-cierre-v260">Ocultar este mes</button></div>
@@ -1054,13 +1055,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./registrar-v260.js" defer></script>
 <script src="./planificacion-v277-e08.js" defer></script>
 <script src="./solidez-v266.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e11.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e14.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e09.js" defer></script>
 
-<script src="./evolucion-v277-e10.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e10.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e13.js" defer></script><script src="./claridad-v277-e11.js" defer></script><script src="./barra-registro-v277-e12.js" defer></script><script id="swRegistroV189">
+<script src="./evolucion-v277-e10.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e10.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e14.js" defer></script><script src="./claridad-v277-e14.js" defer></script><script src="./barra-registro-v277-e12.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);

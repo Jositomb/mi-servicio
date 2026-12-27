@@ -824,3 +824,5 @@ Evolution 11 · reparación 27730: caché de código verificada reutilizable, de
 Evolution 12 (27731): Detalles, Guardar y Libreta juntos, en la misma altura y con iconos del mismo formato. La escena no invade la fila. Conserva el actualizador seguro 27730 y los módulos de datos.
 
 Evolution 13 (27732): Año muestra sólo la meta anual, primero el anillo y horas computables, después previsión, tiempo restante y estado. Los cuatro apartados personales se trasladan a Más. Incluye la barra de Registrar de Evolution 12 y el actualizador seguro.
+
+Evolution 14 (27733): meta anual desplegada en Año en ambos modos. Sin acceso duplicado en Resumen. Completa conserva todos sus bloques de información. Enlaces antiguos a Meta abren Datos > Año.
