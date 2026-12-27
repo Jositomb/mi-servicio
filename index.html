@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e10.css">
+    <link rel="stylesheet" href="./styles-v277-e11.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-10-27728">
+<meta name="mi-servicio-build" content="V277-Evolution-11-27729">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -344,7 +344,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                 <output id="cronTiempoV264" class="cron-tiempo-v264" aria-live="off">0:00:00</output>
                 <div class="cron-acciones-v264"><button id="cronIniciarV264" type="button" class="cron-boton-v264 cron-iniciar-v264">▶ Iniciar</button><button id="cronPausaV264" type="button" class="cron-boton-v264 cron-pausa-v27642" hidden>⏸ Pausar</button><button id="cronTerminarV264" type="button" class="cron-boton-v264 cron-terminar-v264" hidden>■ Terminar</button><button id="cronDescartarV264" type="button" class="cron-boton-v264 cron-descartar-v264" hidden>Descartar</button></div>
             </section>
-            <div id="avisoBorradorV260" class="borrador-v260" hidden><span role="status" id="textoBorradorV260"></span><button id="descartarBorradorV260" type="button">Descartar</button></div><form id="formRegistro" class="registro-v203">
+            <button id="e11RegistroTools" class="e11-tools" type="button" aria-expanded="false" aria-controls="frasesV27655 habitualesV27641 igualAyerV27664" data-bt-no hidden><span>Atajos de registro</span><span class="e11-chevron" aria-hidden="true">⌄</span></button><div id="avisoBorradorV260" class="borrador-v260" hidden><span role="status" id="textoBorradorV260"></span><button id="descartarBorradorV260" type="button">Descartar</button></div><form id="formRegistro" class="registro-v203">
                 <div id="planRegistroV203" class="plan-registro-v203" hidden><p id="planTextoV203"></p><button type="button" id="usarPlanV203" class="boton-secundario">Usar salida planificada</button><p class="ayuda-v203">Añade después el tiempo que realmente has dedicado.</p></div>
 <!-- ACTIVIDAD -->
                 <div class="grupo-formulario grupo-actividad">
@@ -475,8 +475,8 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                             <div><p class="etiqueta">Actividad del mes</p><div class="calendario-mes-selector-v260"><h3 id="tituloCalendarioInicio" aria-live="polite">Mes actual</h3><input id="elegirMesCalendarioV260" type="month" aria-label="Elegir mes y año del calendario"></div></div>
                             <span id="resumenCalendarioInicio" class="calendario-resumen"></span>
                         </div>
-                        <div class="calendario-nav-v260" role="group" aria-label="Navegar entre meses"><button id="mesAnteriorCalendarioV260" type="button" aria-label="Mes anterior">‹</button><button id="mesActualCalendarioV260" type="button">Mes actual</button><button id="mesSiguienteCalendarioV260" type="button" aria-label="Mes siguiente">›</button></div><div class="calendario-vistas-v260" role="group" aria-label="Vista del calendario"><button id="vistaMesCalendarioV260" type="button" aria-pressed="true">Mes</button><button id="vistaAgendaCalendarioV260" type="button" aria-pressed="false">Agenda</button></div><div class="calendario-semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-                        <div class="buscar-calendario-v260"><label for="buscarCalendarioV260" class="titulo-campo">Buscar en el calendario</label><input id="buscarCalendarioV260" class="campo" type="search" placeholder="Persona, actividad o evento" autocomplete="off"><div id="resultadosCalendarioV260" hidden></div></div>
+                        <div class="calendario-nav-v260" role="group" aria-label="Navegar entre meses"><button id="mesAnteriorCalendarioV260" type="button" aria-label="Mes anterior">‹</button><button id="mesActualCalendarioV260" type="button">Mes actual</button><button id="mesSiguienteCalendarioV260" type="button" aria-label="Mes siguiente">›</button></div><div class="calendario-vistas-v260" role="group" aria-label="Vista del calendario"><button id="vistaMesCalendarioV260" type="button" aria-pressed="true">Mes</button><button id="vistaAgendaCalendarioV260" type="button" aria-pressed="false">Agenda</button></div><button id="e11PlanTools" class="e11-tools" type="button" aria-expanded="false" aria-controls="e11PlanBusqueda" data-bt-no><span id="e11PlanTexto">Buscar</span><span class="e11-chevron" aria-hidden="true">⌄</span></button><div id="e11PlanBusqueda" class="buscar-calendario-v260"><label for="buscarCalendarioV260" class="titulo-campo">Buscar en el calendario</label><input id="buscarCalendarioV260" class="campo" type="search" placeholder="Persona, actividad o evento" autocomplete="off"><div id="resultadosCalendarioV260" hidden></div></div>
+                        <div class="calendario-semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
                         <div id="calendarioInicio" class="calendario-mes" aria-label="Calendario de actividad del mes"></div>
                         <div id="agendaMesCalendarioV260" hidden></div><div id="detalleDiaCalendario" class="detalle-dia-calendario oculto" aria-live="polite"></div>
                         <div class="leyenda-calendario-v195" aria-label="Leyenda del calendario">
@@ -590,7 +590,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                     </span>
                 </div>
                 <div class="accesos-historial-v260"><button type="button" id="historialHoyV260" class="boton-secundario">Hoy</button><div id="contextoHistorialV260" hidden><span id="textoContextoHistorialV260"></span><button type="button" id="quitarContextoHistorialV260">Ver todos</button></div></div>
-                <div class="buscar-historial-v260"><label for="buscarHistorialV260" class="titulo-campo">Buscar en Historial</label><input id="buscarHistorialV260" class="campo" type="search" placeholder="Acompañante, nota o actividad" autocomplete="off"></div><div class="filtros-historial">
+                <button id="e11HistTools" class="e11-tools" type="button" aria-expanded="false" aria-controls="e11HistBusqueda e11HistFiltros calHistorialV27628" data-bt-no><span id="e11HistTexto">Buscar y filtrar</span><span class="e11-chevron" aria-hidden="true">⌄</span></button><div id="e11HistBusqueda" class="buscar-historial-v260"><label for="buscarHistorialV260" class="titulo-campo">Buscar en Historial</label><input id="buscarHistorialV260" class="campo" type="search" placeholder="Acompañante, nota o actividad" autocomplete="off"></div><div id="e11HistFiltros" class="filtros-historial">
                     <button class="filtro-historial activo" data-filtro="todos" type="button">
                         Todos
                     </button>
@@ -682,7 +682,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                 <div class="v143-rm-dist" data-v143-dist></div>
                 <p class="v143-rm-mensaje" data-v143-mensaje></p>
                 </details>
-            <button id="e09AbrirRevision" type="button" class="evo-acceso e09-revisar" data-bt-no><span>Revisar mes</span><span aria-hidden="true">›</span></button><div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div></div></article>
+            <div id="e11MesAcciones"><button id="e09AbrirRevision" type="button" class="evo-acceso e09-revisar" data-bt-no><span>Revisar mes</span><span aria-hidden="true">›</span></button><div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div></div></div></article>
             </section>
 
             <button type="button" id="evoAnalisisE07" class="evo-acceso e07-disclosure" aria-expanded="false" aria-controls="insightsV27689 seccionAnillosV269 semanaVisualV193" data-bt-no hidden>Semana, anillos y análisis <span aria-hidden="true">⌄</span></button>
@@ -1054,13 +1054,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./registrar-v260.js" defer></script>
 <script src="./planificacion-v277-e08.js" defer></script>
 <script src="./solidez-v266.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e10.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e11.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e09.js" defer></script>
 
-<script src="./evolucion-v277-e10.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e10.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e10.js" defer></script><script id="swRegistroV189">
+<script src="./evolucion-v277-e10.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e10.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e03.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e10.js" defer></script><script src="./claridad-v277-e11.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);

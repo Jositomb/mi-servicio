@@ -1,12 +1,13 @@
-const BUILD = "V277-Evolution-10-27728";
-const CACHE = "mi-servicio-v27728";
+const BUILD = "V277-Evolution-11-27729";
+const CACHE = "mi-servicio-v27729";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
+  "./claridad-v277-e11.js": "80285f6034656df239a4e0925147499526acdd3c017dcc73b33a86df07faff71",
   "./cierre-v277-e10.js": "5be869a7372bfdb42e9d6466c15b5a2ba86f4dad415cdce19d9b06934c24910b",
   "./evolucion-v277-e10.js": "b7513e2646118ac4f85ab86cd745488f3a2222e25feff51c82ae5f3b822fcf99",
   "./rendimiento-v277.js": "3a9abfc2a836f5cbe9038c927b817772fe57e4202b8af0c36918339c91ec7a21",
   "./plan-inteligente-v277.js": "103a5eb12158a29f57d68cce9721b79100acaaa2d345a889a23d94515d695591",
-  "./app-v277-e10.js": "b54b58a55592fbdd14951d1bff723dc5eb3afc8b755fd91ca83053addb5079ae",
+  "./app-v277-e11.js": "7070414a9ab81223d755bf05302c1afc327077746892b777cc2483c1e3c5c29f",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -22,7 +23,7 @@ const CODIGO = {
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v277-e10.js": "38b0be8ec5502157c3f50ed4e7b2b04f55e05861739af0172c4d8da00e681430",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e10.css": "d8f841558b57e1d3ff6240aee45e093c8e212354a4c698c43d2d4b023a3eb78b",
+  "./styles-v277-e11.css": "1c7b79e10c58715ec8ed72747284cd0f1980daab712bda884aa8260e5b4f2eb9",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e10.js": "13c7621d718e2c6e34630b17a38c52e29bcd17e5c2ecffa92f8f095c97766734",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -33,6 +34,7 @@ const CODIGO = {
   "./visual-v260.js": "4dd89556d4d1def3de934290ccc6b8e486f77ae65f43b1c3bdfc9cc0ca1f0241"
 };
 const APP_SHELL = [
+  "./claridad-v277-e11.js",
   "./cierre-v277-e10.js",
   "./evolucion-v277-e10.js",
   "./rendimiento-v277.js",
@@ -41,7 +43,7 @@ const APP_SHELL = [
   "./escena-registrar-v260.webp",
   "./index.html",
   "./",
-  "./app-v277-e10.js",
+  "./app-v277-e11.js",
   "./solidez-v266.js",
   "./config-v260.js",
   "./estadisticas-render-v260.js",
@@ -63,7 +65,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e10.css",
+  "./styles-v277-e11.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
