@@ -9,6 +9,25 @@
 <button id="bs" class="s" hidden>Compartir / guardar en Archivos</button>
 <textarea id="tx" hidden readonly></textarea>
 <p><small>Guarda el archivo en Archivos o iCloud Drive. Después, en Mi Servicio: Ajustes → importar copia. Importante: si abres esto desde el icono de la pantalla de inicio verás los datos del icono; si lo abres en Safari, los de Safari (son almacenes distintos). Haz la copia en ambos si dudas.</small></p>
+<div class="c"><h2 style="font-size:19px;margin-top:0">Actualización de la aplicación</h2><p id="actualizacionRescate" role="status">Comprobando el último intento…</p><button class="s" id="reintentarRescate">Comprobar actualización</button><a href="./">Volver a Mi Servicio</a><p><small>No borra datos ni elimina cachés. Si estás en Safari, puede mostrar el estado de Safari y no el del icono instalado.</small></p></div>
+<script>
+(async function(){
+ const out=document.getElementById("actualizacionRescate"),boton=document.getElementById("reintentarRescate");
+ async function mostrar(){
+  try{
+   const c=await caches.open("ms-estado-actualizacion"),r=await c.match(new URL("./__estado_actualizacion__",location.href).href);
+   if(r){const d=await r.json();out.textContent=d.version+" · "+d.fase+" · "+d.detalle;}
+   else out.textContent="Aún no hay información del nuevo actualizador.";
+  }catch(e){out.textContent="No se pudo consultar la actualización."}
+ }
+ await mostrar();
+ boton.onclick=async()=>{boton.disabled=true;try{
+  const reg=await navigator.serviceWorker?.getRegistration();
+  if(!reg){out.textContent="Esta página no tiene un servicio de actualización registrado.";return;}
+  await reg.update();await mostrar();
+ }catch(e){out.textContent="No se pudo iniciar: "+String(e.message||e)}finally{boton.disabled=false}};
+})();
+</script>
 <script>
 (function(){
   var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("miServicio")===0)d[k]=localStorage.getItem(k);}}catch(e){}

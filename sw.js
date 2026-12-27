@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-11-27729";
-const CACHE = "mi-servicio-v27729";
+const BUILD = "V277-Evolution-11-27730";
+const CACHE = "mi-servicio-v27730";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./claridad-v277-e11.js": "80285f6034656df239a4e0925147499526acdd3c017dcc73b33a86df07faff71",
@@ -25,7 +25,7 @@ const CODIGO = {
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
   "./styles-v277-e11.css": "1c7b79e10c58715ec8ed72747284cd0f1980daab712bda884aa8260e5b4f2eb9",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e10.js": "13c7621d718e2c6e34630b17a38c52e29bcd17e5c2ecffa92f8f095c97766734",
+  "./v277-e11r.js": "5cabc823f98eb694ae7f3e49bb3142c659811e186407f3ab0c0f3fb3deb94f67",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -61,7 +61,7 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e03.js",
   "./v268.js",
-  "./v277-e10.js",
+  "./v277-e11r.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
@@ -90,43 +90,118 @@ async function hashRespuesta(respuesta) {
   const digest=await crypto.subtle.digest("SHA-256",bytes);
   return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
 }
+// A failed update must never invalidate a working installation or its data.
+const STATUS_CACHE="ms-estado-actualizacion";
+const statusKey=()=>new URL("./__estado_actualizacion__",self.registration.scope).href;
+async function estado(fase,detalle=""){
+  try{const c=await caches.open(STATUS_CACHE);await c.put(statusKey(),new Response(JSON.stringify({version:BUILD,fase,detalle,fecha:new Date().toISOString()}),{headers:{"Content-Type":"application/json"}}));}catch(e){}
+}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+function rutaAbsoluta(r){return new URL(r,self.registration.scope).href}
+async function valida(r,res){
+  if(!res?.ok)return false;
+  try{
+    if(r==="./index.html"||r==="./")return esPaginaDeEstaVersion(await res.clone().text());
+    if(CODIGO[r])return await hashRespuesta(res)===CODIGO[r];
+    return !/text\/html/i.test(res.headers.get("content-type")||"");
+  }catch(e){return false}
+}
 async function nucleoCompleto(cache) {
-  const pagina=await cache.match("./index.html");
-  if(!pagina || !esPaginaDeEstaVersion(await pagina.text()))return false;
-  return (await Promise.all(Object.keys(CODIGO).map(async r=>{
-    const res=await cache.match(r);
-    return Boolean(res && await hashRespuesta(res)===CODIGO[r]);
-  }))).every(Boolean);
+  for(const r of ["./index.html",...Object.keys(CODIGO)]){
+    if(!await valida(r,await cache.match(rutaAbsoluta(r))))return false;
+  }
+  return true;
+}
+async function anteriores(){
+  return (await caches.keys()).filter(n=>n.startsWith(CACHE_PREFIX)&&n!==CACHE).reverse();
+}
+async function reutilizar(r,previas){
+  // Reuse code only if the hash is exactly the one expected by this build.
+  for(const n of previas){
+    const res=await (await caches.open(n)).match(rutaAbsoluta(r));
+    if(await valida(r,res))return res;
+  }
+  return null;
+}
+async function descargar(r,intento){
+  const u=new URL(r,self.registration.scope);
+  u.searchParams.set("ms-build",BUILD);
+  u.searchParams.set("ms-intento",String(intento));
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+  try{
+    const res=await fetch(u.href,{cache:"no-store",signal:ac.signal});
+    if(!await valida(r,res)){
+      throw new Error(!res.ok?"HTTP "+res.status:"contenido distinto de la versión esperada");
+    }
+    // Consume the body before releasing the timeout: no unbounded cache.put on a slow download.
+    const bytes=await res.arrayBuffer();
+    return new Response(bytes,{status:res.status,statusText:res.statusText,headers:res.headers});
+  }finally{clearTimeout(t)}
+}
+async function instalarRecurso(cache,r,previas){
+  const clave=rutaAbsoluta(r);
+  if(await valida(r,await cache.match(clave)))return;
+  const copia=await reutilizar(r,previas);
+  if(copia){await cache.put(clave,copia);return}
+  let error;
+  for(let i=1;i<=3;i++){
+    try{const res=await descargar(r,i);await cache.put(clave,res);return}
+    catch(e){error=e;if(i<3)await pausa(350*i)}
+  }
+  throw new Error(r+": "+String(error?.message||error));
+}
+async function porLotes(recursos,limite,funcion){
+  const fallos=[];let siguiente=0;
+  await Promise.all(Array.from({length:Math.min(limite,recursos.length)},async()=>{
+    while(siguiente<recursos.length){
+      const r=recursos[siguiente++];
+      try{await funcion(r)}catch(e){fallos.push(String(e.message||e))}
+    }
+  }));
+  return fallos;
 }
 async function buscarExacto(request) {
   const actual=await caches.open(CACHE);
   const respuesta=await actual.match(request);if(respuesta)return respuesta;
-  const nombres=(await caches.keys()).filter(n=>n.startsWith(CACHE_PREFIX)&&n!==CACHE).reverse();
-  for(const nombre of nombres){const res=await (await caches.open(nombre)).match(request);if(res)return res;}
+  const relativa="./"+new URL(request.url).pathname.slice(new URL(self.registration.scope).pathname.length);
+  for(const nombre of await anteriores()){
+    const res=await (await caches.open(nombre)).match(request);
+    if(res&&(!CODIGO[relativa]||await valida(relativa,res)))return res;
+  }
   return null;
 }
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
-    const cache=await caches.open(CACHE);
+    const cache=await caches.open(CACHE),previas=await anteriores();
     try{
-      await Promise.all(APP_SHELL.map(async recurso=>{
-        try{
-          const res=await fetch(new Request(recurso,{cache:"reload"}));
-          if(!res?.ok)return;
-          if(CODIGO[recurso] && await hashRespuesta(res)!==CODIGO[recurso])return;
-          if((recurso==="./index.html"||recurso==="./") && !esPaginaDeEstaVersion(await res.clone().text()))return;
-          await cache.put(recurso,res);
-        }catch(e){}
-      }));
-      if(!await nucleoCompleto(cache))throw new Error("Actualización incompleta: se mantiene la versión instalada.");
+      await estado("descargando","Comprobando archivos de la aplicación.");
+      // First finish the essential HTML and code, at most three requests at once.
+      const esenciales=["./index.html",...Object.keys(CODIGO)];
+      const fallos=await porLotes(esenciales,3,r=>instalarRecurso(cache,r,previas));
+      if(fallos.length)throw new Error(fallos.join(" | "));
+      if(!await nucleoCompleto(cache))throw new Error("Verificación final incompleta.");
+      // The root is simply an alias of the already verified HTML.
+      await cache.put(rutaAbsoluta("./"),await cache.match(rutaAbsoluta("./index.html")));
+      // Optional graphics: recover older copies without delaying the core download.
+      // Uncached graphics are requested normally when used, then stored for offline use.
+      for(const r of APP_SHELL.filter(r=>!esenciales.includes(r)&&r!=="./")){
+        try{const copia=await reutilizar(r,previas);if(copia)await cache.put(rutaAbsoluta(r),copia)}catch(e){}
+      }
+      await estado("lista","Archivos esenciales verificados. Lista para activar.");
       await self.skipWaiting();
-    }catch(e){await caches.delete(CACHE);throw e;}
+    }catch(e){
+      await estado("error",String(e.message||e).slice(0,2000));
+      // Leave verified staging files for the next retry. Old active cache is untouched.
+      throw e;
+    }
   })());
 });
 self.addEventListener("activate",event=>{
-  // Conservar las cachés anteriores permite terminar los formularios que ya
-  // estaban abiertos. Cada nueva versión usa rutas distintas para su código.
-  event.waitUntil((async()=>{if(await nucleoCompleto(await caches.open(CACHE)))await self.clients.claim();})());
+  event.waitUntil((async()=>{
+    if(await nucleoCompleto(await caches.open(CACHE))){
+      await self.clients.claim();await estado("activa","Actualización instalada.");
+    }else await estado("error","La verificación de activación no se completó.");
+  })());
 });
 self.addEventListener("fetch",event=>{
   const req=event.request;if(req.method!=="GET")return;
@@ -135,14 +210,14 @@ self.addEventListener("fetch",event=>{
     if(/\/recuperar\.html$/.test(url.pathname))return; /* página de rescate de datos: siempre desde la red, sin tocar nada */
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
-      const pagina=await cache.match("./index.html");
+      const pagina=await cache.match(rutaAbsoluta("./index.html"));
       if(pagina)return pagina;
       // Nunca sustituir una página por HTML de otra versión. La siguiente
       // publicación se activa con su propio worker, solo si está completa.
       try{
         const res=await fetch(req,{cache:"no-store"});
         if(res.ok && esPaginaDeEstaVersion(await res.clone().text())){
-          await cache.put("./index.html",res.clone());return res;
+          await cache.put(rutaAbsoluta("./index.html"),res.clone());return res;
         }
       }catch(e){}
       return new Response("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Mi Servicio</title><p>La actualización aún no está completa. Vuelve a abrir Mi Servicio cuando termine la publicación.</p>",{status:503,headers:{"Content-Type":"text/html; charset=utf-8"}});
@@ -155,7 +230,7 @@ self.addEventListener("fetch",event=>{
       const relativa="./"+url.pathname.slice(new URL(self.registration.scope).pathname.length);
       if(res.ok){
         if(CODIGO[relativa] && await hashRespuesta(res)!==CODIGO[relativa])return Response.error();
-        if(CODIGO[relativa])await (await caches.open(CACHE)).put(req,res.clone());
+        if(!url.search && (CODIGO[relativa]||APP_SHELL.includes(relativa)&&await valida(relativa,res)))await (await caches.open(CACHE)).put(req,res.clone());
       }
       return res;
     }catch(e){return Response.error();}
