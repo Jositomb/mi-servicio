@@ -1,7 +1,8 @@
-const BUILD = "V277-Evolution-11-27730";
-const CACHE = "mi-servicio-v27730";
+const BUILD = "V277-Evolution-13-27732";
+const CACHE = "mi-servicio-v27732";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
+  "./barra-registro-v277-e12.js": "09c3a4045e3e5bae23ee651bd6172bb255b032f6f8c29cff1eb68220a2dd5a4e",
   "./claridad-v277-e11.js": "80285f6034656df239a4e0925147499526acdd3c017dcc73b33a86df07faff71",
   "./cierre-v277-e10.js": "5be869a7372bfdb42e9d6466c15b5a2ba86f4dad415cdce19d9b06934c24910b",
   "./evolucion-v277-e10.js": "b7513e2646118ac4f85ab86cd745488f3a2222e25feff51c82ae5f3b822fcf99",
@@ -23,9 +24,9 @@ const CODIGO = {
   "./solidez-v266.js": "948674da60283ca67720da1dcef621ecf7b7a2cc6600530f0fde1500b46e1015",
   "./simple-v277-e10.js": "38b0be8ec5502157c3f50ed4e7b2b04f55e05861739af0172c4d8da00e681430",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e11.css": "1c7b79e10c58715ec8ed72747284cd0f1980daab712bda884aa8260e5b4f2eb9",
+  "./styles-v277-e13.css": "dd85eb635f7e8c751781a6bc7861b22c8313d7e6252bbc505aab29883d9a5e01",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e11r.js": "5cabc823f98eb694ae7f3e49bb3142c659811e186407f3ab0c0f3fb3deb94f67",
+  "./v277-e13.js": "ff6307db4a7db5848aefb11f068474a5ba5709efa6d3b671a2b5ffc3999ccb87",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -34,6 +35,7 @@ const CODIGO = {
   "./visual-v260.js": "4dd89556d4d1def3de934290ccc6b8e486f77ae65f43b1c3bdfc9cc0ca1f0241"
 };
 const APP_SHELL = [
+  "./barra-registro-v277-e12.js",
   "./claridad-v277-e11.js",
   "./cierre-v277-e10.js",
   "./evolucion-v277-e10.js",
@@ -61,11 +63,11 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e03.js",
   "./v268.js",
-  "./v277-e11r.js",
+  "./v277-e13.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e11.css",
+  "./styles-v277-e13.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",

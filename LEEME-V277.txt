@@ -820,3 +820,7 @@ EVOLUTION 10 · Vista Clara: selector único Semana / Mes / Año / Más. Año us
 EVOLUTION 11 · Clara: herramientas de registro juntas bajo Atajos de registro; cronómetro compacto en reposo y completo en marcha; Guardar visible; Historial y Plan con búsqueda/filtros plegables, indicador de consultas activas; racha integrada en el objetivo; acciones mensuales en una fila. Datos > Año: la meta anual aparece directamente, sin la tarjeta redundante Tu año en cifras. Estilos, personajes, temas, almacenamiento, cálculos, sincronización y registro se conservan. Completa recupera las superficies anteriores.
 
 Evolution 11 · reparación 27730: caché de código verificada reutilizable, descargas por lotes, URLs de versión, tres reintentos, límite de tiempo y detalle de fallos. Conserva los registros, claves y cachés anteriores. Publicar TODOS los archivos en el mismo repositorio y no borrar datos del navegador.
+
+Evolution 12 (27731): Detalles, Guardar y Libreta juntos, en la misma altura y con iconos del mismo formato. La escena no invade la fila. Conserva el actualizador seguro 27730 y los módulos de datos.
+
+Evolution 13 (27732): Año muestra sólo la meta anual, primero el anillo y horas computables, después previsión, tiempo restante y estado. Los cuatro apartados personales se trasladan a Más. Incluye la barra de Registrar de Evolution 12 y el actualizador seguro.
