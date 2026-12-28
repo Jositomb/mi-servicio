@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-22-27741";
-const CACHE = "mi-servicio-v27741";
+const BUILD = "V277-Evolution-23-27742";
+const CACHE = "mi-servicio-v27742";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
@@ -11,7 +11,7 @@ const CODIGO = {
   "./evolucion-v277-e18.js": "210d9768e1636517b6eed1f156caa7005dd124a7047f600bc4069e3071cd7518",
   "./rendimiento-v277.js": "3a9abfc2a836f5cbe9038c927b817772fe57e4202b8af0c36918339c91ec7a21",
   "./plan-inteligente-v277.js": "103a5eb12158a29f57d68cce9721b79100acaaa2d345a889a23d94515d695591",
-  "./app-v277-e22.js": "e042e0d629881a3c8695d6059b024e090a068d63bdca797e661113d7d36bac2a",
+  "./app-v277-e23.js": "dc3077af7c2b9ae6266bf02084d5dc07640cd4d93f60aa1e593c5c63e1100567",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -21,13 +21,13 @@ const CODIGO = {
   "./historial-v262.js": "74149a065f9546991970eb9f87e2ac44235405e2d82a8ebe46dbc799c2b0c7f0",
   "./legacy-bridge-v260.js": "7a9f294149fecaa1bc9941ae6d87a97d47955de70b3a53e90b2258be6618f9c0",
   "./mejoras-v277-e06.js": "8d5c0ebd8fab9c01aabcc6075488e64eea7db4f4c4b7ac74d2d9c97029612503",
-  "./planificacion-v277-e08.js": "d4068cb8f7905a018fed6bdb497d78b3955116ce687fba3edc028b12e474b38e",
-  "./registrar-ui-v277-e09.js": "bf2d709ff8c4ad8a37be59f0c13cb1370fba0947bc9a4119dcbe8d28233ddc8b",
+  "./planificacion-v277-e23.js": "c052d509cde6eaa4f9b02d035e292bedc98672a73ae1c301df3fbd0fce6d9d90",
+  "./registrar-ui-v277-e23.js": "441fe43ca8841546205e2569d18f7fe76c3691932ae6c5272df3e919646676fc",
   "./registrar-v260.js": "d3b7fcc9c7fb5b62681ef154302ac084a8088ed7ccfe144f5eb78ab8d52aa667",
   "./solidez-v277-e15.js": "348ea410ac6ee9d06d2d75132b775f209bfaccbd846af336f0b177825b7a5128",
   "./simple-v277-e21.js": "802ac68d43d28b676c66b033341a76a8f06c4dc867462f60eb767e0aa4073800",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e22.css": "b2dd65cd5a95ef00866c28e7ef283836e7794b5d97bbeb0c707782cf1aec8a0a",
+  "./styles-v277-e23.css": "348f7a0f3c50d0b33dceafc0fe368b2063f0f2119748bb8b26db722f8efca00e",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e22.js": "602a527b0181617b5a4fe2d371599087007687bfa006dbcab0fca984ab0d9a9d",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -49,7 +49,7 @@ const APP_SHELL = [
   "./escena-registrar-v260.webp",
   "./index.html",
   "./",
-  "./app-v277-e22.js",
+  "./app-v277-e23.js",
   "./solidez-v277-e15.js",
   "./config-v260.js",
   "./estadisticas-render-v260.js",
@@ -60,8 +60,8 @@ const APP_SHELL = [
   "./historial-v262.js",
   "./legacy-bridge-v260.js",
   "./mejoras-v277-e06.js",
-  "./planificacion-v277-e08.js",
-  "./registrar-ui-v277-e09.js",
+  "./planificacion-v277-e23.js",
+  "./registrar-ui-v277-e23.js",
   "./registrar-v260.js",
   "./simple-v277-e21.js",
   "./v264-e03.js",
@@ -71,7 +71,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e22.css",
+  "./styles-v277-e23.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",

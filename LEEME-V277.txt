@@ -842,3 +842,13 @@ Evolution 20 (27739): Datos > Mes presenta una tabla mes a mes por año de servi
 Evolution 21 (27740): Inicio más limpio, contexto del día en una sola superficie, evita repetir la salida de hoy en próximos eventos cuando ya tiene un acceso propio. Conserva grafismos, pantera, meta, avisos y todas las cifras. Estado de sincronización conciso con acceso al apartado existente; cifras sin recuentos animados; botones de Registrar y meta anual refinados. No cambia el esquema de datos ni las reglas de cálculo, registro y sincronización.
 
 Evolution 22 (27741): Meta mensual de Inicio sin «Ver plan para llegar» ni «Probar escenarios». Pantera sin mochila y corazón renovados en ilustraciones transparentes 3D; una sola pista de avance, menos decoración, voz conservada y cielo más suave. Los eventos permanecen en Plan. Ambas imágenes se verifican y descargan con el núcleo de la aplicación para estar disponibles sin conexión. Sin cambios en los datos ni en sus cálculos.
+
+
+EVOLUTION 23 · ESSENCE (27742)
+- Navegación con cinco iconos lineales y colores propios, sin nuevos controles.
+- Plan con estado textual y visual; descanso solo si hay vacaciones registradas.
+- Inicio conserva globos, pantera y corazón; Registrar conserva la barra inferior.
+- Historial elimina la repetición de fecha y total en los grupos de un único registro; Datos mantiene la tabla mensual.
+- Marca persistente de cambios locales, rescate de cambios por timestamp anterior, protección previa y escritura verificada de descargas de OneDrive.
+- Botón Guardar inactivo con cero minutos y protección de doble pulsación.
+- No se cambia el formato o las claves de datos, ni se borra almacenamiento.
