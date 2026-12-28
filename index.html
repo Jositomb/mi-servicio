@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e19.css">
+    <link rel="stylesheet" href="./styles-v277-e20.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-19-27738">
+<meta name="mi-servicio-build" content="V277-Evolution-20-27739">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -656,14 +656,23 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
       <div id="e10DiasSemana" class="e10-clara" aria-label="Actividad de cada día"></div><div id="e08Distribucion"></div><p id="e08PeriodoVacio" hidden>Sin actividad registrada en este periodo.</p>
       <button type="button" id="e08PeriodoActual" class="boton-secundario">Periodo actual</button>
     </div><div id="e08Mensual">
-                <div class="v143-rm-head">
+                <section id="e20Meses" class="e20-meses" aria-labelledby="e20MesesTitulo">
+                  <div class="e20-meses-cab">
+                    <div><h2 id="e20MesesTitulo">Mes a mes</h2><p id="e20MesesPeriodo"></p></div>
+                    <label class="mes-selector-v260 e20-elegir-mes"><span aria-hidden="true">▦</span><input id="mesResumenV143" type="month" aria-label="Elegir mes y año de servicio"></label>
+                  </div>
+                  <table id="e20TablaMeses" class="e20-tabla" aria-label="Horas registradas por mes y actividad">
+                    <thead></thead><tbody></tbody>
+                  </table>
+                  <p id="e20MesesVacio" hidden>No hay meses transcurridos en este año de servicio.</p>
+                </section>
+                <div class="v143-rm-head" id="e20MesDetalle">
                     <div>
-                        <small>RESUMEN MENSUAL</small>
+                        <small>DETALLE DEL MES</small>
                         <h2 data-v143-mes>—</h2>
                     </div>
                     <div class="v143-rm-nav">
                         <button type="button" onclick="cambiarMesResumenV143(-1)" aria-label="Mes anterior">‹</button>
-                        <label class="mes-selector-v260"><span aria-hidden="true">▦</span><input id="mesResumenV143" type="month" aria-label="Elegir mes"></label>
                         <button type="button" onclick="cambiarMesResumenV143(1)" aria-label="Mes siguiente">›</button>
                     </div>
                 </div>
@@ -673,7 +682,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                     <div><small class="e10-completa">Mejor semana</small><b class="e10-completa" data-v143-semana>—</b><small class="e10-clara">Cursos bíblicos</small><b class="e10-clara" data-v143-cursos>0</b></div>
                 </div>
                 <div id="computoResumenMesV260" class="computo-mes-v260" hidden><div class="computo-valor-v260"><span>Computan</span><strong data-computo-valor>0 h</strong></div><div class="excedente-valor-v260"><span>Excedente</span><strong data-excedente-valor>0 h</strong></div></div>
-                <details id="evoDesgloseE07" class="e07-details" open><summary data-bt-no><span class="e10-completa">Desglose y comparación</span><span class="e10-clara">Actividades y comparación</span></summary>
+                <details id="evoDesgloseE07" class="e07-details" open><summary data-bt-no><span class="e10-completa">Desglose y comparación</span><span class="e10-clara">Comparación mensual</span></summary>
                 <div class="v143-rm-compara ritmo-e06" data-v143-compara>
                     <div class="ritmo-cab-e06"><strong>Ritmo mensual</strong><select id="ritmoReferenciaE06" aria-label="Comparar con"><option value="mes">Mes anterior</option><option value="anio">Hace un año</option></select></div>
                     <div data-ritmo-periodo-e06 class="ritmo-periodo-e06"></div><div data-ritmo-grafico-e06 class="ritmo-grafico-e06"></div><div data-ritmo-diferencia-e06 class="ritmo-dif-e06" role="status"></div>
@@ -1054,7 +1063,7 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./planificacion-v277-e08.js" defer></script>
 <script src="./seguridad-v277-e15.js" defer></script>
 <script src="./solidez-v277-e15.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e16.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e20.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>

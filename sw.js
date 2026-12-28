@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-19-27738";
-const CACHE = "mi-servicio-v27738";
+const BUILD = "V277-Evolution-20-27739";
+const CACHE = "mi-servicio-v27739";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./seguridad-v277-e15.js": "0ca56de829ab1d8b2a62120e79d5e3c6d4f0d3cbb0696ae9d63b016f68aa3786",
@@ -9,7 +9,7 @@ const CODIGO = {
   "./evolucion-v277-e18.js": "210d9768e1636517b6eed1f156caa7005dd124a7047f600bc4069e3071cd7518",
   "./rendimiento-v277.js": "3a9abfc2a836f5cbe9038c927b817772fe57e4202b8af0c36918339c91ec7a21",
   "./plan-inteligente-v277.js": "103a5eb12158a29f57d68cce9721b79100acaaa2d345a889a23d94515d695591",
-  "./app-v277-e16.js": "9d827a905617cd7e8494121e2a73857b9cef0b2ab5df3f7b484d0b5bfc8c429c",
+  "./app-v277-e20.js": "0fc9ff6a71ff60c312249907c20c94977f3f198d98afa07ff739d2b40c5c83d4",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -25,7 +25,7 @@ const CODIGO = {
   "./solidez-v277-e15.js": "348ea410ac6ee9d06d2d75132b775f209bfaccbd846af336f0b177825b7a5128",
   "./simple-v277-e18.js": "faeb09661954a4f4f81467d3b90f4d5a0dbee722c93574aaeec3feb2deab3271",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e19.css": "c548d5ce4e4f3e425448662aaf1f143efdaa45acfb1fabf7a0d445e8e03417e5",
+  "./styles-v277-e20.css": "2a7e4a750984008a85edb5cb5c466bb4bb6ccf5a394c9c3c84b4134a8eb5e64d",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e18.js": "5bec162b636635b8989b77c4a6f21db9d38f5f1fa97868586b2d8d7701b79cb6",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -47,7 +47,7 @@ const APP_SHELL = [
   "./escena-registrar-v260.webp",
   "./index.html",
   "./",
-  "./app-v277-e16.js",
+  "./app-v277-e20.js",
   "./solidez-v277-e15.js",
   "./config-v260.js",
   "./estadisticas-render-v260.js",
@@ -69,7 +69,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e19.css",
+  "./styles-v277-e20.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
