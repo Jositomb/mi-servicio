@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-16-27735";
-const CACHE = "mi-servicio-v27735";
+const BUILD = "V277-Evolution-17-27736";
+const CACHE = "mi-servicio-v27736";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./seguridad-v277-e15.js": "0ca56de829ab1d8b2a62120e79d5e3c6d4f0d3cbb0696ae9d63b016f68aa3786",
@@ -23,11 +23,11 @@ const CODIGO = {
   "./registrar-ui-v277-e09.js": "bf2d709ff8c4ad8a37be59f0c13cb1370fba0947bc9a4119dcbe8d28233ddc8b",
   "./registrar-v260.js": "d3b7fcc9c7fb5b62681ef154302ac084a8088ed7ccfe144f5eb78ab8d52aa667",
   "./solidez-v277-e15.js": "348ea410ac6ee9d06d2d75132b775f209bfaccbd846af336f0b177825b7a5128",
-  "./simple-v277-e10.js": "38b0be8ec5502157c3f50ed4e7b2b04f55e05861739af0172c4d8da00e681430",
+  "./simple-v277-e17.js": "0f33a81892de721a6bd7e6780886a317b81c0a8810dbb03a8a73df157da9a0b9",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e16.css": "f3f4d0cba533cd490d4f519059135ba015a13d4035df4fef630cbe6f5bbce630",
+  "./styles-v277-e17.css": "a605b7f672dbf00f40e1a5d5d1f0e5d67c909bf9ddc2ac326ce27f3e20adccad",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e16.js": "00df3b42f92ee904e98804449abbe288310b997207ceb44ef646f5755c4172ed",
+  "./v277-e17.js": "1a0b26c0e4fa77b3884d0317cd117484a03ea89a608ed4c8fde2fc9e31de9bd2",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -61,15 +61,15 @@ const APP_SHELL = [
   "./planificacion-v277-e08.js",
   "./registrar-ui-v277-e09.js",
   "./registrar-v260.js",
-  "./simple-v277-e10.js",
+  "./simple-v277-e17.js",
   "./v264-e03.js",
   "./v267-e03.js",
   "./v268.js",
-  "./v277-e16.js",
+  "./v277-e17.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e16.css",
+  "./styles-v277-e17.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
