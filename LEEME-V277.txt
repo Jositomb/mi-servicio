@@ -828,3 +828,5 @@ Evolution 13 (27732): Año muestra sólo la meta anual, primero el anillo y hora
 Evolution 14 (27733): meta anual desplegada en Año en ambos modos. Sin acceso duplicado en Resumen. Completa conserva todos sus bloques de información. Enlaces antiguos a Meta abren Datos > Año.
 
 Evolution 15 (27734): restauraciones verificadas con reversión si falla una escritura, copia previa visible y protección de copias ante falta de espacio. Copias internas y respaldo del navegador se actualizan tras guardar. Estado de sincronización sin contradicción. Barra Registrar rotulada y pulido de controles existentes.
+
+Evolution 16 (27735): filtros de Historial con icono y etiqueta dentro de tarjetas adaptables; meses más compactos. Al filtrar se abre el primer mes coincidente sin alterar el plegado general. Selección múltiple limitada a registros visibles, y deshacer actividad revierte solo los registros modificados por dicha acción.
