@@ -826,3 +826,5 @@ Evolution 12 (27731): Detalles, Guardar y Libreta juntos, en la misma altura y c
 Evolution 13 (27732): Año muestra sólo la meta anual, primero el anillo y horas computables, después previsión, tiempo restante y estado. Los cuatro apartados personales se trasladan a Más. Incluye la barra de Registrar de Evolution 12 y el actualizador seguro.
 
 Evolution 14 (27733): meta anual desplegada en Año en ambos modos. Sin acceso duplicado en Resumen. Completa conserva todos sus bloques de información. Enlaces antiguos a Meta abren Datos > Año.
+
+Evolution 15 (27734): restauraciones verificadas con reversión si falla una escritura, copia previa visible y protección de copias ante falta de espacio. Copias internas y respaldo del navegador se actualizan tras guardar. Estado de sincronización sin contradicción. Barra Registrar rotulada y pulido de controles existentes.
