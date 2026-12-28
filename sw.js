@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-18-27737";
-const CACHE = "mi-servicio-v27737";
+const BUILD = "V277-Evolution-19-27738";
+const CACHE = "mi-servicio-v27738";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./seguridad-v277-e15.js": "0ca56de829ab1d8b2a62120e79d5e3c6d4f0d3cbb0696ae9d63b016f68aa3786",
@@ -25,7 +25,7 @@ const CODIGO = {
   "./solidez-v277-e15.js": "348ea410ac6ee9d06d2d75132b775f209bfaccbd846af336f0b177825b7a5128",
   "./simple-v277-e18.js": "faeb09661954a4f4f81467d3b90f4d5a0dbee722c93574aaeec3feb2deab3271",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e18.css": "ee1e69ac4adc630787993936c5cb87dc2f4dd63d3b3d14f0934caec52990bb83",
+  "./styles-v277-e19.css": "c548d5ce4e4f3e425448662aaf1f143efdaa45acfb1fabf7a0d445e8e03417e5",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e18.js": "5bec162b636635b8989b77c4a6f21db9d38f5f1fa97868586b2d8d7701b79cb6",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -69,7 +69,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e18.css",
+  "./styles-v277-e19.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
