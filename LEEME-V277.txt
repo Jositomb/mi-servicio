@@ -852,3 +852,11 @@ EVOLUTION 23 · ESSENCE (27742)
 - Marca persistente de cambios locales, rescate de cambios por timestamp anterior, protección previa y escritura verificada de descargas de OneDrive.
 - Botón Guardar inactivo con cero minutos y protección de doble pulsación.
 - No se cambia el formato o las claves de datos, ni se borra almacenamiento.
+
+
+EVOLUTION 24 · MES A MES (27743)
+- Datos > Mes: solo tabla mensual, colores por actividad, iconos lineales, total en verde, mes actual destacado.
+- Meses sin repetir el año; selector del año de servicio con actividad histórica.
+- Compartir y exportar se conserva en Datos > Más con selección de mes.
+- Se retiran de la interfaz mensual detalle, comparación, revisión y navegación redundantes.
+- Sin cambios en los cálculos, almacenamiento o formato de datos.

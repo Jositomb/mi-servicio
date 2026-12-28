@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e23.css">
+    <link rel="stylesheet" href="./styles-v277-e24.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-23-27742">
+<meta name="mi-servicio-build" content="V277-Evolution-24-27743">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -658,14 +658,14 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
     </div><div id="e08Mensual">
                 <section id="e20Meses" class="e20-meses" aria-labelledby="e20MesesTitulo">
                   <div class="e20-meses-cab">
-                    <div><h2 id="e20MesesTitulo">Mes a mes</h2><p id="e20MesesPeriodo"></p></div>
-                    <label class="mes-selector-v260 e20-elegir-mes"><span aria-hidden="true">▦</span><input id="mesResumenV143" type="month" aria-label="Elegir mes y año de servicio"></label>
+                    <div><h2 id="e20MesesTitulo">Mes a mes</h2><label class="e24-anio"><select id="e24AnioServicio" aria-label="Año de servicio"></select></label></div>
                   </div>
                   <table id="e20TablaMeses" class="e20-tabla" aria-label="Horas registradas por mes y actividad">
                     <thead></thead><tbody></tbody>
                   </table>
                   <p id="e20MesesVacio" hidden>No hay meses transcurridos en este año de servicio.</p>
                 </section>
+                <div id="e24DetalleRetirado" hidden inert aria-hidden="true">
                 <div class="v143-rm-head" id="e20MesDetalle">
                     <div>
                         <small>DETALLE DEL MES</small>
@@ -690,9 +690,14 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                 <div class="v143-rm-dist" data-v143-dist></div>
                 <p class="v143-rm-mensaje" data-v143-mensaje></p>
                 </details>
-            <div id="e11MesAcciones"><button id="e09AbrirRevision" type="button" class="evo-acceso e09-revisar" data-bt-no><span>Revisar mes</span><span aria-hidden="true">›</span></button><div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div></div></div></article>
+            <div id="e11MesAcciones"><button id="e09AbrirRevision" type="button" class="evo-acceso e09-revisar" data-bt-no><span>Revisar mes</span><span aria-hidden="true">›</span></button></div></div></div></article>
             </section>
 
+            <section id="e24Compartir" class="tarjeta mas-oculta-v27713" aria-label="Compartir y exportar">
+                <label class="e24-exportar-mes" for="mesResumenV143">Mes del informe</label>
+                <input id="mesResumenV143" type="month" class="campo" aria-label="Mes del informe">
+                <div class="compartir-mes-v260"><button id="compartirMesV260" class="boton-secundario" type="button">↗ Compartir resumen</button><button id="csvMesV264" class="boton-secundario" type="button">⇩ Exportar mes (CSV)</button><p id="estadoCompartirV260" role="status"></p><textarea id="textoCompartirV260" readonly hidden aria-label="Resumen mensual para copiar" rows="7"></textarea></div>
+            </section>
             <button type="button" id="evoAnalisisE07" class="evo-acceso e07-disclosure" aria-expanded="false" aria-controls="insightsV27689 seccionAnillosV269 semanaVisualV193" data-bt-no hidden>Semana, anillos y análisis <span aria-hidden="true">⌄</span></button>
             <details class="stats-accordion-v183" id="statsPeriodoV183">
                 <summary>
@@ -1063,13 +1068,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./planificacion-v277-e23.js" defer></script>
 <script src="./seguridad-v277-e15.js" defer></script>
 <script src="./solidez-v277-e15.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e23.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e24.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e23.js" defer></script>
 
-<script src="./evolucion-v277-e18.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e21.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e18.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e22.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e15.js" defer></script><script id="swRegistroV189">
+<script src="./evolucion-v277-e18.js" defer></script><script src="./cierre-v277-e10.js" defer></script><script src="./simple-v277-e21.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e18.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e24.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e15.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);

@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-23-27742";
-const CACHE = "mi-servicio-v27742";
+const BUILD = "V277-Evolution-24-27743";
+const CACHE = "mi-servicio-v27743";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
@@ -11,7 +11,7 @@ const CODIGO = {
   "./evolucion-v277-e18.js": "210d9768e1636517b6eed1f156caa7005dd124a7047f600bc4069e3071cd7518",
   "./rendimiento-v277.js": "3a9abfc2a836f5cbe9038c927b817772fe57e4202b8af0c36918339c91ec7a21",
   "./plan-inteligente-v277.js": "103a5eb12158a29f57d68cce9721b79100acaaa2d345a889a23d94515d695591",
-  "./app-v277-e23.js": "dc3077af7c2b9ae6266bf02084d5dc07640cd4d93f60aa1e593c5c63e1100567",
+  "./app-v277-e24.js": "7ddb23523af0cb0ec981dc337afe0bedeb8543a0b3d9b755aab91506b4fc464f",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -27,9 +27,9 @@ const CODIGO = {
   "./solidez-v277-e15.js": "348ea410ac6ee9d06d2d75132b775f209bfaccbd846af336f0b177825b7a5128",
   "./simple-v277-e21.js": "802ac68d43d28b676c66b033341a76a8f06c4dc867462f60eb767e0aa4073800",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e23.css": "348f7a0f3c50d0b33dceafc0fe368b2063f0f2119748bb8b26db722f8efca00e",
+  "./styles-v277-e24.css": "2b26ebc6cee57b212fb765cad97966baec8440a990afe3548203b3a2522a516c",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e22.js": "602a527b0181617b5a4fe2d371599087007687bfa006dbcab0fca984ab0d9a9d",
+  "./v277-e24.js": "fb7f605a663d0ebec31c099f4b73151431dc2e207876a8cd1cd230fc55366633",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -49,7 +49,7 @@ const APP_SHELL = [
   "./escena-registrar-v260.webp",
   "./index.html",
   "./",
-  "./app-v277-e23.js",
+  "./app-v277-e24.js",
   "./solidez-v277-e15.js",
   "./config-v260.js",
   "./estadisticas-render-v260.js",
@@ -67,11 +67,11 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e18.js",
   "./v268.js",
-  "./v277-e22.js",
+  "./v277-e24.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e23.css",
+  "./styles-v277-e24.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
