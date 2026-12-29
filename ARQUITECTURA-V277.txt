@@ -23,7 +23,7 @@ Para quien (o que asistente) continue el proyecto. Se genera a partir de los arc
    historial-render-v262.js              17 KB  defer
    historial-edicion-v260.js              5 KB  defer
    estadisticas-render-v260.js           12 KB  defer
-   registrar-v260.js                     19 KB  defer
+   registrar-v277-e26.js                     19 KB  defer
    planificacion-v260.js                 35 KB  defer
    solidez-v266.js                       12 KB  defer
    app-v276.js                          299 KB  defer

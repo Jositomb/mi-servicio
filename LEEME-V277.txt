@@ -1,4 +1,4 @@
-MI SERVICIO · ESSENCE PURE · V277-Evolution-25-27744
-Sube todos los archivos de este ZIP directamente a la raíz del repositorio GitHub Pages, reemplazando los de igual nombre. No borres datos de Safari ni reinstales la app.
-Cambios: Semana en tabla, meta anual primero, iconos planos, calendario más compacto, restauraciones protegidas ante sincronización y comprobación adicional de OneDrive cuando falta ETag.
-Se conservan los datos, formato de copias, personajes y opciones gráficas de Inicio.
+MI SERVICIO · HARMONY · V277-Evolution-26-27745
+Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines los datos de Safari ni reinstales la app.
+Se conservan los nueve estilos gráficos, los personajes originales, los colores y los datos. Mejoras en mosaico pastel, barras, tablas semanales y mensuales, meta anual, controles, navegación y confirmación de guardado.
+Los cambios en datos se verifican y marcan pendientes de sincronización antes de guardar. Los borradores no se borran por un registro rápido independiente. Sin nuevas acciones.
