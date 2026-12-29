@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-29-27748";
-const CACHE = "mi-servicio-v27748";
+const BUILD = "V277-Evolution-30-27749";
+const CACHE = "mi-servicio-v27749";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
@@ -21,15 +21,15 @@ const CODIGO = {
   "./historial-v262.js": "74149a065f9546991970eb9f87e2ac44235405e2d82a8ebe46dbc799c2b0c7f0",
   "./legacy-bridge-v260.js": "7a9f294149fecaa1bc9941ae6d87a97d47955de70b3a53e90b2258be6618f9c0",
   "./mejoras-v277-e06.js": "8d5c0ebd8fab9c01aabcc6075488e64eea7db4f4c4b7ac74d2d9c97029612503",
-  "./planificacion-v277-e23.js": "c052d509cde6eaa4f9b02d035e292bedc98672a73ae1c301df3fbd0fce6d9d90",
+  "./planificacion-v277-e30.js": "e8194dfe4c6866647c5fd44cc8eb740225a351e0ab42eb8c951bc0fd97be6592",
   "./registrar-ui-v277-e28.js": "24e0a2138ff21523ff5f53e3288b44b93dd5344b22b160419f764677a876a533",
   "./registrar-v277-e28.js": "2686c9cc2827f12f9636e03420dc38928dfb351e613b380b2e0ec33363b7da73",
   "./solidez-v277-e25.js": "299f08082c7418ceb2f65ea24edb60ebf7f7a65da133b030ea6543903b88d372",
   "./simple-v277-e27.js": "db148abf7ba7899c415a5c63476019ca6ddbc6f504ca2a8c07b4ed6e1fc36cb9",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e29.css": "9f767db81f70520991c935d558c22649b476cfeeb43d5e01e95b9c2c230f0c1b",
+  "./styles-v277-e30.css": "b65ee3739f4006a03b396a2dc2b56c7091eec9f28ca885b886e73aafd293b569",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e28.js": "ad7bcd5a72eb296c4b839a4ad1e1f84a3e4e5c31d2ed83c4818f7f9c05d820b4",
+  "./v277-e30.js": "fff85c63bf9893ba8e76b3072027ae4926cf37e552cac80fa99ce29641d9e9e5",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -60,18 +60,18 @@ const APP_SHELL = [
   "./historial-v262.js",
   "./legacy-bridge-v260.js",
   "./mejoras-v277-e06.js",
-  "./planificacion-v277-e23.js",
+  "./planificacion-v277-e30.js",
   "./registrar-ui-v277-e28.js",
   "./registrar-v277-e28.js",
   "./simple-v277-e27.js",
   "./v264-e03.js",
   "./v267-e18.js",
   "./v268.js",
-  "./v277-e28.js",
+  "./v277-e30.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e29.css",
+  "./styles-v277-e30.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",

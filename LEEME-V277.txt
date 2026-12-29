@@ -1,3 +1,3 @@
-MI SERVICIO · SERENA · V277-Evolution-29-27748
+MI SERVICIO · ZEN · V277-Evolution-30-27749
 Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines datos de Safari ni reinstales la app.
-Registrar ahora tiene una superficie continua, sin tarjetas alrededor de actividad, fecha, tiempo ni cronómetro. Los mismos controles y la escena original se mantienen. La imagen se integra en el flujo, reservando espacio para los tres botones inferiores; si el dispositivo es pequeño se puede desplazar la pantalla. Las opciones de escena, mano izquierda, modo oscuro y formulario se conservan. No se modifican cálculos, registros, copias, sincronización ni validación.
+Zen armoniza Plan, Historial, Datos, Ajustes y ventanas emergentes: menos cajas, separadores ligeros, cifras de color y botones coherentes. Inicio conserva sus escenas y Registrar conserva Serena. No se añaden acciones ni se ocultan opciones. El calendario calcula los minutos visibles por fecha una sola vez por render, y se retira código inactivo de la sugerencia antigua. Copias, sincronización y almacenamiento conservan sus mecanismos.
