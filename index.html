@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e26.css">
+    <link rel="stylesheet" href="./styles-v277-e27.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-26-27745">
+<meta name="mi-servicio-build" content="V277-Evolution-27-27746">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -265,9 +265,9 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
                             <p class="etiqueta">
                                 Meta del mes
                             </p>
-                            <p id="valorObjetivo" class="valor-secundario">0 h</p><span id="e18ObjetivoTotal" class="e18-objetivo-total"></span>
+                            <p id="valorObjetivo" class="valor-secundario" hidden aria-hidden="true">0 h</p><span id="e18ObjetivoTotal" class="e18-objetivo-total"></span>
                         </div>
-                        <strong id="porcentajeObjetivo" class="porcentaje">
+                        <strong id="porcentajeObjetivo" class="porcentaje" hidden aria-hidden="true">
                             0%
                         </strong>
                     </div>
@@ -1044,13 +1044,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./planificacion-v277-e23.js" defer></script>
 <script src="./seguridad-v277-e26.js" defer></script>
 <script src="./solidez-v277-e25.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e26.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e27.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
 <script src="./visual-v260.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e26.js" defer></script>
 
-<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e21.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e18.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e25.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e15.js" defer></script><script id="swRegistroV189">
+<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e27.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e18.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e27.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e15.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);
@@ -1262,7 +1262,6 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="apariencia-cuerpo-v201">
 <fieldset class="selector-grafico-v260 grafico-inicio-e05"><legend class="titulo-campo">Gráfico de Inicio</legend><div id="estilosGraficoInicioV260" class="estilos-grafico-v260" role="group" aria-label="Elegir estilo del gráfico de Inicio"></div><p id="estadoEstiloGraficoV260" role="status">Se guarda al elegirlo en este dispositivo.</p><button id="verGraficoInicioE05" hidden inert data-e18-retirado type="button" class="boton-secundario" data-bt-no>Ver diseño en Inicio ›</button></fieldset>
 <fieldset class="selector-grafico-v260 evo-preferencia" data-e18-retirado hidden inert><legend class="titulo-campo">Experiencia de uso</legend><div class="segmento-v264" id="evoModo" role="group" aria-label="Experiencia de uso"><button type="button" data-evo-modo="clara" aria-pressed="true">Clara</button><button type="button" data-evo-modo="completo" aria-pressed="false">Completa</button></div><p id="evoModoInfo" class="texto-secundario">Clara: un resumen principal y detalles a un toque.</p></fieldset>
-<fieldset class="selector-grafico-v260 estacion-viva-v27628" data-e18-retirado hidden inert><legend class="titulo-campo">Fondo vivo de estación</legend><div class="segmento-v264" id="estacionVivaV27628" role="group" aria-label="Fondo vivo de estación"><button type="button" data-est-v27628="si" aria-pressed="true">Sí</button><button type="button" data-est-v27628="no" aria-pressed="false">No</button></div><p class="ayuda-fondo-clima-v260">Hojas en otoño, copos en invierno, flores en primavera y destellos en verano, detrás de los globos de Inicio.</p></fieldset>
 <fieldset class="selector-grafico-v260 recordatorio-v27631" data-e18-retirado hidden inert><legend class="titulo-campo">Recordatorio cálido por la tarde</legend><div class="segmento-v264" id="recordatorioV27631" role="group" aria-label="Recordatorio cálido por la tarde"><button type="button" data-rc-v27631="si" aria-pressed="true">Sí</button><button type="button" data-rc-v27631="no" aria-pressed="false">No</button></div><p class="ayuda-fondo-clima-v260">Entre las 18:00 y las 23:00, si hoy no has registrado nada, un aviso amable dentro de la app (sin notificaciones). Máximo uno cada dos horas.</p></fieldset>
 <fieldset class="selector-grafico-v260 aviso-cal-v27643" data-e18-retirado hidden inert><legend class="titulo-campo">Aviso con la app cerrada</legend><div class="ac-fila-v27643"><label for="acHoraV27643">Hora del aviso</label><input id="acHoraV27643" class="campo" type="time" value="21:30"></div><button type="button" id="acBotonV27643" class="boton-secundario">Añadir aviso diario a Calendario</button><p class="ayuda-fondo-clima-v260" id="acAyudaV27643">Crea un evento diario «¿Registraste hoy?» con alarma en la app Calendario de tu iPhone o iPad, que avisa aunque Mi Servicio esté cerrado. Calendario no sabe si ya registraste: se repite cada día y lo descartas con un toque. Para quitarlo, bórralo en Calendario.</p></fieldset>
 <fieldset class="selector-grafico-v260 gestos-v27633" data-e18-retirado hidden inert><legend class="titulo-campo">Gestos</legend><div class="segmento-v264" id="gestosV27633" role="group" aria-label="Gestos: pulsación larga y deslizar"><button type="button" data-gs-v27633="si" aria-pressed="true">Sí</button><button type="button" data-gs-v27633="no" aria-pressed="false">No</button></div><p class="ayuda-fondo-clima-v260">Mantén pulsado un globo de Inicio, una barra de actividad de Estadísticas o un filtro del Historial para registrar rápido esa actividad. Desliza de lado para pasar entre Inicio, Registrar, Historial y Estadísticas.</p></fieldset>
