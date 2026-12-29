@@ -1,5 +1,5 @@
-const BUILD = "V277-Evolution-30-27749";
-const CACHE = "mi-servicio-v27749";
+const BUILD = "V277-Evolution-31-27750";
+const CACHE = "mi-servicio-v27750";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
@@ -29,7 +29,7 @@ const CODIGO = {
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
   "./styles-v277-e30.css": "b65ee3739f4006a03b396a2dc2b56c7091eec9f28ca885b886e73aafd293b569",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e30.js": "fff85c63bf9893ba8e76b3072027ae4926cf37e552cac80fa99ce29641d9e9e5",
+  "./v277-e31.js": "ad7bcd5a72eb296c4b839a4ad1e1f84a3e4e5c31d2ed83c4818f7f9c05d820b4",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268.js": "deefe47f1e100136d1f4463860a15c5398a3ed04ffd8861a7ab2c0a5d6a7c87b",
@@ -67,7 +67,7 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e18.js",
   "./v268.js",
-  "./v277-e30.js",
+  "./v277-e31.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",

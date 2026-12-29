@@ -1,3 +1,3 @@
-MI SERVICIO · ZEN · V277-Evolution-30-27749
-Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines datos de Safari ni reinstales la app.
-Zen armoniza Plan, Historial, Datos, Ajustes y ventanas emergentes: menos cajas, separadores ligeros, cifras de color y botones coherentes. Inicio conserva sus escenas y Registrar conserva Serena. No se añaden acciones ni se ocultan opciones. El calendario calcula los minutos visibles por fecha una sola vez por render, y se retira código inactivo de la sugerencia antigua. Copias, sincronización y almacenamiento conservan sus mecanismos.
+MI SERVICIO · ZEN REPARADA · V277-Evolution-31-27750
+Sube todos los archivos directamente a la raíz del mismo repositorio GitHub Pages. No elimines datos de Safari ni reinstales la app. Si aparece la pantalla de rescate, guarda primero una copia de los datos y, cuando se publique la nueva versión, pulsa Reparar y volver a abrir.
+Se restaura la compatibilidad de arranque del módulo V277 que en Evolution 30 hacía referencia a ayDatos sin definición. Se conserva íntegro el script de Evolution 29, los estilos Zen y el nuevo cálculo del calendario de Evolution 30. No cambia el almacenamiento, las copias ni la sincronización.
