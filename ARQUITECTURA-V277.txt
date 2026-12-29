@@ -1,3 +1,4 @@
+Evolution 33 (27752): cambios de presentación acotados, barra proporcional decorativa por mes sin datos duplicados ni acciones nuevas, reutilización de los cálculos existentes.
 Evolution 32 (27751): navegación sin transición, 15 cuerpos inalcanzables retirados con API conservada, búsqueda relativa actualizada al cambiar de día, SHA-256 de HTML y reparación acotada al proyecto. Ver LEEME-V277.txt.
 
 Evolution 06 (27724): app-v277-e06.js, mejoras-v277-e06.js, v277-e06.js, styles-v277-e06.css, index.html, sw.js.

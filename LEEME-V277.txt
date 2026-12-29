@@ -1,4 +1,6 @@
-MI SERVICIO · SOLIDEZ · V277-Evolution-32-27751
+MI SERVICIO · ESENCIA · V277-Evolution-33-27752
 Sube el contenido del ZIP directamente a la raíz del mismo repositorio GitHub Pages. Haz una copia de seguridad antes de actualizar. No borres datos de Safari ni reinstales la app.
 Navegación directa: retiradas las transiciones superpuestas V167, V193, V268, V27627, V27692 y V27694. No se oculta la pestaña que ya está seleccionada, no se reescriben los textos idénticos y no se funden las cifras. Se conservan las escenas, personajes y las celebraciones reales. Búsqueda relativa invalida su caché al cambiar el día.
 Limpieza conservadora: se elimina el cuerpo inalcanzable de 15 funciones retiradas, manteniendo sus nombres y API. Se preserva ayDatos. Las copias, sincronización y almacenamiento conservan sus módulos. Reparar limita la limpieza al servicio y cachés de Mi Servicio. La actualización verifica también el SHA-256 del HTML y no intercepta rutas de otros proyectos.
+
+Esencia: reparto mensual a todo el ancho, colores de las actividades, cifras únicas, prioridad de la meta anual y pulido de controles. No cambia el almacenamiento, los registros, el calendario ni la sincronización.
