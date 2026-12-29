@@ -1,3 +1,3 @@
-MI SERVICIO · ELEGANCE · V277-Evolution-28-27747
-Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines los datos de Safari ni reinstales la app.
-Se conservan Cielo, el Mosaico, los nueve estilos y todos los personajes. Retoques de coherencia y accesibilidad, sugerencias de duración solo con el contador vacío y basadas en registros anteriores, sin consultas periódicas. Animaciones breves tras guardar; las cifras permanecen exactas al volver a Inicio. Borrador vinculado al ID del registro para no recuperarlo como pendiente tras un guardado confirmado. No hay nuevas opciones, pestañas ni cambios en el formato de los registros.
+MI SERVICIO · SERENA · V277-Evolution-29-27748
+Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines datos de Safari ni reinstales la app.
+Registrar ahora tiene una superficie continua, sin tarjetas alrededor de actividad, fecha, tiempo ni cronómetro. Los mismos controles y la escena original se mantienen. La imagen se integra en el flujo, reservando espacio para los tres botones inferiores; si el dispositivo es pequeño se puede desplazar la pantalla. Las opciones de escena, mano izquierda, modo oscuro y formulario se conservan. No se modifican cálculos, registros, copias, sincronización ni validación.

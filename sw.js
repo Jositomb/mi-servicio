@@ -1,11 +1,11 @@
-const BUILD = "V277-Evolution-28-27747";
-const CACHE = "mi-servicio-v27747";
+const BUILD = "V277-Evolution-29-27748";
+const CACHE = "mi-servicio-v27748";
 const CACHE_PREFIX = "mi-servicio-";
 const CODIGO = {
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
   "./personaje-pantera-v277-e22.png": "b7fcc148a290737fcfccfdde1f5eaf9f955e4cf3d949be5cbc6fd97f4007e48d",
   "./seguridad-v277-e26.js": "049a58b4f1c7fceb0cad3febb26e82eb9f60af5964441a95c14ddcb186e89cf8",
-  "./barra-registro-v277-e15.js": "ff72b84a109a443509cfce020057bd773a0a61f392884d0fb6d0abaeea669de0",
+  "./barra-registro-v277-e29.js": "70b9daa29c7a1964900a69ab18cf8c6254a38344964b0fca5b047a4ddd49d6ca",
   "./claridad-v277-e15.js": "44118775f23c9bd73c6180c0854bf6b7a4ca4411627fcba6946155b934ee045b",
   "./cierre-v277-e25.js": "96c004422681b803d576d1e5bfbe6dc3f4cbecaa3b1c3252792bbc268c919fc4",
   "./evolucion-v277-e26.js": "d18d9c567aa452375be651aa19c46abaa032315545587ec8df8baf570f2f0695",
@@ -27,7 +27,7 @@ const CODIGO = {
   "./solidez-v277-e25.js": "299f08082c7418ceb2f65ea24edb60ebf7f7a65da133b030ea6543903b88d372",
   "./simple-v277-e27.js": "db148abf7ba7899c415a5c63476019ca6ddbc6f504ca2a8c07b4ed6e1fc36cb9",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e28.css": "3a51acfc688b89df722a4f1d28070a191736d54d6eda5be748c0d4a0069bfb24",
+  "./styles-v277-e29.css": "9f767db81f70520991c935d558c22649b476cfeeb43d5e01e95b9c2c230f0c1b",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e28.js": "ad7bcd5a72eb296c4b839a4ad1e1f84a3e4e5c31d2ed83c4818f7f9c05d820b4",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -39,7 +39,7 @@ const CODIGO = {
 };
 const APP_SHELL = [
   "./seguridad-v277-e26.js",
-  "./barra-registro-v277-e15.js",
+  "./barra-registro-v277-e29.js",
   "./claridad-v277-e15.js",
   "./cierre-v277-e25.js",
   "./evolucion-v277-e26.js",
@@ -71,7 +71,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e28.css",
+  "./styles-v277-e29.css",
   "./tiempo-v262.js",
   "./visual-v260.js",
   "./manifest.webmanifest",
