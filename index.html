@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e30.css">
+    <link rel="stylesheet" href="./styles-v277-e32.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-31-27750">
+<meta name="mi-servicio-build" content="V277-Evolution-32-27751">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -1044,13 +1044,13 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./planificacion-v277-e30.js" defer></script>
 <script src="./seguridad-v277-e26.js" defer></script>
 <script src="./solidez-v277-e25.js" defer></script>
-<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e28.js" defer></script>
+<script src="./rendimiento-v277.js" defer></script><script src="./app-v277-e32.js" defer></script>
 <script src="./eventos-calendario-v263.js" defer></script>
-<script src="./visual-v260.js" defer></script>
+<script src="./visual-v277-e32.js" defer></script>
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e28.js" defer></script>
 
-<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e27.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e18.js" defer></script><script src="./v268.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e31.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e29.js" defer></script><script id="swRegistroV189">
+<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e27.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e32.js" defer></script><script src="./v268-e32.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e32.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e29.js" defer></script><script id="swRegistroV189">
 if ("serviceWorker" in navigator) {
   let registroApp;
   const teniaControlador=Boolean(navigator.serviceWorker.controller);
@@ -1520,15 +1520,15 @@ document.addEventListener("DOMContentLoaded", () => {
       var e="";try{var l=JSON.parse(localStorage.getItem("miServicio.erroresV273")||"[]");if(l&&l.length){var u=l[0];e=String((u&&(u.m||u.mensaje||u.msg))||JSON.stringify(u)).slice(0,160);}}catch(x){}
       var d=document.createElement("div");d.id="rescateV27680Caja";
       d.setAttribute("style","position:fixed;inset:0;z-index:2147483647;background:#f2f2f7;color:#111;display:flex;align-items:center;justify-content:center;padding:24px;font:16px -apple-system,system-ui,sans-serif");
-      d.innerHTML='<div style="max-width:380px;text-align:center"><div style="font-size:44px">🛠️</div><h2 style="margin:8px 0">Mi Servicio no ha arrancado bien</h2><p style="line-height:1.4;color:#444">Tus registros siguen guardados en este dispositivo. Suele pasar justo después de actualizar, cuando se mezclan archivos de dos versiones.</p><button id="rescateReparar" style="width:100%;margin:10px 0 6px;padding:14px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:700 17px -apple-system,system-ui,sans-serif">Reparar y volver a abrir</button><button id="rescateDatos" style="width:100%;padding:12px;border:0;border-radius:14px;background:#e5e5ea;color:#0a84ff;font:600 16px -apple-system,system-ui,sans-serif">Guardar copia de mis datos primero</button><button id="rescateRecargar" style="width:100%;padding:12px;border:0;background:transparent;color:#0a84ff;font:600 16px -apple-system,system-ui,sans-serif">Solo recargar</button><p style="font-size:12px;color:#777;margin-top:10px">Reparar borra solo los archivos guardados de la aplicación (caché), no tus registros.'+(e?"<br>Error: "+e.replace(/[<>&]/g,""):"")+'</p></div>';
+      d.innerHTML='<div style="max-width:380px;text-align:center"><div style="font-size:44px">🛠️</div><h2 style="margin:8px 0">Mi Servicio no ha arrancado bien</h2><p style="line-height:1.4;color:#444">Se ha producido un error al iniciar. Antes de reparar, guarda una copia de tus registros. Puede deberse a una actualización incompleta o a un fallo del código.</p><button id="rescateReparar" style="width:100%;margin:10px 0 6px;padding:14px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:700 17px -apple-system,system-ui,sans-serif">Reparar y volver a abrir</button><button id="rescateDatos" style="width:100%;padding:12px;border:0;border-radius:14px;background:#e5e5ea;color:#0a84ff;font:600 16px -apple-system,system-ui,sans-serif">Guardar copia de mis datos primero</button><button id="rescateRecargar" style="width:100%;padding:12px;border:0;background:transparent;color:#0a84ff;font:600 16px -apple-system,system-ui,sans-serif">Solo recargar</button><p style="font-size:12px;color:#777;margin-top:10px">Reparar borra solo los archivos guardados de la aplicación (caché), no tus registros.'+(e?"<br>Error: "+e.replace(/[<>&]/g,""):"")+'</p></div>';
       document.body.appendChild(d);
       document.getElementById("rescateDatos").onclick=function(){try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("miServicio")===0)d[k]=localStorage.getItem(k);}var pj=function(k){try{return JSON.parse(d[k]);}catch(e){return null;}};var c={formato:"mi-servicio-backup",version:3,exportadoEn:new Date().toISOString(),registros:pj("miServicio.registros")||[],preferencias:pj("miServicio.preferencias")||{},agendaSalidas:pj("miServicio.agendaSalidas")||[],ajustesLocales:{},clavesCompletas:d,origen:"rescate"};Object.keys(d).forEach(function(k){if(["miServicio.registros","miServicio.preferencias","miServicio.agendaSalidas"].indexOf(k)<0)c.ajustesLocales[k]=d[k];});var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:"application/json"}));a.download="MiServicio_rescate_"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();this.textContent="Copia guardada ✔︎";}catch(x){this.textContent="No se pudo: abre recuperar.html";}};
       document.getElementById("rescateRecargar").onclick=function(){location.reload();};
       document.getElementById("rescateReparar").onclick=function(){
         var t=this;t.textContent="Reparando…";t.disabled=true;
         var p=[];
-        try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}));}catch(x){}
-        try{if(window.caches&&caches.keys)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n);}));}));}catch(x){}
+        try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.filter(function(x){return x.scope===new URL("./",location.href).href;}).map(function(x){return x.unregister();}));}));}catch(x){}
+        try{if(window.caches&&caches.keys)p.push(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf("mi-servicio-")===0||n==="ms-estado-actualizacion";}).map(function(n){return caches.delete(n);}));}));}catch(x){}
         Promise.all(p).catch(function(){}).then(function(){location.replace(location.pathname+"?r="+Date.now());});
       };
     }catch(x){}

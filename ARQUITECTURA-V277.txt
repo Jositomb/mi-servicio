@@ -1,3 +1,5 @@
+Evolution 32 (27751): navegación sin transición, 15 cuerpos inalcanzables retirados con API conservada, búsqueda relativa actualizada al cambiar de día, SHA-256 de HTML y reparación acotada al proyecto. Ver LEEME-V277.txt.
+
 Evolution 06 (27724): app-v277-e06.js, mejoras-v277-e06.js, v277-e06.js, styles-v277-e06.css, index.html, sw.js.
 periodoComparacionE06 determina cortes de fecha; comparacionDatosE06 permite reutilizar los datos en Resumen y comparador. resumenMesV143 conserva su comportamiento por defecto y acepta un límite de día opcional. pintarRitmoE06 aplica escala común sin mutar registros y omite repintado cuando no hay cambios. El comparador interanual legado no se instala cuando existe el control nuevo.
 No se añaden claves de almacenamiento ni se altera la lógica de meta anual o la sincronización.
@@ -28,13 +30,13 @@ Para quien (o que asistente) continue el proyecto. Se genera a partir de los arc
    solidez-v266.js                       12 KB  defer
    app-v276.js                          299 KB  defer
    eventos-calendario-v263.js            35 KB  defer
-   visual-v260.js                         3 KB  defer
+   visual-v277-e32.js                         3 KB  defer
    mejoras-v260.js                        4 KB  defer
    registrar-ui-v260.js                  38 KB  defer
    simple-v260.js                         1 KB  defer
    v264.js                               15 KB  defer
    v267.js                               47 KB  defer
-   v268.js                               11 KB  defer
+   v268-e32.js                               11 KB  defer
    v276.js                               33 KB  defer
    tiempo-v262.js                         3 KB  module
    legacy-bridge-v260.js                  0 KB  module

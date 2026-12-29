@@ -1,3 +1,4 @@
-MI SERVICIO · ZEN REPARADA · V277-Evolution-31-27750
-Sube todos los archivos directamente a la raíz del mismo repositorio GitHub Pages. No elimines datos de Safari ni reinstales la app. Si aparece la pantalla de rescate, guarda primero una copia de los datos y, cuando se publique la nueva versión, pulsa Reparar y volver a abrir.
-Se restaura la compatibilidad de arranque del módulo V277 que en Evolution 30 hacía referencia a ayDatos sin definición. Se conserva íntegro el script de Evolution 29, los estilos Zen y el nuevo cálculo del calendario de Evolution 30. No cambia el almacenamiento, las copias ni la sincronización.
+MI SERVICIO · SOLIDEZ · V277-Evolution-32-27751
+Sube el contenido del ZIP directamente a la raíz del mismo repositorio GitHub Pages. Haz una copia de seguridad antes de actualizar. No borres datos de Safari ni reinstales la app.
+Navegación directa: retiradas las transiciones superpuestas V167, V193, V268, V27627, V27692 y V27694. No se oculta la pestaña que ya está seleccionada, no se reescriben los textos idénticos y no se funden las cifras. Se conservan las escenas, personajes y las celebraciones reales. Búsqueda relativa invalida su caché al cambiar el día.
+Limpieza conservadora: se elimina el cuerpo inalcanzable de 15 funciones retiradas, manteniendo sus nombres y API. Se preserva ayDatos. Las copias, sincronización y almacenamiento conservan sus módulos. Reparar limita la limpieza al servicio y cachés de Mi Servicio. La actualización verifica también el SHA-256 del HTML y no intercepta rutas de otros proyectos.
