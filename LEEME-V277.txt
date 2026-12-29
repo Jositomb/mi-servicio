@@ -1,3 +1,3 @@
-MI SERVICIO · CIELO · V277-Evolution-27-27746
+MI SERVICIO · ELEGANCE · V277-Evolution-28-27747
 Sube todos los archivos del ZIP directamente a la raíz del mismo repositorio GitHub Pages. No elimines los datos de Safari ni reinstales la app.
-Inicio es una escena continua con el fondo meteorológico real, sin partículas de estación, plataforma de cristal ni fondos separados del gráfico y del personaje. La meta de referencia sigue visible; no se repiten las horas ni el porcentaje. Se conserva el aviso de cómputo/excedente cuando es necesario. El Mosaico, los nueve estilos, los personajes originales y los datos permanecen.
+Se conservan Cielo, el Mosaico, los nueve estilos y todos los personajes. Retoques de coherencia y accesibilidad, sugerencias de duración solo con el contador vacío y basadas en registros anteriores, sin consultas periódicas. Animaciones breves tras guardar; las cifras permanecen exactas al volver a Inicio. Borrador vinculado al ID del registro para no recuperarlo como pendiente tras un guardado confirmado. No hay nuevas opciones, pestañas ni cambios en el formato de los registros.
