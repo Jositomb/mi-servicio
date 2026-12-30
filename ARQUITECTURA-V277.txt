@@ -1,3 +1,4 @@
+Evolution 34 (27753): presentación de sincronización centralizada, estado pendiente prioritario, mensajes de objetivo contextuales, consolidación de CSS.
 Evolution 33 (27752): cambios de presentación acotados, barra proporcional decorativa por mes sin datos duplicados ni acciones nuevas, reutilización de los cálculos existentes.
 Evolution 32 (27751): navegación sin transición, 15 cuerpos inalcanzables retirados con API conservada, búsqueda relativa actualizada al cambiar de día, SHA-256 de HTML y reparación acotada al proyecto. Ver LEEME-V277.txt.
 
