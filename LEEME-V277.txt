@@ -1,4 +1,4 @@
-MI SERVICIO · ARMONÍA · V277-Evolution-34-27753
+MI SERVICIO · PERFILES · V277-Evolution-35-27754
 Sube el contenido del ZIP directamente a la raíz del mismo repositorio GitHub Pages. Haz una copia de seguridad antes de actualizar. No borres datos de Safari ni reinstales la app.
 Navegación directa: retiradas las transiciones superpuestas V167, V193, V268, V27627, V27692 y V27694. No se oculta la pestaña que ya está seleccionada, no se reescriben los textos idénticos y no se funden las cifras. Se conservan las escenas, personajes y las celebraciones reales. Búsqueda relativa invalida su caché al cambiar el día.
 Limpieza conservadora: se elimina el cuerpo inalcanzable de 15 funciones retiradas, manteniendo sus nombres y API. Se preserva ayDatos. Las copias, sincronización y almacenamiento conservan sus módulos. Reparar limita la limpieza al servicio y cachés de Mi Servicio. La actualización verifica también el SHA-256 del HTML y no intercepta rutas de otros proyectos.
@@ -6,3 +6,6 @@ Limpieza conservadora: se elimina el cuerpo inalcanzable de 15 funciones retirad
 Esencia: reparto mensual a todo el ancho, colores de las actividades, cifras únicas, prioridad de la meta anual y pulido de controles. No cambia el almacenamiento, los registros, el calendario ni la sincronización.
 
 Armonía: un único indicador de sincronización, avisos útiles y personalización más limpia. No se toca el motor de guardado y sincronización. Eliminadas reglas CSS idénticas repetidas (sin alterar su última aparición).
+
+Perfiles: regular 50 h, auxiliar 30 h, auxiliar 15 h y publicador sin meta. Conserva los objetivos históricos y la compatibilidad con las copias anteriores. No se alteran automáticamente las preferencias guardadas.
+Publicación: descomprime el ZIP y sube TODOS los archivos directamente a la raíz del mismo repositorio (no subas el ZIP ni la carpeta); confirma el commit y espera a que GitHub Pages complete el despliegue. Comprueba en Diagnóstico la versión publicada V277-Evolution-35-27754. No borres la app ni los datos de Safari.
