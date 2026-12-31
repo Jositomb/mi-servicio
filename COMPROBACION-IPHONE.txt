@@ -220,3 +220,5 @@ Evolution 39: revisar Inicio en claro/oscuro y con los personajes elegidos, Dato
 Evolution 42: comprobar los cinco lienzos en modo claro y oscuro, globos y corazones (cifras legibles), Registrar (selector y edición), Plan (marcas reales), Datos (barras y meta anual), Ajustes y navegación sin conexión. Validar en ambos dispositivos Estable. No borrar datos ni reinstalar.
 
 Evolution 43: comprobar cabecera, navegación y fondos en todas las pestañas, selección de actividad/fecha, Hoy y día seleccionado, filtros activos, meses abiertos y cerrados, Datos y Ajustes. Comprobar modo claro y oscuro.
+
+Evolution 44: Inicio en claro y oscuro, fecha, próximo evento y actividad de hoy sin caja exterior, no desbordamiento horizontal, acciones accesibles, aviso pendiente y modos de gráfico, tiempo y personaje conservados.
