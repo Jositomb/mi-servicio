@@ -1,9 +1,9 @@
-const BUILD = "V277-Evolution-37-27756";
-const CACHE = "mi-servicio-v27756-beta";
+const BUILD = "V277-Evolution-38-27757";
+const CACHE = "mi-servicio-v27757-beta";
 const CACHE_PREFIX = "mi-servicio-";
 const HTML_PUBLICADO = "./index-beta.html";
 const CODIGO = {
-  "./index.html": "d5686b3e08b179c78aa020d0f8e63952950e3d17290d07f7179f86ce779eee8f",
+  "./index.html": "3a3fb10cbbe8d6d3cb24ef360c71a3a78054b015e31cf7943ba622fcea1cd89f",
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
   "./personaje-pantera-v277-e22.png": "b7fcc148a290737fcfccfdde1f5eaf9f955e4cf3d949be5cbc6fd97f4007e48d",
   "./seguridad-v277-e26.js": "049a58b4f1c7fceb0cad3febb26e82eb9f60af5964441a95c14ddcb186e89cf8",
@@ -13,7 +13,7 @@ const CODIGO = {
   "./evolucion-v277-e26.js": "d18d9c567aa452375be651aa19c46abaa032315545587ec8df8baf570f2f0695",
   "./rendimiento-v277.js": "3a9abfc2a836f5cbe9038c927b817772fe57e4202b8af0c36918339c91ec7a21",
   "./plan-inteligente-v277.js": "103a5eb12158a29f57d68cce9721b79100acaaa2d345a889a23d94515d695591",
-  "./app-v277-e36.js": "7efd52dd2f0b4a3a0e4a7f7756a86c189e4b744b962bc2ac6b4f3dbf21582488",
+  "./app-v277-e38.js": "7efd9f5a8dc8ace0bc5a90cbc0444e81d25240077c3a0ec671f9dc65261370e3",
   "./config-v260.js": "2ef83ae552bfdf5e1e998fffe9f39f1cc6f999826b9229396280337ed5612b5d",
   "./estadisticas-render-v260.js": "d4b50491234def73bc1f3636c97c18c7c21fb8fd5e596cd5cbb82b5caa3d62e9",
   "./estadisticas-v260.js": "32989862e03bd33c2f2f0974355b569887283d1f21535995538ecd79912533bc",
@@ -31,7 +31,7 @@ const CODIGO = {
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
   "./styles-v277-e37.css": "45506aaf915d7c0f2ffeb0c37edbc13455e1f199fc57316393190fed43faddfd",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e37.js": "5a3e609baf64075a99275d0ae62b2d5ba7e849ff109a229245bdb7cbb9675950",
+  "./v277-e38.js": "cc09427895cf40df6dc1f54f476dcea1c2ff27717bcf270e938520d60b331feb",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268-e32.js": "d2c7507893db88b17ec9100d852a0bb990f7729f12cba2ad26e964c3ce9af8b4",
@@ -51,7 +51,7 @@ const APP_SHELL = [
   "./escena-registrar-v260.webp",
   "./index.html",
   "./",
-  "./app-v277-e36.js",
+  "./app-v277-e38.js",
   "./solidez-v277-e25.js",
   "./config-v260.js",
   "./estadisticas-render-v260.js",
@@ -69,7 +69,7 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e32.js",
   "./v268-e32.js",
-  "./v277-e37.js",
+  "./v277-e38.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
