@@ -214,3 +214,5 @@ V27717 (probar): en Plan, planifica 2 días (uno pasado sin registro, uno futuro
 V27718 (probar en iPhone): (1) Personalizar › Lista «Antes de salir» › Editar mi lista; planifica hoy una salida y comprueba el 🎒 arriba y que las marcas se conservan al cerrar y abrir; (2) Personalizar › Efecto de inclinación: activar, aceptar el permiso de movimiento y mover el teléfono en Inicio (comprobar fluidez y batería); (3) Orden de Datos › Resumen: subir/bajar tarjetas y mirar Datos; en iPad con modo oscuro también.
 
 Evolution 38: consultar versión publicada e instalada; cerrar y abrir Inicio, esperar, volver desde otra pestaña. Las horas y porcentajes de los globos deben coincidir desde la primera vista con los registros reales. Probar también el modo sin conexión. Ambos dispositivos siguen en Estable.
+
+Evolution 39: revisar Inicio en claro/oscuro y con los personajes elegidos, Datos > Año y Mes, las cinco categorías de Ajustes, cambiar perfil/avatar y guardar. Comprobar ambos canales Estable y las copias.
