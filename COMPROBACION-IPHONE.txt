@@ -222,3 +222,5 @@ Evolution 42: comprobar los cinco lienzos en modo claro y oscuro, globos y coraz
 Evolution 43: comprobar cabecera, navegación y fondos en todas las pestañas, selección de actividad/fecha, Hoy y día seleccionado, filtros activos, meses abiertos y cerrados, Datos y Ajustes. Comprobar modo claro y oscuro.
 
 Evolution 44: Inicio en claro y oscuro, fecha, próximo evento y actividad de hoy sin caja exterior, no desbordamiento horizontal, acciones accesibles, aviso pendiente y modos de gráfico, tiempo y personaje conservados.
+
+Evolution 45: revisar Inicio en todos los gráficos, meta mensual y excedentes, Plan y sus estados, Historial expandido, Datos semana/mes/año y las cinco categorías de Ajustes, en claro y oscuro.
