@@ -1,9 +1,9 @@
-const BUILD = "V277-Evolution-42-27761";
-const CACHE = "mi-servicio-v27761-beta";
+const BUILD = "V277-Evolution-43-27762";
+const CACHE = "mi-servicio-v27762-beta";
 const CACHE_PREFIX = "mi-servicio-";
 const HTML_PUBLICADO = "./index-beta.html";
 const CODIGO = {
-  "./index.html": "4aa0b742702f92d50a8a23e56968c9cb3fe23aab90a8df42c3258248172e65c9",
+  "./index.html": "911d72b79de01b958b457c0e8ebb36c3470bc6a62e6cb899caee8331ac7cde64",
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
   "./personaje-pantera-v277-e22.png": "b7fcc148a290737fcfccfdde1f5eaf9f955e4cf3d949be5cbc6fd97f4007e48d",
   "./seguridad-v277-e26.js": "049a58b4f1c7fceb0cad3febb26e82eb9f60af5964441a95c14ddcb186e89cf8",
@@ -29,7 +29,7 @@ const CODIGO = {
   "./solidez-v277-e25.js": "299f08082c7418ceb2f65ea24edb60ebf7f7a65da133b030ea6543903b88d372",
   "./simple-v277-e41.js": "364933cbb3c47b701c54715d5a5ea902a6d2a6ea8b68f0ad23949badecf39d7b",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e42.css": "81fd4e3df2db71f63b1a71a46dbdc1d21127003abe3588579c7ee8dc646adf90",
+  "./styles-v277-e43.css": "946403b993b6551b488936f55dcf7fe4e57a153d934aa410d026d18c3104d5c5",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
   "./v277-e41.js": "13fe2c047441daa9cf6b50b570dc50836ecba5c8488c61c493cb85abdc373078",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
@@ -73,7 +73,7 @@ const APP_SHELL = [
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e42.css",
+  "./styles-v277-e43.css",
   "./tiempo-v262.js",
   "./visual-v277-e32.js",
   "./manifest.webmanifest",

@@ -218,3 +218,5 @@ Evolution 38: consultar versión publicada e instalada; cerrar y abrir Inicio, e
 Evolution 39: revisar Inicio en claro/oscuro y con los personajes elegidos, Datos > Año y Mes, las cinco categorías de Ajustes, cambiar perfil/avatar y guardar. Comprobar ambos canales Estable y las copias.
 
 Evolution 42: comprobar los cinco lienzos en modo claro y oscuro, globos y corazones (cifras legibles), Registrar (selector y edición), Plan (marcas reales), Datos (barras y meta anual), Ajustes y navegación sin conexión. Validar en ambos dispositivos Estable. No borrar datos ni reinstalar.
+
+Evolution 43: comprobar cabecera, navegación y fondos en todas las pestañas, selección de actividad/fecha, Hoy y día seleccionado, filtros activos, meses abiertos y cerrados, Datos y Ajustes. Comprobar modo claro y oscuro.
