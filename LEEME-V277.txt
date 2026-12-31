@@ -1,4 +1,4 @@
-MI SERVICIO · ESTABLE · V277-Evolution-36-27755
+MI SERVICIO · ESTABLE · V277-Evolution-37-27756
 Sube el contenido del ZIP directamente a la raíz del mismo repositorio GitHub Pages. Haz una copia de seguridad antes de actualizar. No borres datos de Safari ni reinstales la app.
 Navegación directa: retiradas las transiciones superpuestas V167, V193, V268, V27627, V27692 y V27694. No se oculta la pestaña que ya está seleccionada, no se reescriben los textos idénticos y no se funden las cifras. Se conservan las escenas, personajes y las celebraciones reales. Búsqueda relativa invalida su caché al cambiar el día.
 Limpieza conservadora: se elimina el cuerpo inalcanzable de 15 funciones retiradas, manteniendo sus nombres y API. Se preserva ayDatos. Las copias, sincronización y almacenamiento conservan sus módulos. Reparar limita la limpieza al servicio y cachés de Mi Servicio. La actualización verifica también el SHA-256 del HTML y no intercepta rutas de otros proyectos.
@@ -8,6 +8,10 @@ Esencia: reparto mensual a todo el ancho, colores de las actividades, cifras ún
 Armonía: un único indicador de sincronización, avisos útiles y personalización más limpia. No se toca el motor de guardado y sincronización. Eliminadas reglas CSS idénticas repetidas (sin alterar su última aparición).
 
 Perfiles: regular 50 h, auxiliar 30 h, auxiliar 15 h y publicador sin meta. Conserva los objetivos históricos y la compatibilidad con las copias anteriores. No se alteran automáticamente las preferencias guardadas.
-Publicación: descomprime el ZIP y sube TODOS los archivos directamente a la raíz del mismo repositorio (no subas el ZIP ni la carpeta); confirma el commit y espera a que GitHub Pages complete el despliegue. Comprueba en Diagnóstico la versión publicada V277-Evolution-36-27755. No borres la app ni los datos de Safari.
+Publicación: descomprime el ZIP y sube TODOS los archivos directamente a la raíz del mismo repositorio (no subas el ZIP ni la carpeta); confirma el commit y espera a que GitHub Pages complete el despliegue. Comprueba en Diagnóstico la versión publicada V277-Evolution-37-27756. No borres la app ni los datos de Safari.
 
 Evolution 36: orden de Ajustes único, sin recolocar la fila de seguridad, selector de perfil y galería estables. Seleccionar y Guardar ajustes.
+
+EVOLUTION 37 · CANALES
+Esta es la última actualización común inicial. Ambos dispositivos reciben 37, estable por defecto. En el iPhone de Josito: Ajustes > Seguridad > Acerca de > Pruebas. Marta deja Estable. No se sincroniza este ajuste.
+Próximas versiones: subir únicamente index-beta.html, sw-beta.js y nuevos archivos de versión; NO modificar index.html, sw.js ni los recursos existentes de la versión estable. Nunca borrar recursos que use cualquiera de los canales. Para publicar a todos, solicitar ZIP de promoción estable. Mantener el mismo repositorio y enlace.

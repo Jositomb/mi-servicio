@@ -1,8 +1,9 @@
-const BUILD = "V277-Evolution-36-27755";
-const CACHE = "mi-servicio-v27755";
+const BUILD = "V277-Evolution-37-27756";
+const CACHE = "mi-servicio-v27756";
 const CACHE_PREFIX = "mi-servicio-";
+const HTML_PUBLICADO = "./index.html";
 const CODIGO = {
-  "./index.html": "53bf6a140b973ad1dcfc2d5e0ec50e12fece82c6065b3576d4f13901f641cef3",
+  "./index.html": "d5686b3e08b179c78aa020d0f8e63952950e3d17290d07f7179f86ce779eee8f",
   "./personaje-corazon-v277-e22.png": "72a920ea69e038d0205faca42cc404f3c6aeb7202cd672e651a550e676994610",
   "./personaje-pantera-v277-e22.png": "b7fcc148a290737fcfccfdde1f5eaf9f955e4cf3d949be5cbc6fd97f4007e48d",
   "./seguridad-v277-e26.js": "049a58b4f1c7fceb0cad3febb26e82eb9f60af5964441a95c14ddcb186e89cf8",
@@ -28,9 +29,9 @@ const CODIGO = {
   "./solidez-v277-e25.js": "299f08082c7418ceb2f65ea24edb60ebf7f7a65da133b030ea6543903b88d372",
   "./simple-v277-e27.js": "db148abf7ba7899c415a5c63476019ca6ddbc6f504ca2a8c07b4ed6e1fc36cb9",
   "./storage-v260.js": "c8dc9a3b4b440181b69dabf206319026d8f3057cccf63c57ae8585cd4bdfdca9",
-  "./styles-v277-e36.css": "2ad9dec8a72c8988c559d21cbb63a6c9cf03855cf4b9a19db7e837cecb342916",
+  "./styles-v277-e37.css": "45506aaf915d7c0f2ffeb0c37edbc13455e1f199fc57316393190fed43faddfd",
   "./tiempo-v262.js": "5e75178e6ba21dc2e3b136144dcaf1b1642193c1236f0ea7730b99581e39ff54",
-  "./v277-e36.js": "bbd440acd3531341e62e379d4c3d23f149f76870538a4dd54bbba64dacba6561",
+  "./v277-e37.js": "5a3e609baf64075a99275d0ae62b2d5ba7e849ff109a229245bdb7cbb9675950",
   "./lib-qrgen.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
   "./lib-jsqr.js": "3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655",
   "./v268-e32.js": "d2c7507893db88b17ec9100d852a0bb990f7729f12cba2ad26e964c3ce9af8b4",
@@ -68,11 +69,11 @@ const APP_SHELL = [
   "./v264-e03.js",
   "./v267-e32.js",
   "./v268-e32.js",
-  "./v277-e36.js",
+  "./v277-e37.js",
   "./lib-qrgen.js",
   "./lib-jsqr.js",
   "./storage-v260.js",
-  "./styles-v277-e36.css",
+  "./styles-v277-e37.css",
   "./tiempo-v262.js",
   "./visual-v277-e32.js",
   "./manifest.webmanifest",
@@ -132,7 +133,7 @@ async function reutilizar(r,previas){
   return null;
 }
 async function descargar(r,intento){
-  const u=new URL(r,self.registration.scope);
+  const u=new URL(r==="./index.html"?HTML_PUBLICADO:r,self.registration.scope);
   u.searchParams.set("ms-build",BUILD);
   u.searchParams.set("ms-intento",String(intento));
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
@@ -223,7 +224,7 @@ self.addEventListener("fetch",event=>{
       // Nunca sustituir una página por HTML de otra versión. La siguiente
       // publicación se activa con su propio worker, solo si está completa.
       try{
-        const res=await fetch(req,{cache:"no-store"});
+        const res=await fetch(rutaAbsoluta(HTML_PUBLICADO)+"?ms-build="+encodeURIComponent(BUILD),{cache:"no-store"});
         if(await valida("./index.html",res)){
           await cache.put(rutaAbsoluta("./index.html"),res.clone());return res;
         }

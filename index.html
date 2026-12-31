@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e36.css">
+    <link rel="stylesheet" href="./styles-v277-e37.css">
 <style id="splashV27692">
 html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
 html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-36-27755">
+<meta name="mi-servicio-build" content="V277-Evolution-37-27756">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -1052,28 +1052,79 @@ try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v
 <script src="./mejoras-v277-e06.js" defer></script>
 <script src="./registrar-ui-v277-e34.js" defer></script>
 
-<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e27.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e32.js" defer></script><script src="./v268-e32.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e36.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e29.js" defer></script><script id="swRegistroV189">
-if ("serviceWorker" in navigator) {
-  let registroApp;
-  const teniaControlador=Boolean(navigator.serviceWorker.controller);
-  // Una actualización no interrumpe un formulario en curso.
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(!teniaControlador || document.getElementById("avisoActualizacionV197"))return;
-    const aviso=document.createElement("button");
-    aviso.id="avisoActualizacionV197";aviso.type="button";
-    aviso.textContent="Nueva versión lista · Toca para abrirla";
-    aviso.addEventListener("click",()=>location.reload());
-    document.body.appendChild(aviso);
-  });
-  navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
-    .then(registro=>{registroApp=registro;return registro.update();})
-    .catch(error=>console.warn("Actualización pendiente:",error));
-  function comprobarActualizacion(){
-    if(navigator.onLine && document.visibilityState==="visible")registroApp?.update().catch(()=>{});
-  }
-  document.addEventListener("visibilitychange",comprobarActualizacion);
-  window.addEventListener("online",comprobarActualizacion);
-}
+<script src="./evolucion-v277-e26.js" defer></script><script src="./cierre-v277-e25.js" defer></script><script src="./simple-v277-e27.js" defer></script><script src="./v264-e03.js" defer></script><script src="./v267-e32.js" defer></script><script src="./v268-e32.js" defer></script><script src="./plan-inteligente-v277.js" defer></script><script src="./v277-e37.js" defer></script><script src="./claridad-v277-e15.js" defer></script><script src="./barra-registro-v277-e29.js" defer></script><script id="swRegistroV189">
+// E37 · el canal pertenece a este dispositivo, no a las preferencias sincronizadas.
+(function(){
+ const KEY="ms.dispositivo.canal.v1", sw=navigator.serviceWorker;
+ const leer=()=>{try{return localStorage.getItem(KEY)==="pruebas"?"pruebas":"estable"}catch(e){return "estable"}};
+ const ruta=c=>c==="pruebas"?"./sw-beta.js":"./sw.js";
+ const desdeControlador=()=>sw?.controller?(new URL(sw.controller.scriptURL).pathname.endsWith("/sw-beta.js")?"pruebas":"estable"):null;
+ const build=()=>document.querySelector('meta[name="mi-servicio-build"]')?.content||"";
+ const numero=b=>Number((String(b).match(/-(\d+)$/)||[])[1])||0;
+ let registro=null,ocupado=false,ultimo="";
+ const estado=texto=>{ultimo=texto;const el=document.getElementById("canalEstadoE37");if(el&&el.textContent!==texto)el.textContent=texto;};
+ function pintar(){
+   const actual=leer(), activo=desdeControlador(),panel=document.getElementById("canalE37");
+   if(!panel)return;
+   panel.querySelectorAll("button[data-canal-e37]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.canalE37===actual));b.disabled=ocupado;});
+   const e=document.getElementById("canalEstadoE37");if(e)e.textContent=ultimo||(activo&&actual!==activo?"Cambio de canal pendiente":actual==="pruebas"?"Recibes las versiones de pruebas en este dispositivo.":"Solo recibes versiones estables.");
+ }
+ async function publicada(c=leer()){
+   const res=await fetch(ruta(c)+"?v="+Date.now(),{cache:"no-store"});
+   if(!res.ok)throw Error("HTTP "+res.status);
+   const v=(await res.text()).match(/const BUILD\s*=\s*"([^"]+)"/)?.[1];
+   if(!v)throw Error("Versión no disponible");return v;
+ }
+ async function registrar(){
+   if(!sw)throw Error("Servicio sin conexión no disponible");
+   const u=new URL(ruta(leer()),location.href).href;
+   const anterior=await sw.getRegistration();
+   if(anterior&&(anterior.installing||anterior.waiting||anterior.active)?.scriptURL===u){registro=anterior;await registro.update();}
+   else registro=await sw.register(ruta(leer()),{scope:"./",updateViaCache:"none"});
+   return registro;
+ }
+ async function cambiar(c){
+   if(ocupado||!["estable","pruebas"].includes(c))return false;
+   if(c===leer()&&desdeControlador()===c)return true;
+   if(!navigator.onLine){estado("Conéctate a internet para cambiar de canal.");return false;}
+   if(c==="pruebas"&&!confirm("¿Activar las versiones de pruebas solo en este dispositivo? Pueden contener fallos."))return false;
+   ocupado=true;pintar();estado("Comprobando el canal…");
+   const previo=leer();
+   try{
+     const v=await publicada(c);
+     if(c==="estable"&&numero(v)<numero(build())){
+       estado("La versión estable es anterior. Espera a que se publique una versión igual o posterior para evitar retrocesos.");
+       return false;
+     }
+     localStorage.setItem(KEY,c);
+     if(leer()!==c)throw Error("No se pudo guardar el canal");
+     await registrar();
+     estado(desdeControlador()===c?"Canal seleccionado. Se comprobarán sus actualizaciones.":"Cambio solicitado. Espera al aviso de nueva versión.");
+     return true;
+   }catch(e){try{localStorage.setItem(KEY,previo)}catch(_){}estado("No se pudo cambiar de canal. Sigue disponible la versión anterior.");return false;}
+   finally{ocupado=false;pintar();}
+ }
+ function instalar(){
+   const p=document.getElementById("canalE37");if(!p||p.dataset.listo)return;
+   p.dataset.listo="1";p.addEventListener("click",e=>{const b=e.target.closest("button[data-canal-e37]");if(b)cambiar(b.dataset.canalE37)});pintar();
+ }
+ window.MiServicioCanalE37={leer,ruta,publicada,registrar,cambiar,instalar,pintar,desdeControlador};
+ if(!sw)return;
+ const teniaControlador=Boolean(sw.controller);
+ sw.addEventListener("controllerchange",()=>{
+   estado("Canal activo. Abre la versión lista.");pintar();
+   if(!teniaControlador||document.getElementById("avisoActualizacionV197"))return;
+   const aviso=document.createElement("button");aviso.id="avisoActualizacionV197";aviso.type="button";
+   aviso.textContent="Nueva versión lista · Toca para abrirla";
+   aviso.addEventListener("click",()=>location.reload());document.body.appendChild(aviso);
+ });
+ registrar().catch(error=>console.warn("Actualización pendiente:",error));
+ function comprobarActualizacion(){
+   if(navigator.onLine&&document.visibilityState==="visible"&&!ocupado)registrar().catch(()=>{});
+ }
+ document.addEventListener("visibilitychange",comprobarActualizacion);
+ window.addEventListener("online",comprobarActualizacion);
+})();
 </script>
 
 
