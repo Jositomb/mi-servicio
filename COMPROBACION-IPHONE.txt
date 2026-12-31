@@ -216,3 +216,5 @@ V27718 (probar en iPhone): (1) Personalizar › Lista «Antes de salir» › Edi
 Evolution 38: consultar versión publicada e instalada; cerrar y abrir Inicio, esperar, volver desde otra pestaña. Las horas y porcentajes de los globos deben coincidir desde la primera vista con los registros reales. Probar también el modo sin conexión. Ambos dispositivos siguen en Estable.
 
 Evolution 39: revisar Inicio en claro/oscuro y con los personajes elegidos, Datos > Año y Mes, las cinco categorías de Ajustes, cambiar perfil/avatar y guardar. Comprobar ambos canales Estable y las copias.
+
+Evolution 42: comprobar los cinco lienzos en modo claro y oscuro, globos y corazones (cifras legibles), Registrar (selector y edición), Plan (marcas reales), Datos (barras y meta anual), Ajustes y navegación sin conexión. Validar en ambos dispositivos Estable. No borrar datos ni reinstalar.
