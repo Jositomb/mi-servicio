@@ -39,3 +39,6 @@ Fecha, actividad de hoy y próximo evento comparten el cielo, sin tarjeta envolv
 
 EVOLUTION 45 · EQUILIBRIO
 Meta del mes en una línea, datos computables y excedente sin tarjetas. Plan con barras cromáticamente coherentes; meses del historial más compactos. En Datos, el mes actual se distingue mediante el texto y una línea, no por una caja; permanece la escala real de las barras y la paleta de actividades. Ajustes con iconos limpios y selección visible. Sin nuevas acciones ni cambios en cálculos, almacenamiento o canales.
+
+EVOLUTION 46 · HORIZONTE 2027
+Nueva identidad visual: papel cálido continuo, bienvenida luminosa, globos y corazones con centro de lectura nocturno, Registro con foco en el tiempo, Plan editorial, Historial de cuaderno y Datos como infografía. Se conservan los cinco accesos, todos los estilos y personajes, las marcas funcionales y las escalas reales. Sin modificaciones de los módulos JavaScript, cálculos, almacenamiento ni sincronización. Ambos canales reciben la misma versión.

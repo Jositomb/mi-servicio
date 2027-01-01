@@ -7,7 +7,7 @@
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <title>Mi Servicio</title>
     <link rel="manifest" href="./manifest.webmanifest">
@@ -15,16 +15,16 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Mi Servicio">
-    <link rel="stylesheet" href="./styles-v277-e45.css">
+    <link rel="stylesheet" href="./styles-v277-e46.css">
 <style id="splashV27692">
-html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:linear-gradient(160deg,#eaf1ff 0%,#f1ebff 55%,#ffeef2 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
-html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(40,100,215,.28);animation:splashLatido27692 1.6s ease-in-out infinite}
-html body div#cargaV201 strong{font:700 22px/1.1 ui-rounded,-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+html body div#cargaV201{position:fixed;inset:0;left:0;top:0;transform:none;z-index:12000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;box-shadow:none;pointer-events:none;color:#1c1c1e;background:radial-gradient(ellipse at 50% 38%,#fffdf7 0%,#edf0e7 56%,#dce7e6 100%);opacity:1;transition:opacity .45s ease;animation:splashSeguro27692 .01s 4.6s forwards}
+html body div#cargaV201 img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 30px rgba(32,59,77,.18);animation:none}
+html body div#cargaV201 strong{font:750 27px/1.1 -apple-system,system-ui,sans-serif;letter-spacing:-.05em}
 html body div#cargaV201.fuera{opacity:0}
 html body div#cargaV201[hidden]{display:none!important}
 @keyframes splashSeguro27692{to{opacity:0;visibility:hidden}}
 @keyframes splashLatido27692{50%{transform:scale(1.06)}}
-@media (prefers-color-scheme:dark){html body div#cargaV201{color:#f2f2f7;background:linear-gradient(160deg,#0d1522 0%,#181230 58%,#26141f 100%)}}
+@media (prefers-color-scheme:dark){html body div#cargaV201{color:#f2f2f7;background:radial-gradient(ellipse at 50% 38%,#304b5a,#182c39 60%,#0e1921 100%)}}
 @media (prefers-reduced-motion:reduce){html body div#cargaV201{transition:none;animation:splashSeguro27692 .01s 4.6s forwards}html body div#cargaV201 img{transition:none;animation:none}}
 </style>
 
@@ -117,7 +117,7 @@ html body div#cargaV201[hidden]{display:none!important}
 </style>
 
     <meta name="mi-servicio-version" content="V277">
-<meta name="mi-servicio-build" content="V277-Evolution-45-27764">
+<meta name="mi-servicio-build" content="V277-Evolution-46-27765">
 <script>try{document.documentElement.toggleAttribute("data-evo-clara",localStorage.getItem("miServicio.vistaClaraE07")!=="completo")}catch(e){document.documentElement.setAttribute("data-evo-clara","")}</script>
 </head>
 <body data-luz="suave" data-metal="plata" data-acabado="clasico" data-mi-servicio-version="V277" data-ambiente="cristal" data-firma="oceano">
@@ -128,7 +128,7 @@ function leer(){for(var i=0;i<document.styleSheets.length;i++){var h=document.st
 window.aplicarModoColorV276=function(m){m=m==="claro"||m==="oscuro"?m:"auto";try{leer();lista.forEach(function(x){var t=x.o;if(m!=="auto")t=x.o.replace(RE,function(a,e){return e.toLowerCase()===(m==="oscuro"?"dark":"light")?"(min-width:0px)":"(min-width:99999px)"});if(x.r.media.mediaText!==t)x.r.media.mediaText=t});
 var h=document.documentElement;h.style.colorScheme=m==="oscuro"?"dark":m==="claro"?"light":"";h.setAttribute("data-modo-color",m);
 if(!metas){metas=[].slice.call(document.querySelectorAll('meta[name="theme-color"]')).map(function(e){return{e:e,c:e.getAttribute("content"),m:e.getAttribute("media")}})}
-metas.forEach(function(x){if(m==="auto"){x.e.setAttribute("content",x.c);if(x.m)x.e.setAttribute("media",x.m)}else{x.e.setAttribute("content",m==="oscuro"?"#000000":"#F2F2F7");x.e.setAttribute("media","all")}})}catch(e){}};
+metas.forEach(function(x){if(m==="auto"){x.e.setAttribute("content",x.c);if(x.m)x.e.setAttribute("media",x.m)}else{x.e.setAttribute("content",m==="oscuro"?"#000000":"#F7F5EF");x.e.setAttribute("media","all")}})}catch(e){}};
 window.leerModoColorV276=function(){try{var v=localStorage.getItem(K);return v==="claro"||v==="oscuro"?v:"auto"}catch(e){return"auto"}};
 try{var v=window.leerModoColorV276();if(v!=="auto")window.aplicarModoColorV276(v)}catch(e){}})();</script>
 <script>(function(){try{const v=localStorage.getItem("miServicio.intensidadLuz");document.body.dataset.luz=v==="realzada"?v:"suave";}catch(e){}})();</script>
