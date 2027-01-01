@@ -42,3 +42,6 @@ Meta del mes en una línea, datos computables y excedente sin tarjetas. Plan con
 
 EVOLUTION 46 · HORIZONTE 2027
 Nueva identidad visual: papel cálido continuo, bienvenida luminosa, globos y corazones con centro de lectura nocturno, Registro con foco en el tiempo, Plan editorial, Historial de cuaderno y Datos como infografía. Se conservan los cinco accesos, todos los estilos y personajes, las marcas funcionales y las escalas reales. Sin modificaciones de los módulos JavaScript, cálculos, almacenamiento ni sincronización. Ambos canales reciben la misma versión.
+
+EVOLUTION 47 · CIFRA ESTABLE
+La cifra central del mes no se anima ni se oculta después de registrar. Se retiran los temporizadores de repintado V27714 y se mantiene el contraste de la edición Horizonte. Sin cambios en los cálculos, almacenamiento ni sincronización. Ambos canales se actualizan.
